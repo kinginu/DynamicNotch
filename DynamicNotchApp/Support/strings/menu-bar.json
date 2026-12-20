@@ -24,7 +24,7 @@
     "Show item images",
     "DynamicNotch adds a separator (‹) to the menu bar. Items to its left are hidden from the menu bar and appear in the Menu Bar widget, where clicking one opens it. To choose which items are hidden, show the separator, then hold ⌘ and drag menu bar items across it.",
     "Quit DynamicNotch or turn hiding off to bring every item back.",
-    "Add the Menu Bar widget to the Nook to use hiding.",
+    "Add the Menu Bar widget to the Widgets tab to use hiding.",
     "Screen Recording",
     "Shows the hidden items as images. Without it, the widget lists their names.",
     "Accessibility",

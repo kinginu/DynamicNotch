@@ -14,7 +14,7 @@ enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
         switch self {
         case .desktop:   return String(localized: "Desktop")
         case .clipboard: return String(localized: "Clipboard")
-        case .tray:      return String(localized: "Tray")
+        case .tray:      return String(localized: "Files")
         }
     }
 
@@ -22,7 +22,7 @@ enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
         switch self {
         case .desktop:   return "menubar.dock.rectangle"
         case .clipboard: return "doc.on.clipboard"
-        case .tray:      return "tray"
+        case .tray:      return "folder"
         }
     }
 }

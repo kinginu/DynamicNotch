@@ -18,7 +18,7 @@ struct NookGeneralSettingsTabView: View {
                     NookSettingsNavigation.shared.tab = .widgets
                 }
             } header: {
-                Text("Nook")
+                Text("Widgets")
             }
             Section {
                 Slider(value: $nookSettings.separatorSpacing, in: 0...24, step: 2) {

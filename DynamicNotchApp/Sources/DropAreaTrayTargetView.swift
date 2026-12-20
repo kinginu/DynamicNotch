@@ -18,8 +18,8 @@ struct DropAreaTrayTargetView: View {
 
     var body: some View {
         DropAreaTargetView(id: NotchDropTarget.tray.rawValue,
-                           icon: .symbol("tray.and.arrow.down.fill"),
-                           title: "Tray",
+                           icon: .symbol("folder.fill.badge.plus"),
+                           title: "Files",
                            subtitle: "Drop files here",
                            // the tray is the default target when the pointer is between targets
                            isHovered: hovered == NotchDropTarget.tray.rawValue

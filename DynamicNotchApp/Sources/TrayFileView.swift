@@ -102,7 +102,7 @@ struct TrayFileView: View {
                         .foregroundStyle(Color.black, Color.white.opacity(0.85))
                 }
                 .buttonStyle(ShrinkOnClick())
-                .help(Text("Remove from tray"))
+                .help(Text("Remove from Files"))
                 .offset(x: 2, y: -2)
                 .transition(.scale)
             }

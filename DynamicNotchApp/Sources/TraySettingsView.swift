@@ -9,18 +9,18 @@ struct TraySettingsView: View {
         SettingsForm {
             Section {
                 Toggle(isOn: $settings.copyFiles) {
-                    Text("Copy dropped files into the tray")
-                    Text("When off, the tray keeps a reference to the original file instead of a copy.")
+                    Text("Copy dropped files into Files")
+                    Text("When off, Files keeps a reference to the original file instead of a copy.")
                 }
                 Toggle("Keep files after quitting", isOn: $settings.keepFilesAfterQuit)
                 Toggle("Remove files after dragging them out", isOn: $settings.removeAfterDraggingOut)
                 Toggle("Show file names", isOn: $settings.showLabels)
             } header: {
-                Text("Files Tray")
+                Text("Files")
             }
 
             Section {
-                LabeledContent("Files in tray:") {
+                LabeledContent("Items in Files:") {
                     Text("\(tray.files.count)")
                         .monospacedDigit()
                 }
@@ -30,7 +30,7 @@ struct TraySettingsView: View {
                             NSWorkspace.shared.activateFileViewerSelecting([dir])
                         }
                     }
-                    Button("Clear Tray", role: .destructive) {
+                    Button("Clear Files", role: .destructive) {
                         tray.removeAll()
                     }
                     .disabled(tray.files.isEmpty)

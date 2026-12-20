@@ -29,6 +29,6 @@
     "Start breaks automatically",
     "Start focus sessions automatically",
     "Show the session in the closed notch",
-    "When a session or break ends, the Timer widget's sound plays and repeats until you stop it or the timer's alert duration passes (Settings ▸ Widgets ▸ Timer)."
+    "When a session or break ends, the Timer widget's sound plays and repeats until you stop it or the timer's alert duration passes (Settings ▸ Widgets ▸ Manage ▸ Timer)."
   ]
 }

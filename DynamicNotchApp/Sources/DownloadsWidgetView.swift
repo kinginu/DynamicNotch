@@ -248,7 +248,7 @@ struct DownloadRow: View {
             Button("Quick Look", systemImage: "eye") { watcher.quickLook(item) }
             Button("Show in Finder", systemImage: "folder") { watcher.reveal(item) }
             Divider()
-            Button("Add to Tray", systemImage: "tray.and.arrow.down") { watcher.addToTray(item) }
+            Button("Add to Files", systemImage: "folder.badge.plus") { watcher.addToTray(item) }
                 .disabled(inProgress)
             Button("Copy", systemImage: "doc.on.doc") { watcher.copyToPasteboard(item) }
         }

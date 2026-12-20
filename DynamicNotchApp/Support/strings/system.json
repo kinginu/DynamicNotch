@@ -8,7 +8,7 @@
     "Disk",
     "Thermal, Load & Uptime",
     "No rows selected",
-    "Choose rows in Settings ▸ Nook ▸ Widgets ▸ System.",
+    "Choose rows in Settings ▸ Widgets ▸ Manage ▸ System.",
     "Not available",
     "Swap %@ · Comp. %@ GB",
     "Collecting…",
@@ -25,7 +25,7 @@
     "History",
     "%lld min",
     "Show efficiency and performance cores",
-    "Values are sampled every 2 seconds while the widget is in the Nook, also when the notch is closed. Only public system statistics are read (no helper, no SMC).",
+    "Values are sampled every 2 seconds while the widget is in the Widgets tab, also when the notch is closed. Only public system statistics are read (no helper, no SMC).",
     "This Mac does not report GPU utilisation in the I/O Registry."
   ]
 }

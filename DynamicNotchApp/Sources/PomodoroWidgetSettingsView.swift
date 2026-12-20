@@ -23,7 +23,7 @@ struct PomodoroWidgetSettingsView: View {
                 Toggle("Start focus sessions automatically", isOn: $settings.autoStartFocus)
                 Toggle("Show the session in the closed notch", isOn: $settings.showInClosedNotch)
             } footer: {
-                Text("When a session or break ends, the Timer widget's sound plays and repeats until you stop it or the timer's alert duration passes (Settings ▸ Widgets ▸ Timer).")
+                Text("When a session or break ends, the Timer widget's sound plays and repeats until you stop it or the timer's alert duration passes (Settings ▸ Widgets ▸ Manage ▸ Timer).")
                     .settingsFootnote()
             }
         }

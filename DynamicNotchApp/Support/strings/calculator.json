@@ -73,7 +73,7 @@
     "Default currency pair",
     "Decimal digits",
     "None",
-    "Focus the field when the Nook opens",
+    "Focus the field when the Widgets tab opens",
     "Type arithmetic (2^10, 15% of 80, sqrt(2)), units (12 km in mi, 72 F to C, 500 MB in GB), currencies (100 usd in jpy), bases (255 in hex, 0xff) or times (15:00 JST in PST). Return keeps the result in the history; click a result to copy it.",
     "1 result in history",
     "%lld results in history",

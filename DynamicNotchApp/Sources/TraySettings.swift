@@ -31,7 +31,7 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // remove a file from the tray once it has been dragged out to another app
     var removeAfterDraggingOut: Bool = false
 
-    // show the "Files Tray" live activity beside the notch while the tray has files
+    // show the "Files" live activity beside the notch while the tray has files
     var showLiveActivity: Bool = true
 
     // MARK: - TrayPosition

@@ -23,7 +23,7 @@ struct NetworkWidgetSettingsView: View {
                     Text(seconds == 60 ? String(localized: "1 minute") : String(localized: "\(seconds / 60) minutes"))
                 }
             } footer: {
-                Text("Automatic follows the interface macOS sends traffic through. Throughput is measured while the widget is in the Nook, so the graph already has history when the Nook opens.")
+                Text("Automatic follows the interface macOS sends traffic through. Throughput is measured while the widget is in the Widgets tab, so the graph already has history when the Widgets tab opens.")
                     .settingsFootnote()
             }
 
@@ -42,7 +42,7 @@ struct NetworkWidgetSettingsView: View {
                     }
                 }
             } footer: {
-                Text("When on, the widget asks api.ipify.org for the address your traffic appears to come from: when the network changes and every 10 minutes while the Nook is open. Off by default.")
+                Text("When on, the widget asks api.ipify.org for the address your traffic appears to come from: when the network changes and every 10 minutes while the Widgets tab is open. Off by default.")
                     .settingsFootnote()
             }
 

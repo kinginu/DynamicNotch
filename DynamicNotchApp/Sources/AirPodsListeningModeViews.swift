@@ -58,7 +58,7 @@ struct AirPodsListeningModeRow: View {
                         .nookGlass(in: Capsule(), interactive: true)
                 }
                 .buttonStyle(.plain)
-                .help("Allow Accessibility access for DynamicNotch in Settings ▸ Widgets ▸ Audio to switch the AirPods listening mode here.")
+                .help("Allow Accessibility access for DynamicNotch in Settings ▸ Widgets ▸ Manage ▸ Audio to switch the AirPods listening mode here.")
             }
         }
     }

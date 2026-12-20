@@ -26,7 +26,7 @@ struct MenuBarItemsWidgetSettingsView: View {
                     Text("DynamicNotch adds a separator (‹) to the menu bar. Items to its left are hidden from the menu bar and appear in the Menu Bar widget, where clicking one opens it. To choose which items are hidden, show the separator, then hold ⌘ and drag menu bar items across it.")
                     Text("Quit DynamicNotch or turn hiding off to bring every item back.")
                     if !inNook {
-                        Text("Add the Menu Bar widget to the Nook to use hiding.")
+                        Text("Add the Menu Bar widget to the Widgets tab to use hiding.")
                             .foregroundStyle(.orange)
                     }
                 }
