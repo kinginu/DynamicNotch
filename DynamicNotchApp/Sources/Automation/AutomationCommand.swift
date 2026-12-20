@@ -1,7 +1,7 @@
 // F4 automation surface (2026-10-20): the command model shared by the `dynamicnotch://` URL
 // scheme (URLCommandRouter), the App Intents (AutomationIntents.swift) and `dnctl`.
 //
-// Pure value types (Foundation only, plus the app's NookWidget / CaptureKind / KeepAwakeDuration
+// Pure value types (Foundation only, plus the app's NotchWidget / CaptureKind / KeepAwakeDuration
 // enums) so the parser is unit-testable in the SwiftPM harness (Tests/AutomationTests).
 // Execution lives in CommandRouter; docs/automation.md is the user-facing reference.
 //
@@ -31,7 +31,7 @@ enum AutomationCommand: Equatable, Hashable {
     case timerStop(label: String?)
     case notchOpen
     case notchClose
-    case widgetShow(NookWidget)
+    case widgetShow(NotchWidget)
     case capture(CaptureKind)
     case keepAwake(KeepAwakeAction)
     case pomodoro(PomodoroAction)
@@ -177,7 +177,7 @@ enum AutomationError: Error, Equatable, LocalizedError {
     case missingArgument(String)
     case invalidArgument(name: String, value: String)
     case unknownWidget(String)
-    case widgetNotInNook(String)
+    case widgetNotInWidgets(String)
     case profileNotFound(String)
     case fanControlUnavailable
     case fanControlDisabled
@@ -193,7 +193,7 @@ enum AutomationError: Error, Equatable, LocalizedError {
         case .missingArgument(let what): return "Missing \(what)."
         case .invalidArgument(let name, let value): return "Invalid \(name) “\(value)”."
         case .unknownWidget(let id): return "Unknown widget “\(id)”."
-        case .widgetNotInNook(let name): return "Add the \(name) widget to the Widgets tab first (Settings ▸ Widgets ▸ Manage)."
+        case .widgetNotInWidgets(let name): return "Add the \(name) widget to the Widgets tab first (Settings ▸ Widgets ▸ Manage)."
         case .profileNotFound(let name): return "No fan profile named “\(name)”."
         case .fanControlUnavailable: return "Fan Control is not available in this build."
         case .fanControlDisabled: return "Fan Control is turned off (Settings ▸ Fan Control)."
@@ -352,14 +352,14 @@ extension AutomationCommand {
 
     /// A Nook widget by raw value, display name or alias, ignoring case, spaces, `-` and `_`
     /// ("keepAwake", "keep-awake", "Keep Awake", "focus" → Pomodoro, "camera" → mirror).
-    static func widget(named raw: String) -> NookWidget? {
+    static func widget(named raw: String) -> NotchWidget? {
         let key = normalize(raw)
         guard !key.isEmpty else { return nil }
-        if let match = NookWidget.allCases.first(where: { normalize($0.rawValue) == key || normalize($0.name) == key }) {
+        if let match = NotchWidget.allCases.first(where: { normalize($0.rawValue) == key || normalize($0.name) == key }) {
             return match
         }
         switch key {
-        case "fan", "fans": return NookWidget(rawValue: "fanControl")
+        case "fan", "fans": return NotchWidget(rawValue: "fanControl")
         case "todos", "todo": return .reminders
         case "music", "nowplaying": return .media
         case "clocks": return .worldClocks

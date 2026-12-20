@@ -94,7 +94,7 @@ extension NotchViewModel {
     /// Something presented from / happening in the notch that must keep it open.
     var notchIsBusy: Bool {
         if NotchInteractionMonitor.menuTrackingDepth > 0 || NotchInteractionMonitor.explicitInteractions > 0 { return true }
-        if NookWidgetPager.shared.isInteracting { return true } // F9: widget drag / page swipe in the open notch
+        if NotchWidgetPager.shared.isInteracting { return true } // F9: widget drag / page swipe in the open notch
         // a button is held: a drag (e.g. a tray file being dragged out to Finder), a press, a
         // slider/scrubber — close only after release
         if NSEvent.pressedMouseButtons & 1 != 0 { return true }
@@ -125,7 +125,7 @@ extension NotchViewModel {
     /// counts — a running/paused timer's compact/minimal activity does not suppress hover-open.
     /// Also suppressed while a Capture countdown/screencapture runs (the notch would be in the shot).
     @MainActor static var hoverOpenSuppressed: Bool {
-        (!NookTimersStore.shared.alertingIDs.isEmpty && LiveActivityCenter.shared.currentActivity == .timerExpired)
+        (!WidgetsTimersStore.shared.alertingIDs.isEmpty && LiveActivityCenter.shared.currentActivity == .timerExpired)
             || CaptureManager.suppressesNotchHoverOpen
     }
 

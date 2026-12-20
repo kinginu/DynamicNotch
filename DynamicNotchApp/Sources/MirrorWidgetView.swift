@@ -50,8 +50,8 @@ final class MirrorWidgetLayout {
     /// Video area for a widget cell of `size`: the largest `aspect` rectangle inside the cell minus
     ///   the widget padding (aspect-fit; with a cell of `preferredCellWidth` it fills the height).
     func videoSize(in size: CGSize) -> CGSize {
-        let maxW = max(size.width - 2 * NookWidgetMetrics.padding, 1)
-        let maxH = max(size.height - 2 * NookWidgetMetrics.padding, 1)
+        let maxW = max(size.width - 2 * NotchWidgetMetrics.padding, 1)
+        let maxH = max(size.height - 2 * NotchWidgetMetrics.padding, 1)
         let width = min(maxW, maxH * aspect)
         return CGSize(width: width.rounded(.down), height: (width / aspect).rounded(.down))
     }
@@ -59,10 +59,10 @@ final class MirrorWidgetLayout {
     /// Cell width at which the video fills the row height: row height minus padding, times the
     ///   aspect, plus padding (16:9 → 347 pt, 4:3 → 264 pt).
     func preferredCellWidth(rowHeight: CGFloat = MirrorWidgetLayout.rowHeight) -> CGFloat {
-        ((rowHeight - 2 * NookWidgetMetrics.padding) * aspect + 2 * NookWidgetMetrics.padding).rounded(.up)
+        ((rowHeight - 2 * NotchWidgetMetrics.padding) * aspect + 2 * NotchWidgetMetrics.padding).rounded(.up)
     }
 
-    /// The same in 50 pt grid cells (NookWidgetLayout.cell), for `NookWidgetLayout.cells(of: .mirror)`
+    /// The same in 50 pt grid cells (NotchWidgetLayout.cell), for `NotchWidgetLayout.cells(of: .mirror)`
     ///   (16:9 → 6.94, 4:3 → 5.28). Reading it in a view body tracks `aspect`.
     func preferredCells(rowHeight: CGFloat = MirrorWidgetLayout.rowHeight) -> CGFloat {
         preferredCellWidth(rowHeight: rowHeight) / 50
@@ -105,7 +105,7 @@ struct MirrorWidgetView: View {
     private var hasCamera: Bool { CameraManager.shared.selectedDevice != nil }
 
     private var videoShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+        RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
     }
 
     // MARK: - mirrorPlaceholderFill
@@ -158,7 +158,7 @@ struct MirrorWidgetView: View {
         .animation(.easeInOut(duration: 0.25), value: mode)
         .animation(.easeInOut(duration: 0.25), value: session == nil)
         .animation(.easeInOut(duration: 0.25), value: layout.aspect)
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
         .onAppear {
             #if DEBUG
             MirrorWidgetDebug.install()
@@ -350,7 +350,7 @@ private struct MirrorPreviewView: NSViewRepresentable {
 /// DEBUG: `mirrorpreview:<dir>` (DebugHooks notification, after the Nook has been opened once)
 ///   writes <dir>/mirror-<aspect>-<width>.png — the inactive Mirror widget at 16:9 and 4:3, each in
 ///   its preferred cell width (`MirrorWidgetLayout.preferredCellWidth`) and in the current grid
-///   width (`NookWidgetLayout.width(of: .mirror)`), black background, 202 pt row. The camera is not
+///   width (`NotchWidgetLayout.width(of: .mirror)`), black background, 202 pt row. The camera is not
 ///   started (the live preview layer is not captured by cacheDisplay anyway).
 @MainActor
 enum MirrorWidgetDebug {
@@ -369,26 +369,26 @@ enum MirrorWidgetDebug {
 
     static func render(to dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let previousGlass = NookGlass.forceFallback
-        NookGlass.forceFallback = true
+        let previousGlass = WidgetsGlass.forceFallback
+        WidgetsGlass.forceFallback = true
         let layout = MirrorWidgetLayout.shared
         let previousAspect = layout.aspect
         defer {
-            NookGlass.forceFallback = previousGlass
+            WidgetsGlass.forceFallback = previousGlass
             layout.update(previousAspect)
         }
         for (name, aspect) in [("16x9", 16.0 / 9.0), ("4x3", 4.0 / 3.0)] {
             layout.update(aspect)
             NSLog("[MirrorWidgetDebug] %@: preferred cell width %.0f pt = %.2f cells", name,
                   layout.preferredCellWidth(), layout.preferredCells())
-            for width in [layout.preferredCellWidth(), NookWidgetLayout.width(of: .mirror)] {
+            for width in [layout.preferredCellWidth(), NotchWidgetLayout.width(of: .mirror)] {
                 let view = MirrorWidgetView()
                     .frame(width: width, height: MirrorWidgetLayout.rowHeight)
                     .padding(12)
                     .background(Color.black)
                     .environment(\.colorScheme, .dark)
                 let size = CGSize(width: width + 24, height: MirrorWidgetLayout.rowHeight + 24)
-                NookWidgetSnapshot.writePNG(view, dark: true, size: size,
+                NotchWidgetSnapshot.writePNG(view, dark: true, size: size,
                                             to: dir.appendingPathComponent("mirror-\(name)-\(Int(width)).png"),
                                             tag: "[MirrorWidgetDebug]", settle: 0.4)
             }

@@ -2,12 +2,12 @@
 // (icon by device class, name, Connected / Not Connected), click a device to connect or disconnect
 // it (spinner while in progress, a short error toast on failure), right-click to add it to the
 // favourites. The header shows whether Bluetooth is on (read only). 4 grid cells (200 pt).
-// Apple-style per Support/NookWidgetChrome.swift. Data: BluetoothWidgetModel.
+// Apple-style per Support/NotchWidgetChrome.swift. Data: BluetoothWidgetModel.
 import SwiftUI
 import AppKit
 import CoreBluetooth
 
-/// Grid width of the Bluetooth widget (NookWidgetLayout.cells(of: .bluetooth)).
+/// Grid width of the Bluetooth widget (NotchWidgetLayout.cells(of: .bluetooth)).
 enum BluetoothWidgetLayout {
     static var cells: CGFloat {
         #if DEBUG   // DN_BT_PREVIEW_DIR launch hook (BluetoothWidgetDebug.swift)
@@ -46,16 +46,16 @@ struct BluetoothWidgetView: View {
 
     var body: some View {
         let state = self.state
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header(state)
             content(state)
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .overlay(alignment: .bottom) {
             if let toast = state.toast {
                 BluetoothToastView(message: toast)
-                    .padding(.horizontal, NookWidgetMetrics.padding)
-                    .padding(.bottom, NookWidgetMetrics.padding)
+                    .padding(.horizontal, NotchWidgetMetrics.padding)
+                    .padding(.bottom, NotchWidgetMetrics.padding)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -71,7 +71,7 @@ struct BluetoothWidgetView: View {
     }
 
     private func header(_ state: BluetoothWidgetDisplayState) -> some View {
-        NookWidgetHeader("Bluetooth", systemImage: "dot.radiowaves.left.and.right", spacing: 6) {
+        NotchWidgetHeader("Bluetooth", systemImage: "dot.radiowaves.left.and.right", spacing: 6) {
             if state.power == .on || state.power == .off {
                 HStack(spacing: 4) {
                     Circle()
@@ -91,7 +91,7 @@ struct BluetoothWidgetView: View {
     private func content(_ state: BluetoothWidgetDisplayState) -> some View {
         switch state.authorization {
         case .notDetermined:
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "dot.radiowaves.left.and.right",
                 title: String(localized: "Bluetooth Access"),
                 message: String(localized: "Allow access to show your paired devices."),
@@ -99,7 +99,7 @@ struct BluetoothWidgetView: View {
                 action: preview == nil ? { model.requestAccess() } : {}
             )
         case .denied, .restricted:
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "exclamationmark.triangle",
                 title: String(localized: "Bluetooth access is off"),
                 message: String(localized: "Turn on DynamicNotch in Privacy & Security ▸ Bluetooth."),
@@ -109,7 +109,7 @@ struct BluetoothWidgetView: View {
         default:
             switch state.power {
             case .off:
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "dot.radiowaves.left.and.right",
                     title: String(localized: "Bluetooth is off"),
                     message: String(localized: "Turn it on in Control Center."),
@@ -117,12 +117,12 @@ struct BluetoothWidgetView: View {
                     action: preview == nil ? { model.openBluetoothSettings() } : {}
                 )
             case .unavailable:
-                NookWidgetEmptyState(systemImage: "dot.radiowaves.left.and.right",
+                NotchWidgetEmptyState(systemImage: "dot.radiowaves.left.and.right",
                                      title: String(localized: "Bluetooth is unavailable"))
             case .on, .unknown:
                 let devices = settings.visible(state.devices)
                 if devices.isEmpty {
-                    NookWidgetEmptyState(
+                    NotchWidgetEmptyState(
                         systemImage: settings.showOnlyFavourites ? "star" : "dot.radiowaves.left.and.right",
                         title: settings.showOnlyFavourites ? String(localized: "No favourite devices") : String(localized: "No devices"),
                         message: settings.showOnlyFavourites
@@ -176,7 +176,7 @@ struct BluetoothDeviceRow: View {
     var body: some View {
         Button(action: toggle) {
             HStack(spacing: 8) {
-                NookIconBadge(systemImage: device.kind.systemImage, diameter: 26, symbolSize: 13,
+                WidgetsIconBadge(systemImage: device.kind.systemImage, diameter: 26, symbolSize: 13,
                               isActive: device.isConnected)
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 3) {
@@ -211,7 +211,7 @@ struct BluetoothDeviceRow: View {
             .frame(height: 32)
             .contentShape(Rectangle())
             .background(
-                RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+                RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
                     .fill(.primary.opacity(hovering ? 0.08 : 0))
             )
         }
@@ -250,12 +250,12 @@ struct BluetoothToastView: View {
         .frame(maxWidth: .infinity)
         // opaque (not glass): it sits on top of the device list and must stay readable
         .background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
                 .fill(Color(nsColor: .controlBackgroundColor))
                 .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
                 .strokeBorder(.separator, lineWidth: 0.5)
         )
         .accessibilityElement(children: .combine)

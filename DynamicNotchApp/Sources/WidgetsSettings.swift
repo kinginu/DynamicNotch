@@ -7,32 +7,32 @@ import Observation
 import Foundation
 import SwiftUI
 
-// MARK: - NookSettings
+// MARK: - WidgetsSettings
 
-struct NookSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
+struct WidgetsSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
 
     // MARK: - Stored properties
 
-    var widgets: [NookWidget] = []
+    var widgets: [NotchWidget] = []
 
-    var separatorSpacing: CGFloat = 24 // 2026-10-20 (user decision): default = the maximum of the "Space between widgets" slider (0...24, NookGeneralSettingsTabView)
-    var widgetPages: [[NookWidget]]? = nil // F9: page split of `widgets` (nil = one page; optional so older settings decode)
+    var separatorSpacing: CGFloat = 24 // 2026-10-20 (user decision): default = the maximum of the "Space between widgets" slider (0...24, WidgetsGeneralSettingsTabView)
+    var widgetPages: [[NotchWidget]]? = nil // F9: page split of `widgets` (nil = one page; optional so older settings decode)
 
     // MARK: - Computed properties
 
-    // MediaPlayerWidgetView reads `nookSettings.widgetPadding`
+    // MediaPlayerWidgetView reads `widgetsSettings.widgetPadding`
     var widgetPadding: Double { Double(separatorSpacing) }
 
-    // Iterates self.widgets, accumulates each widget.prefs.gridSizeType into NookGrid.Point
-    // Start with NookGrid.Point.zero, for each widget: result += widget.prefs.gridSizeType
-    var widgetsWidth: NookGrid.Point {
-        // Start with NookGrid.Point.zero
-        var result = NookGrid.Point(value: 0) // Point is a single Double
+    // Iterates self.widgets, accumulates each widget.prefs.gridSizeType into WidgetsGrid.Point
+    // Start with WidgetsGrid.Point.zero, for each widget: result += widget.prefs.gridSizeType
+    var widgetsWidth: WidgetsGrid.Point {
+        // Start with WidgetsGrid.Point.zero
+        var result = WidgetsGrid.Point(value: 0) // Point is a single Double
         for widget in widgets {
             // Get widget.prefs.gridSizeType (existential dispatch)
             let gridSize = widget.prefs.gridSizeType
-            // result += gridSize via NookGrid.Point addition operator
-            result = NookGrid.Point(value: result.value + Double(gridSize.rawValue)) // no Point + GridSizeType operator
+            // result += gridSize via WidgetsGrid.Point addition operator
+            result = WidgetsGrid.Point(value: result.value + Double(gridSize.rawValue)) // no Point + GridSizeType operator
         }
         return result
     }
@@ -130,8 +130,8 @@ struct NookSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // MARK: - Default value
 
     // Default value: empty widgets, zero spacing
-    static let defaultProvider: () -> NookSettings = {
-        NookSettings(widgets: [], separatorSpacing: 0)
+    static let defaultProvider: () -> WidgetsSettings = {
+        WidgetsSettings(widgets: [], separatorSpacing: 0)
     }
 
     // MARK: - CodingKeys

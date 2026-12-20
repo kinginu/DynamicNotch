@@ -1,27 +1,27 @@
 // Settings ▸ Widgets ▸ General: the
-//   widgets in the Nook and the layout options of NookSettings (widget order lives in the Widgets tab).
+//   widgets in the Nook and the layout options of WidgetsSettings (widget order lives in the Widgets tab).
 import SwiftUI
-struct NookGeneralSettingsTabView: View {
-    @StoredSetting(.nookSettings) private var nookSettings
+struct WidgetsGeneralSettingsTabView: View {
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
 
     var body: some View {
         SettingsForm {
             Section {
                 LabeledContent("Widgets") {
-                    Text(nookSettings.widgets.isEmpty
+                    Text(widgetsSettings.widgets.isEmpty
                          ? String(localized: "None")
-                         : nookSettings.widgets.map { String(localized: String.LocalizationValue($0.name)) }.joined(separator: ", "))
+                         : widgetsSettings.widgets.map { String(localized: String.LocalizationValue($0.name)) }.joined(separator: ", "))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.trailing)
                 }
                 Button("Choose Widgets…") {
-                    NookSettingsNavigation.shared.tab = .widgets
+                    WidgetsSettingsNavigation.shared.tab = .widgets
                 }
             } header: {
                 Text("Widgets")
             }
             Section {
-                Slider(value: $nookSettings.separatorSpacing, in: 0...24, step: 2) {
+                Slider(value: $widgetsSettings.separatorSpacing, in: 0...24, step: 2) {
                     Text("Space between widgets")
                 }
             } header: {

@@ -20,7 +20,7 @@ struct UsageWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashab
 
     static let `default` = UsageWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.usage.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.usage.gridSizeType }
 
     init() {}
 

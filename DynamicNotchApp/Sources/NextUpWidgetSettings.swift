@@ -21,7 +21,7 @@ struct NextUpWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hasha
 
     static let `default` = NextUpWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.nextUp.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.nextUp.gridSizeType }
 
     init() {}
 

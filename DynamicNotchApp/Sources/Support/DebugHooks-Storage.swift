@@ -56,7 +56,7 @@ enum StorageWidgetDebug {
             ("one", [sample[0]], .gigabytes), ("one-pct", [sample[1]], .percent),
             ("many", many, .gigabytes), ("empty", [], nil),
         ]
-        let width = StorageWidgetLayout.cells * NookWidgetLayout.cell
+        let width = StorageWidgetLayout.cells * NotchWidgetLayout.cell
         for (name, volumes, mode) in cases {
             WidgetSnapshotter.widget("storage-\(name)", in: dir, width: width) {
                 StorageWidgetView(previewVolumes: volumes, previewMode: mode)

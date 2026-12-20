@@ -2,7 +2,7 @@
 // one card per display (built-in first, in NSScreen order otherwise) with its name, the current
 // input of external monitors (read-only chip), and sliders for brightness, plus contrast and
 // volume for DDC/CI monitors when turned on in the settings and supported by the monitor.
-// Apple-style per Support/NookWidgetChrome.swift and WidgetUI/; 5 grid cells (250 pt), more cards scroll
+// Apple-style per Support/NotchWidgetChrome.swift and WidgetUI/; 5 grid cells (250 pt), more cards scroll
 // vertically. Data and writes: DisplayControlService (rate-limited, docs/displays.md).
 import SwiftUI
 import AppKit
@@ -29,10 +29,10 @@ struct DisplaysWidgetView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
-            NookWidgetHeader("Displays", systemImage: "display")
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
+            NotchWidgetHeader("Displays", systemImage: "display")
             if displays.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "display",
                     title: String(localized: "No displays"),
                     message: source.lastRefresh == nil ? nil
@@ -51,7 +51,7 @@ struct DisplaysWidgetView: View {
                 .scrollDisabled(displays.count <= 2)
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if previewService == nil { service.setVisible(true) } }
         .onDisappear { if previewService == nil { service.setVisible(false) } }
     }
@@ -91,7 +91,7 @@ struct DisplayCard: View {
                                  enabled: state.isSettable(.brightness),
                                  approximate: state.brightnessApproximate) { set(.brightness, $0) }
             } else {
-                NookWidgetFootnote(text: unavailableText, lineLimit: 2, minimumScaleFactor: 0.85)
+                NotchWidgetFootnote(text: unavailableText, lineLimit: 2, minimumScaleFactor: 0.85)
                     .frame(minHeight: DisplaysWidgetLayout.sliderRowHeight, alignment: .leading)
             }
             if settings.showContrast, state.isAvailable(.contrast) {
@@ -105,7 +105,7 @@ struct DisplayCard: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
-        .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+        .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(display.name))
     }

@@ -1,17 +1,17 @@
 // Shared layout pieces of the Nook widgets (refactor R13, 2026-10-20). Builds on
-// Support/NookWidgetChrome.swift (metrics, `nookGlass`, `nookCard`, buttons, chips, empty state);
+// Support/NotchWidgetChrome.swift (metrics, `widgetsGlass`, `widgetsCard`, buttons, chips, empty state);
 // this file adds what the widget views used to repeat inline:
-//   - `nookWidgetFrame()`: the widget's inner padding + fill-the-cell frame;
-//   - `nookFieldChrome(focused:)`: the quinary text-field well with the accent focus ring
+//   - `notchWidgetFrame()`: the widget's inner padding + fill-the-cell frame;
+//   - `widgetsFieldChrome(focused:)`: the quinary text-field well with the accent focus ring
 //     (Calculator input, Reminders' "New reminder…");
-//   - `nookListRowBackground(highlighted:separatorInset:)`: hover / highlight fill of plain list
+//   - `widgetsListRowBackground(highlighted:separatorInset:)`: hover / highlight fill of plain list
 //     rows with an optional hairline separator (Clipboard, Reminders, Calculator history);
-//   - `NookIconBadge`: the SF Symbol in a circle that leads device rows (Batteries, Bluetooth,
+//   - `WidgetsIconBadge`: the SF Symbol in a circle that leads device rows (Batteries, Bluetooth,
 //     Audio), accent-filled when active;
-//   - `NookAlertBell`: the ringing bell of the Timer / Focus end alerts.
+//   - `WidgetsAlertBell`: the ringing bell of the Timer / Focus end alerts.
 import SwiftUI
 
-extension NookWidgetMetrics {
+extension NotchWidgetMetrics {
     /// Spacing between the stacked parts of most widgets (header, content, footer).
     static let stackSpacing: CGFloat = 6
     /// Corner radius of the hover / highlight fill of plain list rows.
@@ -20,17 +20,17 @@ extension NookWidgetMetrics {
 
 extension View {
     /// The widget's inner padding, then fill the grid cell (content pinned to `alignment`).
-    func nookWidgetFrame(alignment: Alignment = .top) -> some View {
-        padding(NookWidgetMetrics.padding)
+    func notchWidgetFrame(alignment: Alignment = .top) -> some View {
+        padding(NotchWidgetMetrics.padding)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
     }
 
     /// Text-field well: quinary rounded rectangle at the control height, accent ring while focused
     /// (like a focused macOS search field). Apply to the HStack holding the icon + plain field.
-    func nookFieldChrome(focused: Bool) -> some View {
-        let shape = RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+    func widgetsFieldChrome(focused: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
         return padding(.horizontal, 8)
-            .frame(height: NookWidgetMetrics.controlHeight)
+            .frame(height: NotchWidgetMetrics.controlHeight)
             .background(shape.fill(.quinary))
             .overlay { shape.strokeBorder(Color.accentColor.opacity(focused ? 0.8 : 0), lineWidth: 2) }
             .animation(.easeOut(duration: 0.15), value: focused)
@@ -39,9 +39,9 @@ extension View {
 
     /// Plain list row background: a quinary fill while `highlighted` (hovered / just copied) and,
     /// with a `separatorInset`, a hairline under the row starting that far from the leading edge.
-    func nookListRowBackground(highlighted: Bool, separatorInset: CGFloat? = nil) -> some View {
+    func widgetsListRowBackground(highlighted: Bool, separatorInset: CGFloat? = nil) -> some View {
         background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.listRowCornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.listRowCornerRadius, style: .continuous)
                 .fill(.quinary.opacity(highlighted ? 1 : 0))
         )
         .overlay(alignment: .bottom) {
@@ -54,7 +54,7 @@ extension View {
 
 /// Leading symbol of a device row: an SF Symbol (hierarchical) centred in a `diameter` circle —
 /// white on the accent colour when `isActive` (default / connected), else primary on quaternary.
-struct NookIconBadge: View {
+struct WidgetsIconBadge: View {
     var systemImage: String
     var diameter: CGFloat
     var symbolSize: CGFloat
@@ -72,7 +72,7 @@ struct NookIconBadge: View {
 
 /// Ringing bell of an "ended" state (Timer alert, Focus done): a wiggling `bell.fill` in `tint`
 /// on a faint tinted circle of `diameter` (the symbol is half as tall).
-struct NookAlertBell: View {
+struct WidgetsAlertBell: View {
     var tint: Color
     var diameter: CGFloat
 

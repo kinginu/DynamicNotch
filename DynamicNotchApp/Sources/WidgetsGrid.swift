@@ -4,19 +4,19 @@ import SwiftUI
 import Combine
 import Observation
 //
-//   1. Create KeyedEncodingContainer<NookGrid.Size.CodingKeys>
+//   1. Create KeyedEncodingContainer<WidgetsGrid.Size.CodingKeys>
 //
 //
-// NookGrid is a layout grid system. Size has width and height as Point values.
+// WidgetsGrid is a layout grid system. Size has width and height as Point values.
 //   Point is Comparable (based on double value), used for widget sizing.
 
 import Foundation
 
-struct NookGrid {
+struct WidgetsGrid {
 }
 
-// MARK: - NookGrid.Size
-extension NookGrid {
+// MARK: - WidgetsGrid.Size
+extension WidgetsGrid {
     struct Size: Decodable, Encodable, Equatable, Hashable {
         //   CodingKeys enum with string values "width" and "height"
         var width: Point
@@ -41,8 +41,8 @@ extension NookGrid {
     }
 }
 
-// MARK: - NookGrid.Point
-extension NookGrid {
+// MARK: - WidgetsGrid.Point
+extension WidgetsGrid {
     struct Point: Decodable, Encodable, Equatable, Hashable, Comparable {
         // Point stores a single Double value
         var value: Double

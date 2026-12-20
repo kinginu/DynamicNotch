@@ -1,4 +1,4 @@
-// Settings of the System widget (NookWidget.systemStats, 2026-10-20).
+// Settings of the System widget (NotchWidget.systemStats, 2026-10-20).
 //
 // Key "systemStatsWidgetSettings" (name at the end of this file; typed key still in
 // Support/Ext-C.swift; pattern: SettingsUI/SettingsDecoding.swift).
@@ -36,7 +36,7 @@ struct SystemStatsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, 
 
     static let `default` = SystemStatsWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .doubleWide }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .doubleWide }
 
     init() {}
 

@@ -1,13 +1,13 @@
 // Settings for the "Files" live activity (Live Activities ▸ Customize).
 import SwiftUI
 
-struct TrayLiveActivitySettingsView: View {
-    @StoredSetting(.traySettings) private var settings: TraySettings
+struct FilesLiveActivitySettingsView: View {
+    @StoredSetting(.filesSettings) private var settings: FilesSettings
 
     var body: some View {
         SettingsForm {
             Toggle("Show while Files has items", isOn: $settings.showLiveActivity)
         }
-        .onChange(of: settings.showLiveActivity) { _, _ in Tray.shared.updateLiveActivity() }
+        .onChange(of: settings.showLiveActivity) { _, _ in FilesStore.shared.updateLiveActivity() }
     }
 }

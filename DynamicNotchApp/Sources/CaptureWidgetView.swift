@@ -15,22 +15,22 @@ struct CaptureWidgetView: View {
     @Environment(\.dynamicNotchState) private var notchState
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header
             tiles
             recordRow
             delayRow
             footer
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { manager.refreshPermission() }
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
     }
 
     // MARK: Header
 
     private var header: some View {
-        NookWidgetHeader("Capture", systemImage: "camera.viewfinder") {
+        NotchWidgetHeader("Capture", systemImage: "camera.viewfinder") {
             Menu {
                 Picker("Save to", selection: $settings.destination) {
                     ForEach(CaptureDestination.allCases) { d in
@@ -75,8 +75,8 @@ struct CaptureWidgetView: View {
                     }
                     .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .contentShape(RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous))
-                    .nookGlass(in: RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous),
+                    .contentShape(RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous))
+                    .widgetsGlass(in: RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous),
                                interactive: true)
                 }
                 .buttonStyle(.plain)
@@ -119,12 +119,12 @@ struct CaptureWidgetView: View {
                             .font(.caption.weight(.semibold))
                     }
                     .controlSize(.small)
-                    .nookButtonStyle(prominent: true)
+                    .widgetsButtonStyle(prominent: true)
                     .tint(.red)
                 }
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, minHeight: 30)
-                .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+                .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
             case .stopping:
                 statusRow {
                     ProgressView().controlSize(.small)
@@ -144,11 +144,11 @@ struct CaptureWidgetView: View {
                     Spacer(minLength: 4)
                     Button("Cancel") { manager.cancelCountdown() }
                         .controlSize(.small)
-                        .nookButtonStyle()
+                        .widgetsButtonStyle()
                 }
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, minHeight: 30)
-                .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+                .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
             case .capturing(let kind):
                 statusRow {
                     Image(systemName: kind.systemImage).foregroundStyle(.secondary)
@@ -175,7 +175,7 @@ struct CaptureWidgetView: View {
                     .padding(.horizontal, 10)
                     .frame(maxWidth: .infinity, minHeight: 30)
                     .contentShape(Capsule())
-                    .nookGlass(in: Capsule(), interactive: true)
+                    .widgetsGlass(in: Capsule(), interactive: true)
                 }
                 .buttonStyle(.plain)
                 .help(help(for: .recording))
@@ -190,7 +190,7 @@ struct CaptureWidgetView: View {
             .lineLimit(1)
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
-            .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+            .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
     }
 
     // MARK: Delay chips
@@ -202,7 +202,7 @@ struct CaptureWidgetView: View {
                 .foregroundStyle(.secondary)
                 .help(String(localized: "Delay before capturing"))
             ForEach(CaptureWidgetSettings.delayChoices, id: \.self) { seconds in
-                NookChip(isSelected: settings.delaySeconds == seconds, horizontalPadding: 4) {
+                WidgetsChip(isSelected: settings.delaySeconds == seconds, horizontalPadding: 4) {
                     settings.delaySeconds = seconds
                 } label: {
                     Text(seconds == 0 ? String(localized: "No delay") : String(localized: "\(seconds) s"))
@@ -226,12 +226,12 @@ struct CaptureWidgetView: View {
                 Spacer(minLength: 2)
                 Button("Allow") { manager.requestPermission() }
                     .controlSize(.mini)
-                    .nookButtonStyle()
+                    .widgetsButtonStyle()
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
         } else if let message = manager.lastMessage {
-            NookWidgetFootnote(text: message, systemImage: "checkmark.circle")
+            NotchWidgetFootnote(text: message, systemImage: "checkmark.circle")
                 .transition(.opacity)
         }
     }

@@ -13,7 +13,7 @@ struct AudioDevicesWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable,
 
     static let `default` = AudioDevicesWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }   // width: AudioDevicesWidgetLayout
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }   // width: AudioDevicesWidgetLayout
 
     init() {}
 

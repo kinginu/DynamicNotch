@@ -5,11 +5,11 @@
 //
 //   needed  = a view of the widget is visible (`setVisible`, counted: widget + settings pane +
 //             several displays) OR — when a `widget` is given — the widget is in the Nook
-//             (`SettingsStore[.nookSettings].widgets`) OR a `touch(holdFor:)` hold is running.
+//             (`SettingsStore[.widgetsSettings].widgets`) OR a `touch(holdFor:)` hold is running.
 //   active  = `onNeeded` ran and `onIdle` has not run since. It follows `needed`; going idle can
 //             be delayed by `idleGrace` (System keeps its history through a quick remove / re-add).
 //
-// The Nook layout is observed by ONE shared `SettingsStore.updates(.nookSettings)` stream for all
+// The Nook layout is observed by ONE shared `SettingsStore.updates(.widgetsSettings)` stream for all
 // presences, from the first `activate()` / `setVisible` / `touch` on: removing the widget from the
 // Nook tears the manager down right away (not at its next timer tick) and adding it back restarts
 // it. `onWake(after:)` registers a "refresh after wake" action: one NSWorkspace observer, installed
@@ -26,7 +26,7 @@ final class WidgetPresence {
     /// For logs.
     let label: String
     /// The Nook widget whose presence in the layout keeps the manager running (nil = views only).
-    let widget: NookWidget?
+    let widget: NotchWidget?
     /// Delay between "no longer needed" and `onIdle` (0 = immediately).
     let idleGrace: TimeInterval
 
@@ -51,7 +51,7 @@ final class WidgetPresence {
     /// period does not run in a later one.
     private var activation = 0
 
-    init(_ widget: NookWidget?, label: String, idleGrace: TimeInterval = 0,
+    init(_ widget: NotchWidget?, label: String, idleGrace: TimeInterval = 0,
          onNeeded: @escaping @MainActor () -> Void, onIdle: @escaping @MainActor () -> Void) {
         self.widget = widget
         self.label = label
@@ -65,9 +65,9 @@ final class WidgetPresence {
     var isVisible: Bool { visibleCount > 0 }
 
     /// The widget is in the Nook layout (always false without a `widget`).
-    var isInNook: Bool {
+    var isInWidgets: Bool {
         guard let widget else { return false }
-        return SettingsStore[.nookSettings].widgets.contains(widget)
+        return SettingsStore[.widgetsSettings].widgets.contains(widget)
     }
 
     /// A `touch(holdFor:)` hold has not expired yet.
@@ -76,7 +76,7 @@ final class WidgetPresence {
         return holdUntil > Date()
     }
 
-    var isNeeded: Bool { isVisible || isInNook || isHeld }
+    var isNeeded: Bool { isVisible || isInWidgets || isHeld }
 
     // MARK: Inputs
 
@@ -115,7 +115,7 @@ final class WidgetPresence {
 
     /// Applies needed / idle: runs `onNeeded` or (after the grace / hold) `onIdle` on a transition.
     func reevaluate() {
-        if isVisible || isInNook {
+        if isVisible || isInWidgets {
             cancelIdle()
             goActive()
         } else if isHeld, let holdUntil {
@@ -229,7 +229,7 @@ final class WidgetPresence {
         observers.append(WeakRef(presence))
         guard layoutTask == nil else { return }
         layoutTask = Task { @MainActor in
-            for await _ in SettingsStore.updates(.nookSettings, initial: false) {
+            for await _ in SettingsStore.updates(.widgetsSettings, initial: false) {
                 WidgetPresence.layoutChanged()
             }
         }
@@ -263,7 +263,7 @@ final class WidgetPresence {
         guard !debugReported else { return }
         debugReported = true
         NSLog("[WidgetPresence] %@: %@ (visible=%ld inNook=%d active=%d)",
-              label, message, visibleCount, isInNook, isActive)
+              label, message, visibleCount, isInWidgets, isActive)
     }
     #else
     @inline(__always) func debugCheckTick(_ what: String = "timer") {}

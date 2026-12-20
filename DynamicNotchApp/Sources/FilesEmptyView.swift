@@ -5,7 +5,7 @@ import Combine
 import Observation
 
 //   Image + Text, nonShockingWhite foreground, opacity, scaleAndBlur transition).
-struct TrayEmptyView: View {
+struct FilesEmptyView: View {
     var body: some View {
         // restyle (2026-10-20): folder.badge.plus (hierarchical) + subheadline, secondary.
         VStack(spacing: 6) {

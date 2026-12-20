@@ -13,7 +13,7 @@
 import SwiftUI
 import AppKit
 
-enum NookWidgetMetrics {
+enum NotchWidgetMetrics {
     /// Inner padding of a widget inside its grid cell.
     static let padding: CGFloat = 8
     /// Standard spacing between the parts of a widget.
@@ -29,7 +29,7 @@ enum NookWidgetMetrics {
 /// Whether the widgets use Liquid Glass (macOS 26). DEBUG: the offscreen widget gallery and
 /// `DN_DEBUG_NOGLASS=1` switch to the macOS 14/15 material fallback, because glass layers are not
 /// captured by `cacheDisplay` (glass controls come out invisible or white in snapshots).
-enum NookGlass {
+enum WidgetsGlass {
     #if DEBUG
     nonisolated(unsafe) static var forceFallback = ProcessInfo.processInfo.environment["DN_DEBUG_NOGLASS"] == "1"
     #else
@@ -41,8 +41,8 @@ extension View {
     /// Liquid Glass (macOS 26) in `shape`, else an ultra-thin material. `tint` colours the glass
     /// (prominent controls), `interactive` adds the press/hover response of glass buttons.
     @ViewBuilder
-    func nookGlass<S: Shape>(in shape: S, tint: Color? = nil, interactive: Bool = false) -> some View {
-        if #available(macOS 26, *), !NookGlass.forceFallback {
+    func widgetsGlass<S: Shape>(in shape: S, tint: Color? = nil, interactive: Bool = false) -> some View {
+        if #available(macOS 26, *), !WidgetsGlass.forceFallback {
             self.glassEffect(Glass.regular.tint(tint).interactive(interactive), in: shape)
         } else {
             self.background {
@@ -55,7 +55,7 @@ extension View {
     }
 
     /// Subtle card fill used behind editors, fields and list rows.
-    func nookCard(cornerRadius: CGFloat = NookWidgetMetrics.cornerRadius, highlighted: Bool = false) -> some View {
+    func widgetsCard(cornerRadius: CGFloat = NotchWidgetMetrics.cornerRadius, highlighted: Bool = false) -> some View {
         background(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(highlighted ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.quinary))
@@ -65,8 +65,8 @@ extension View {
     /// Glass button style on macOS 26 (`.glass` / `.glassProminent`), else `.bordered` /
     /// `.borderedProminent`.
     @ViewBuilder
-    func nookButtonStyle(prominent: Bool = false) -> some View {
-        if #available(macOS 26, *), !NookGlass.forceFallback {
+    func widgetsButtonStyle(prominent: Bool = false) -> some View {
+        if #available(macOS 26, *), !WidgetsGlass.forceFallback {
             if prominent { self.buttonStyle(.glassProminent) } else { self.buttonStyle(.glass) }
         } else {
             if prominent { self.buttonStyle(.borderedProminent) } else { self.buttonStyle(.bordered) }
@@ -76,7 +76,7 @@ extension View {
 
 /// Round icon-only button (SF Symbol) with a glass / material background. `prominent` tints it
 /// with the accent colour (e.g. the timer's play button).
-struct NookRoundIconButton: View {
+struct WidgetsRoundIconButton: View {
     var systemImage: String
     var label: Text
     var diameter: CGFloat = 24
@@ -92,9 +92,9 @@ struct NookRoundIconButton: View {
                 .foregroundStyle(prominent ? AnyShapeStyle(Color.white) : AnyShapeStyle(.primary))
                 .frame(width: diameter, height: diameter)
                 .contentShape(Circle())
-                .nookGlass(in: Circle(), tint: prominent ? .accentColor : nil, interactive: true)
+                .widgetsGlass(in: Circle(), tint: prominent ? .accentColor : nil, interactive: true)
                 .overlay {
-                    if #available(macOS 26, *), !NookGlass.forceFallback {
+                    if #available(macOS 26, *), !WidgetsGlass.forceFallback {
                         // glass buttons respond to hover/press themselves
                     } else {
                         Circle().fill(.primary.opacity(hovering ? 0.1 : 0))
@@ -109,7 +109,7 @@ struct NookRoundIconButton: View {
 }
 
 /// Small capsule chip (presets, filters). Glass on macOS 26, material elsewhere.
-struct NookChip<Label: View>: View {
+struct WidgetsChip<Label: View>: View {
     var isSelected: Bool = false
     /// Horizontal padding of the label (narrow rows use less).
     var horizontalPadding: CGFloat = 8
@@ -127,14 +127,14 @@ struct NookChip<Label: View>: View {
                 .padding(.horizontal, horizontalPadding)
                 .frame(minWidth: 26, maxWidth: .infinity, minHeight: 22)
                 .contentShape(Capsule())
-                .nookGlass(in: Capsule(), tint: isSelected ? .accentColor : nil, interactive: true)
+                .widgetsGlass(in: Capsule(), tint: isSelected ? .accentColor : nil, interactive: true)
         }
         .buttonStyle(.plain)
     }
 }
 
 /// Centered placeholder (SF Symbol, message, optional action) for empty widget states.
-struct NookWidgetEmptyState: View {
+struct NotchWidgetEmptyState: View {
     var systemImage: String
     var title: String
     var message: String? = nil
@@ -163,11 +163,11 @@ struct NookWidgetEmptyState: View {
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .controlSize(.small)
-                    .nookButtonStyle()
+                    .widgetsButtonStyle()
                     .padding(.top, 2)
             }
         }
-        .padding(.horizontal, NookWidgetMetrics.padding)
+        .padding(.horizontal, NotchWidgetMetrics.padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .combine)
     }

@@ -112,13 +112,13 @@ extension EnvironmentValues {
         get { self[NamespaceKey.self] }
         set { self[NamespaceKey.self] = newValue }
     }
-    var nookSettings: NookSettings {
-        get { self[NookSettingsKey.self] }
-        set { self[NookSettingsKey.self] = newValue }
+    var widgetsSettings: WidgetsSettings {
+        get { self[WidgetsSettingsKey.self] }
+        set { self[WidgetsSettingsKey.self] = newValue }
     }
-    var nookWidgetsWidth: CGFloat {
-        get { self[NookWidgetsWidthKey.self] }
-        set { self[NookWidgetsWidthKey.self] = newValue }
+    var notchWidgetsWidth: CGFloat {
+        get { self[NotchWidgetsWidthKey.self] }
+        set { self[NotchWidgetsWidthKey.self] = newValue }
     }
     var notchSize: CGSize {
         get { self[NotchSizeKey.self] }
@@ -160,13 +160,13 @@ extension EnvironmentValues {
         get { self[TimerWidgetSettingsKey.self] }
         set { self[TimerWidgetSettingsKey.self] = newValue }
     }
-    var tray: Tray? {
-        get { self[TrayKey.self] }
-        set { self[TrayKey.self] = newValue }
+    var filesStore: FilesStore? {
+        get { self[FilesStoreKey.self] }
+        set { self[FilesStoreKey.self] = newValue }
     }
-    var traySettings: TraySettings {
-        get { self[TraySettingsKey.self] }
-        set { self[TraySettingsKey.self] = newValue }
+    var filesSettings: FilesSettings {
+        get { self[FilesSettingsKey.self] }
+        set { self[FilesSettingsKey.self] = newValue }
     }
     var updateEditingTextStateFor: (NSWindow?, Bool) -> Void {
         get { self[UpdateEditingTextStateForKey.self] }

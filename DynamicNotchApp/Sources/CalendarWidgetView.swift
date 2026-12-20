@@ -47,13 +47,13 @@ struct CalendarWidgetView: View {
     // MARK: - Body
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.spacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.spacing) {
             header
             dayCaption
             content
         }
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
         .onAppear {
             manager.refreshAuthorizationStatus()
             reload()
@@ -162,7 +162,7 @@ struct CalendarWidgetView: View {
             .contentTransition(.numericText())
             Spacer(minLength: 2)
             if !calendar.isDateInToday(_selectedDate) {
-                NookChip(horizontalPadding: 6, action: { select(Date()) }) { Text("Today") }
+                WidgetsChip(horizontalPadding: 6, action: { select(Date()) }) { Text("Today") }
                     .fixedSize()
                     .transition(.opacity)
             }
@@ -201,7 +201,7 @@ struct CalendarWidgetView: View {
         if !manager.hasReadAccess {
             accessView
         } else if events.isEmpty {
-            NookWidgetPlaceholder(systemImage: "calendar",
+            NotchWidgetPlaceholder(systemImage: "calendar",
                                   title: calendar.isDateInToday(_selectedDate) ? Text("Nothing for today") : Text("No events"))
         } else {
             ScrollView(.vertical, showsIndicators: false) {
@@ -218,11 +218,11 @@ struct CalendarWidgetView: View {
     @ViewBuilder
     private var accessView: some View {
         if manager.authorizationStatus == .notDetermined {
-            NookWidgetAccessState(title: Text("Show your events here"), actionTitle: "Allow Access", prominent: true) {
+            NotchWidgetAccessState(title: Text("Show your events here"), actionTitle: "Allow Access", prominent: true) {
                 Task { await manager.requestFullAccess(); reload() }
             }
         } else {
-            NookWidgetAccessState(title: Text("No access to Calendar"), actionTitle: "Open System Settings", prominent: false) {
+            NotchWidgetAccessState(title: Text("No access to Calendar"), actionTitle: "Open System Settings", prominent: false) {
                 Task { await manager.requestAccessFromUser() }
             }
         }
@@ -329,7 +329,7 @@ private struct CalendarWidgetEventRow: View {
         }
         .padding(.vertical, 4)
         .padding(.horizontal, 6)
-        .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+        .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
         .opacity(isPast ? 0.5 : 1)
         .accessibilityElement(children: .combine)
     }

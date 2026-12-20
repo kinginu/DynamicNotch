@@ -8,7 +8,7 @@ import QuickLookThumbnailing
 
 /// QuickLook thumbnails for tray icons, cached by path + modification date + size.
 @MainActor
-enum TrayThumbnails {
+enum FilesThumbnails {
     private static let cache = NSCache<NSString, NSImage>()
 
     static func thumbnail(for url: URL, side: CGFloat) async -> NSImage? {
@@ -31,8 +31,8 @@ enum TrayThumbnails {
 
 /// Quick Look data source for the tray (Space in the tray, "Quick Look" in the context menu).
 @MainActor
-final class TrayQuickLookSource: NSObject, QLPreviewPanelDataSource {
-    static let shared = TrayQuickLookSource()
+final class FilesQuickLookSource: NSObject, QLPreviewPanelDataSource {
+    static let shared = FilesQuickLookSource()
     private var urls: [URL] = []
 
     func show(_ urls: [URL]) {
@@ -61,7 +61,7 @@ final class TrayQuickLookSource: NSObject, QLPreviewPanelDataSource {
 // MARK: - Context menus
 
 /// NSMenuItem running a closure (context menus built for CustomDraggableView).
-final class TrayClosureMenuItem: NSMenuItem {
+final class FilesClosureMenuItem: NSMenuItem {
     private let handler: () -> Void
 
     init(_ title: String, systemImage: String? = nil, handler: @escaping () -> Void) {
@@ -76,38 +76,38 @@ final class TrayClosureMenuItem: NSMenuItem {
     @objc private func run() { handler() }
 }
 
-extension Tray {
+extension FilesStore {
     /// Context menu for one or more tray files.
-    func contextMenu(for targets: [TrayFile], stackID: UUID? = nil) -> NSMenu {
+    func contextMenu(for targets: [FilesItem], stackID: UUID? = nil) -> NSMenu {
         let menu = NSMenu()
-        menu.addItem(TrayClosureMenuItem(String(localized: "Open"), systemImage: "arrow.up.forward.app") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Open"), systemImage: "arrow.up.forward.app") { [weak self] in
             self?.open(targets)
         })
-        menu.addItem(TrayClosureMenuItem(String(localized: "Quick Look"), systemImage: "eye") {
-            TrayQuickLookSource.shared.show(targets.map(\.url))
+        menu.addItem(FilesClosureMenuItem(String(localized: "Quick Look"), systemImage: "eye") {
+            FilesQuickLookSource.shared.show(targets.map(\.url))
         })
-        menu.addItem(TrayClosureMenuItem(String(localized: "Show in Finder"), systemImage: "folder") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Show in Finder"), systemImage: "folder") { [weak self] in
             self?.revealInFinder(targets)
         })
         menu.addItem(.separator())
-        menu.addItem(TrayClosureMenuItem(String(localized: "Copy"), systemImage: "doc.on.doc") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Copy"), systemImage: "doc.on.doc") { [weak self] in
             self?.copyToClipboard(targets)
         })
         if targets.count == 1, stackID == nil, let file = targets.first, canRename(file) {
-            menu.addItem(TrayClosureMenuItem(String(localized: "Rename"), systemImage: "pencil") { [weak self] in
+            menu.addItem(FilesClosureMenuItem(String(localized: "Rename"), systemImage: "pencil") { [weak self] in
                 self?.beginRenaming(file)
             })
         }
         if let stackID {
-            menu.addItem(TrayClosureMenuItem(String(localized: "Unstack"), systemImage: "square.stack.3d.down.right") { [weak self] in
+            menu.addItem(FilesClosureMenuItem(String(localized: "Unstack"), systemImage: "square.stack.3d.down.right") { [weak self] in
                 self?.unstack(stackID)
             })
         }
-        menu.addItem(TrayClosureMenuItem(String(localized: "Send via AirDrop"), systemImage: "antenna.radiowaves.left.and.right") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Send via AirDrop"), systemImage: "antenna.radiowaves.left.and.right") { [weak self] in
             self?.airDrop(targets)
         })
         menu.addItem(.separator())
-        menu.addItem(TrayClosureMenuItem(String(localized: "Remove from Files"), systemImage: "xmark.circle") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Remove from Files"), systemImage: "xmark.circle") { [weak self] in
             self?.remove(targets)
         })
         return menu

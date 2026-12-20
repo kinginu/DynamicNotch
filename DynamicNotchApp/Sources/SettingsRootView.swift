@@ -22,9 +22,9 @@ enum AppSettings {
 
 extension AppSettings.PaneIdentifier {
     static let general = Self("general")
-    static let nook = Self("nook")
+    static let widgets = Self("nook")
     static let liveActivities = Self("liveActivities")
-    static let tray = Self("tray")
+    static let files = Self("tray")
     static let liquidGlass = Self("liquidGlass")
     static let gestures = Self("gestures")
     static let about = Self("about")
@@ -60,9 +60,9 @@ struct SettingsRootView: View {
     var body: some View {
         TabView(selection: $navigation.pane) {
             tab(.general, "General", "gearshape") { GeneralSettingsView() }
-            tab(.nook, "Widgets", "square.grid.2x2") { NookSettingsView() }
+            tab(.widgets, "Widgets", "square.grid.2x2") { WidgetsSettingsView() }
             tab(.liveActivities, "Live Activities", "waveform") { LiveActivitiesSettingsView() }
-            tab(.tray, "Files", "folder") { TraySettingsView() }
+            tab(.files, "Files", "folder") { FilesSettingsView() }
             tab(.liquidGlass, "Liquid Glass", "drop") { LiquidSettingsView() }
             tab(.gestures, "Gestures", "hand.draw") { GesturesSettingsView() }
             #if canImport(FanControlKit) // fan-control-integration.md (d): before About

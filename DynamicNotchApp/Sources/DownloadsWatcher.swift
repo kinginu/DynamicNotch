@@ -684,12 +684,12 @@ final class DownloadsWatcher {
     }
 
     func quickLook(_ item: DownloadItem) {
-        TrayQuickLookSource.shared.show([item.url]) // Support/Ext-C2.swift (tray's Quick Look source)
+        FilesQuickLookSource.shared.show([item.url]) // Support/Ext-C2.swift (tray's Quick Look source)
     }
 
-    /// Copies the item into the Tray (Tray.addFilesFromURLs copies when "Copy files" is on).
-    func addToTray(_ item: DownloadItem) {
-        Tray.shared.addFilesFromURLs([item.url])
+    /// Copies the item into the Tray (FilesStore.addFilesFromURLs copies when "Copy files" is on).
+    func addToFiles(_ item: DownloadItem) {
+        FilesStore.shared.addFilesFromURLs([item.url])
     }
 
     func copyToPasteboard(_ item: DownloadItem) {
@@ -832,7 +832,7 @@ final class DownloadsWatcher {
 
     #if DEBUG
     var debugDescription: String {
-        "folder=\(folder?.path ?? "nil") status=\(status) running=\(isRunning) source=\(source != nil) poll=\(pollTimer != nil) visible=\(presence.visibleCount) inNook=\(presence.isInNook) items=\(items.count)/\(totalCount) published=\(published.keys.sorted()) progress=\(progress.map { "\(($0.key as NSString).lastPathComponent):\($0.value.fraction.map { String(format: "%.2f", $0) } ?? "?")/\($0.value.bytes)\($0.value.isStalled ? "/stalled" : "")" }.sorted()) active=\(hasActiveDownloads)/\(activeCount)"
+        "folder=\(folder?.path ?? "nil") status=\(status) running=\(isRunning) source=\(source != nil) poll=\(pollTimer != nil) visible=\(presence.visibleCount) inNook=\(presence.isInWidgets) items=\(items.count)/\(totalCount) published=\(published.keys.sorted()) progress=\(progress.map { "\(($0.key as NSString).lastPathComponent):\($0.value.fraction.map { String(format: "%.2f", $0) } ?? "?")/\($0.value.bytes)\($0.value.isStalled ? "/stalled" : "")" }.sorted()) active=\(hasActiveDownloads)/\(activeCount)"
     }
     #endif
 }

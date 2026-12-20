@@ -6,11 +6,11 @@ import Observation
 
 // One drop target card of the open notch. Used for the Tray card while files are dragged over the notch and
 //   for the AirDrop zone on the right of the tray (always, at the same place and size — see
-//   TrayLayout). Rounded card with an icon, a title and a subtitle; dashed outline at rest, accent
+//   FilesLayout). Rounded card with an icon, a title and a subtitle; dashed outline at rest, accent
 //   fill + solid outline while a drag is over it (`isHovered`), a slightly stronger fill on pointer
 //   hover. Publishes its frame for NotchViewModel.hoveredDropTargetID.
 //   Restyle (2026-10-20): system fills (.quinary / .quaternary), accent colour, text styles — the
-//   shared widget chrome (NookWidgetMetrics) instead of fixed white-with-opacity colours.
+//   shared widget chrome (NotchWidgetMetrics) instead of fixed white-with-opacity colours.
 struct DropAreaTargetView: View {
     enum Icon {
         case symbol(String)
@@ -28,7 +28,7 @@ struct DropAreaTargetView: View {
     var isPointerHovered: Bool = false
 
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius + 4, style: .continuous)
+        RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius + 4, style: .continuous)
     }
 
     var body: some View {
@@ -47,7 +47,7 @@ struct DropAreaTargetView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
         }
-        .padding(NookWidgetMetrics.padding)
+        .padding(NotchWidgetMetrics.padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             shape.fill(isHovered ? AnyShapeStyle(Color.accentColor.opacity(0.22))

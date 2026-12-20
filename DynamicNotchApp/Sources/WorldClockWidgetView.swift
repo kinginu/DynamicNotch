@@ -16,11 +16,11 @@ struct WorldClockWidgetView: View {
         let s = previewSettings ?? settings
         Group {
             if s.clocks.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "globe",
                     title: String(localized: "No clocks"),
                     actionTitle: String(localized: "Add Clocks…"),
-                    action: { NookSettingsNavigation.showWidgetSettings(.worldClocks) }
+                    action: { WidgetsSettingsNavigation.showWidgetSettings(.worldClocks) }
                 )
             } else if let previewDate {
                 tiles(s, at: previewDate)
@@ -31,7 +31,7 @@ struct WorldClockWidgetView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
         #if DEBUG
         .onAppear { DebugHooks.installWorldClockHook() }
         #endif
@@ -44,9 +44,9 @@ struct WorldClockWidgetView: View {
                     .frame(width: WorldClockWidgetLayout.tileWidth(showSeconds: s.showSeconds))
             }
         }
-        .nookWidgetFrame(alignment: .leading)
+        .notchWidgetFrame(alignment: .leading)
         .contextMenu {
-            Button("World Clock Settings…") { NookSettingsNavigation.showWidgetSettings(.worldClocks) }
+            Button("World Clock Settings…") { WidgetsSettingsNavigation.showWidgetSettings(.worldClocks) }
         }
     }
 }
@@ -205,11 +205,11 @@ struct WorldClockTile: View {
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
                 .fill(light ? Color(white: 0.93) : Color(white: 0.16))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
                 .strokeBorder(Color.white.opacity(light ? 0 : 0.08), lineWidth: 1)
         )
         .help(Text(verbatim: "\(clock.displayName) — \(zone.localizedName(for: .generic, locale: .autoupdatingCurrent) ?? zone.identifier)"))

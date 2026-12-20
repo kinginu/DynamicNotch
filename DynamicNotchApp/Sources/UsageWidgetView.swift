@@ -1,7 +1,7 @@
 // Usage widget (2026-10-20), a Screen Time-like summary of the self-collected statistics
 // (UsageTracker): today's total, the last 7 days as bars, today's pickups (unlocks) and the top 5
 // apps with icons and bars relative to the most used one. 5 grid cells (250 pt). Apple-style per
-// Support/NookWidgetChrome.swift. When recording is off the widget offers to turn it on in
+// Support/NotchWidgetChrome.swift. When recording is off the widget offers to turn it on in
 // Settings (it never starts recording by itself).
 import SwiftUI
 import AppKit
@@ -26,21 +26,21 @@ struct UsageWidgetView: View {
             } else {
                 VStack(alignment: .leading, spacing: 6) {
                     UsageWidgetHeader(pickups: nil)
-                    NookWidgetAccessState(
+                    NotchWidgetAccessState(
                         systemImage: "hourglass",
                         title: Text("Usage recording is off"),
                         actionTitle: "Turn On…",
                         prominent: true,
-                        action: { NookSettingsNavigation.showWidgetSettings(.usage) }
+                        action: { WidgetsSettingsNavigation.showWidgetSettings(.usage) }
                     )
-                    NookWidgetFootnote(text: String(localized: "See which apps you use, recorded on this Mac only."),
+                    NotchWidgetFootnote(text: String(localized: "See which apps you use, recorded on this Mac only."),
                                        lineLimit: 2)
                         .frame(maxWidth: .infinity)
                         .multilineTextAlignment(.center)
                 }
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
     }
 }
 
@@ -48,7 +48,7 @@ struct UsageWidgetHeader: View {
     var pickups: Int?
 
     var body: some View {
-        NookWidgetHeader("Usage", systemImage: "hourglass") {
+        NotchWidgetHeader("Usage", systemImage: "hourglass") {
             if let pickups {
                 Text(pickups == 1 ? String(localized: "1 pickup") : String(format: String(localized: "%lld pickups"), pickups))
                     .font(.caption)
@@ -67,7 +67,7 @@ struct UsageSummaryView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             UsageWidgetHeader(pickups: summary.pickupsToday)
-            HStack(alignment: .bottom, spacing: NookWidgetMetrics.spacing) {
+            HStack(alignment: .bottom, spacing: NotchWidgetMetrics.spacing) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: UsageFormatting.duration(summary.todayTotal))
                         .font(.title2.weight(.semibold))
@@ -85,7 +85,7 @@ struct UsageSummaryView: View {
                     .frame(width: 126, height: 40)
             }
             if summary.topApps.isEmpty {
-                NookWidgetPlaceholder(systemImage: "hourglass", title: Text("No app use recorded yet today."))
+                NotchWidgetPlaceholder(systemImage: "hourglass", title: Text("No app use recorded yet today."))
             } else {
                 VStack(spacing: 3) {
                     let top = summary.topApps.first?.seconds ?? 1

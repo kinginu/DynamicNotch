@@ -32,29 +32,29 @@ import Testing
     #endif
 }
 
-@Suite("Tray rename") struct TrayRenameTests {
+@Suite("Tray rename") struct FilesRenameTests {
     private let file = URL(fileURLWithPath: "/tmp/tray/ABC/report.pdf")
 
     @Test func keepsTheWholeTypedName() {
-        #expect(TrayFile.renamedURL(for: file, typed: "report.v2.pdf")?.lastPathComponent == "report.v2.pdf")
-        #expect(TrayFile.renamedURL(for: file, typed: "notes.txt")?.lastPathComponent == "notes.txt")
+        #expect(FilesItem.renamedURL(for: file, typed: "report.v2.pdf")?.lastPathComponent == "report.v2.pdf")
+        #expect(FilesItem.renamedURL(for: file, typed: "notes.txt")?.lastPathComponent == "notes.txt")
     }
 
     @Test func addsTheExtensionWhenNoneIsTyped() {
-        #expect(TrayFile.renamedURL(for: file, typed: "summary")?.lastPathComponent == "summary.pdf")
-        #expect(TrayFile.renamedURL(for: URL(fileURLWithPath: "/tmp/tray/ABC/README"), typed: "INFO")?.lastPathComponent == "INFO")
+        #expect(FilesItem.renamedURL(for: file, typed: "summary")?.lastPathComponent == "summary.pdf")
+        #expect(FilesItem.renamedURL(for: URL(fileURLWithPath: "/tmp/tray/ABC/README"), typed: "INFO")?.lastPathComponent == "INFO")
     }
 
     @Test func staysInTheSameFolder() {
-        #expect(TrayFile.renamedURL(for: file, typed: "x.pdf")?.deletingLastPathComponent().path == "/tmp/tray/ABC")
+        #expect(FilesItem.renamedURL(for: file, typed: "x.pdf")?.deletingLastPathComponent().path == "/tmp/tray/ABC")
     }
 
     @Test func ignoresUnchangedEmptyAndInvalidNames() {
-        #expect(TrayFile.renamedURL(for: file, typed: "report.pdf") == nil)
-        #expect(TrayFile.renamedURL(for: file, typed: "report") == nil)      // + .pdf = unchanged
-        #expect(TrayFile.renamedURL(for: file, typed: "   ") == nil)
-        #expect(TrayFile.renamedURL(for: file, typed: "a/b.pdf") == nil)
-        #expect(TrayFile.renamedURL(for: file, typed: "..") == nil)
+        #expect(FilesItem.renamedURL(for: file, typed: "report.pdf") == nil)
+        #expect(FilesItem.renamedURL(for: file, typed: "report") == nil)      // + .pdf = unchanged
+        #expect(FilesItem.renamedURL(for: file, typed: "   ") == nil)
+        #expect(FilesItem.renamedURL(for: file, typed: "a/b.pdf") == nil)
+        #expect(FilesItem.renamedURL(for: file, typed: "..") == nil)
     }
 }
 

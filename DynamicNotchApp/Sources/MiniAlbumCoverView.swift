@@ -13,8 +13,8 @@ struct MiniAlbumCoverView: Equatable, View {
     private var mediaManager = MediaManager.shared
 
     // this screen's state (per-screen states); was DynamicNotchState.shared
-    @Environment(\.dynamicNotchState) private var envNookState
-    private var nookState: DynamicNotchState { envNookState ?? .shared }
+    @Environment(\.dynamicNotchState) private var envDynamicNotchState
+    private var dynamicNotchState: DynamicNotchState { envDynamicNotchState ?? .shared }
 
     @StoredSetting(.mediaLiveActivitySettings) private var settings
 
@@ -52,7 +52,7 @@ struct MiniAlbumCoverView: Equatable, View {
 
     // 1.05 when the first quick peek is anchored .topLeading, else 1.0
     private var quickPeekScaling: Double {
-        guard let quickPeeks = nookState.quickPeeks else { return 1.0 }
+        guard let quickPeeks = dynamicNotchState.quickPeeks else { return 1.0 }
         return quickPeeks.first?.anchor == .topLeading ? 1.05 : 1.0
     }
 

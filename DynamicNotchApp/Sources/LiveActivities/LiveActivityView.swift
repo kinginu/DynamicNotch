@@ -45,12 +45,12 @@ struct LiveActivityView: View {
         case (.pomodoro, _):
             PomodoroLiveActivityView(side: side, store: .shared)
 
-        case (.tray, .leading):
+        case (.files, .leading):
             Image(systemName: "folder.fill")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.nonShockingWhite)
-        case (.tray, .trailing):
-            TrayFilesCountView()
+        case (.files, .trailing):
+            FilesCountView()
 
         case (.keepAwake, _):
             KeepAwakeLiveActivityView(side: side)

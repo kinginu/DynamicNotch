@@ -9,7 +9,7 @@ import SwiftUI
 
 // NSViewRepresentable that manages the Nook Settings window sizing.
 //   Wraps an NSView subclass (SizingView) that configures the parent NSWindow
-struct NookSettingsWindowSizing: NSViewRepresentable {
+struct WidgetsSettingsWindowSizing: NSViewRepresentable {
 
     // MARK: - Properties
 

@@ -5,9 +5,9 @@ import Foundation
 struct NotesWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Stored grid size (kept for stored-value compatibility).
-    var gridSize: NookGrid.Size = NookGrid.Size(width: .init(value: 1), height: .init(value: 1))
+    var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Show the note title.
     var showTitle: Bool = true
     /// Show the date of each note.
@@ -24,7 +24,7 @@ struct NotesWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashab
 
     static let `default` = NotesWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.notes.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.notes.gridSizeType }
 }
 
 extension NotesWidgetSettings {

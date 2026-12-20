@@ -24,18 +24,18 @@ extension StoredKeys {
 /// Lets the notch ("Open Settings" buttons) and DebugHooks jump to a specific place.
 @MainActor
 @Observable
-final class NookSettingsNavigation {
-    static let shared = NookSettingsNavigation()
+final class WidgetsSettingsNavigation {
+    static let shared = WidgetsSettingsNavigation()
 
     enum Tab: String, Hashable, CaseIterable {
         case general, widgets, dropArea
     }
 
     var tab: Tab = .general
-    var widget: NookWidget? = nil
+    var widget: NotchWidget? = nil
 
     /// Opens Settings ▸ Widgets ▸ Manage with `widget` selected.
-    static func showWidgetSettings(_ widget: NookWidget? = nil) {
+    static func showWidgetSettings(_ widget: NotchWidget? = nil) {
         shared.tab = .widgets
         if let widget { shared.widget = widget }
         WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
@@ -45,7 +45,7 @@ final class NookSettingsNavigation {
 // MARK: - Shared widget styling
 
 /// Small capsule button used inside widgets (dark notch background).
-struct NookCapsuleButtonStyle: ButtonStyle {
+struct WidgetsCapsuleButtonStyle: ButtonStyle {
     var prominent: Bool = false
 
     func makeBody(configuration: Configuration) -> some View {
@@ -63,7 +63,7 @@ struct NookCapsuleButtonStyle: ButtonStyle {
 }
 
 /// Icon-only round button used inside widgets.
-struct NookIconButtonStyle: ButtonStyle {
+struct WidgetsIconButtonStyle: ButtonStyle {
     var size: CGFloat = 22
 
     func makeBody(configuration: Configuration) -> some View {
@@ -120,13 +120,13 @@ final class NoteEditorWindows {
         )
         window.isReleasedWhenClosed = false
         window.title = note.title.isEmpty ? String(localized: "Untitled Note") : note.title
-        window.contentView = NSHostingView(rootView: NoteEditorWindowContent(note: note).nookModelContainer())
+        window.contentView = NSHostingView(rootView: NoteEditorWindowContent(note: note).widgetsModelContainer())
         window.center()
         window.level = .floating
         let token = NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 do {
-                    try NookModelContainer.shared?.mainContext.save()
+                    try WidgetsModelContainer.shared?.mainContext.save()
                 } catch {
                     logger.error("note not saved on window close: \(String(describing: error), privacy: .public)")
                 }

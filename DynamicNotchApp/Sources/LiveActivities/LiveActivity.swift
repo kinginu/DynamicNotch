@@ -8,7 +8,7 @@ import SwiftUI
 /// in its `LiveActivityDescriptor` (LiveActivityDescriptor.swift).
 enum LiveActivity: MetaInfo, CaseIterable, Codable, Hashable, Identifiable, RawRepresentable {
     case media
-    case tray
+    case files
     case calendar
     case updateAvailable
     case bluetoothDevice

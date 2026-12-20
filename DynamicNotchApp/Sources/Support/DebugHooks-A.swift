@@ -1,10 +1,10 @@
 // DEBUG-only DebugHooks commands of the Nook settings / sample data (registered with
 // DebugCommandRegistry by DebugHooks.install).
 //   nooktab:<general|widgets|dropArea>   select a tab of Settings ▸ Widgets
-//   nookwidget:<NookWidget rawValue>      select a widget in Settings ▸ Widgets ▸ Manage (and show that tab)
-//   nookwidgets:<a,b,c>                   set NookSettings.widgets (comma-separated raw values; empty = none)
+//   nookwidget:<NotchWidget rawValue>      select a widget in Settings ▸ Widgets ▸ Manage (and show that tab)
+//   nookwidgets:<a,b,c>                   set WidgetsSettings.widgets (comma-separated raw values; empty = none)
 //   samplenote:<text>                     insert a note (SwiftData)
-//   sampletimer:<seconds>                 start a timer in NookTimersStore.shared
+//   sampletimer:<seconds>                 start a timer in WidgetsTimersStore.shared
 //   deletesample:<title prefix>           delete notes whose title starts with the prefix
 //   NOTE: the SwiftData store (~/Library/Application Support/default.store) is shared by every
 //   instance, including the user's; delete sample data after testing.
@@ -17,20 +17,20 @@ extension DebugHooks {
     @MainActor static func registerCommandsA() {
         let r = DebugCommandRegistry.self
         r.register("nooktab", usage: "nooktab:<general|widgets|dropArea>", "select a tab of Settings ▸ Widgets") { arg in
-            if let tab = NookSettingsNavigation.Tab(rawValue: arg) { NookSettingsNavigation.shared.tab = tab }
+            if let tab = WidgetsSettingsNavigation.Tab(rawValue: arg) { WidgetsSettingsNavigation.shared.tab = tab }
         }
         r.register("nookwidget", usage: "nookwidget:<NookWidget rawValue>", "select a widget in Settings ▸ Widgets ▸ Manage") { arg in
-            if let widget = NookWidget(rawValue: arg) {
-                NookSettingsNavigation.shared.tab = .widgets
-                NookSettingsNavigation.shared.widget = widget
+            if let widget = NotchWidget(rawValue: arg) {
+                WidgetsSettingsNavigation.shared.tab = .widgets
+                WidgetsSettingsNavigation.shared.widget = widget
             }
         }
         r.register("nookwidgets", usage: "nookwidgets:<a,b,c>", "set the Nook's widgets (raw values; empty = none)") { arg in
-            SettingsStore[.nookSettings].widgets = arg.split(separator: ",").compactMap { NookWidget(rawValue: String($0)) }
+            SettingsStore[.widgetsSettings].widgets = arg.split(separator: ",").compactMap { NotchWidget(rawValue: String($0)) }
         }
         r.register("samplenote", usage: "samplenote:<text>", "insert a note (SwiftData; \\n = newline)") { arg in
             #if !DN_CLT_HARNESS
-            if let context = NookModelContainer.shared?.mainContext {
+            if let context = WidgetsModelContainer.shared?.mainContext {
                 let note = Note()
                 note.richText = NSAttributedString(string: arg.replacingOccurrences(of: "\\n", with: "\n"))
                 context.insert(note)
@@ -40,7 +40,7 @@ extension DebugHooks {
         }
         r.register("deletesample", usage: "deletesample:<title prefix>", "delete notes whose title starts with the prefix") { arg in
             #if !DN_CLT_HARNESS
-            if let context = NookModelContainer.shared?.mainContext, !arg.isEmpty {
+            if let context = WidgetsModelContainer.shared?.mainContext, !arg.isEmpty {
                 for note in (try? context.fetch(FetchDescriptor<Note>())) ?? [] where note.title.hasPrefix(arg) {
                     context.delete(note)
                 }
@@ -49,7 +49,7 @@ extension DebugHooks {
             #endif
         }
         r.register("sampletimer", usage: "sampletimer:<seconds>", "start a timer in NookTimersStore") { arg in
-            NookTimersStore.shared.add(label: "", totalSeconds: Int(arg) ?? 60)
+            WidgetsTimersStore.shared.add(label: "", totalSeconds: Int(arg) ?? 60)
         }
     }
 }

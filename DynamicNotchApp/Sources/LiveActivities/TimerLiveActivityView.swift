@@ -4,11 +4,11 @@ import SwiftUI
 /// (docs/ios-timer-reference.md):
 ///   - compact (a timer counts or is paused): leading = orange progress ring around `timer`
 ///     (`pause.fill` when paused), trailing = the remaining time in orange rounded digits;
-///   - alert (a timer ended, NookTimersStore rings): leading = ringing bell + label, trailing = an
+///   - alert (a timer ended, WidgetsTimersStore rings): leading = ringing bell + label, trailing = an
 ///     orange "Stop" capsule button (hover does not open the notch while the alert rings).
 struct TimerLiveActivityView: View {
     var side: LiveActivityView.ActivitySide
-    var store: NookTimersStore
+    var store: WidgetsTimersStore
     var fallbackLabel: String? = nil
 
     @StoredSetting(.timerWidgetSettings) private var settings
@@ -16,7 +16,7 @@ struct TimerLiveActivityView: View {
     /// Side width (`LiveActivityDescriptor.sideWidth`): the alert, or the compact countdown with
     /// room for an hours field while one hour or more remains.
     static func sideWidth(notchHeight: CGFloat) -> CGFloat {
-        let store = NookTimersStore.shared
+        let store = WidgetsTimersStore.shared
         if !store.alertingIDs.isEmpty { return TimerInsets.alertSideWidth }
         return TimerInsets.compactSideWidth(notchHeight: notchHeight,
                                             showsHours: (store.islandEntry?.remainingSeconds ?? 0) >= 3600)
@@ -104,7 +104,7 @@ struct TimerLiveActivityView: View {
 
 /// Dynamic Island "minimal": the timer's ring shown beside another activity.
 struct TimerMinimalView: View {
-    var store: NookTimersStore
+    var store: WidgetsTimersStore
 
     var body: some View {
         if let entry = store.islandEntry {

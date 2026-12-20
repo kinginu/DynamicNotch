@@ -1,15 +1,15 @@
 // Settings of the Timer widget (and the end-of-phase sound / alert duration the
 // Focus widget shares). Key "timerWidgetSettings" (typed key still in Support/Ext-C.swift; pattern:
 // SettingsUI/SettingsDecoding.swift). The running timers and the Recents are stored by
-// NookTimersStore, not here.
+// WidgetsTimersStore, not here.
 import Foundation
 
 struct TimerWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Stored grid size (kept for compatibility; the width comes from the Nook grid).
-    var gridSize: NookGrid.Size = NookGrid.Size(width: .init(value: 1), height: .init(value: 1))
+    var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Show seconds in the countdown.
     var showSeconds: Bool = true
     /// Milliseconds in the countdown (unused: the countdown has one-second resolution).
@@ -44,7 +44,7 @@ struct TimerWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashab
 
     static let `default` = TimerWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.timer.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.timer.gridSizeType }
 }
 
 extension TimerWidgetSettings {

@@ -32,13 +32,13 @@ struct MenuBarItemsWidgetView: View {
     private var showImages: Bool { settings.showItemImages && screenRecording }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             if separatorActive { permissionBanner }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if preview == nil { manager.widgetAppeared() } }
         .onDisappear { if preview == nil { manager.widgetDisappeared() } }
     }
@@ -62,7 +62,7 @@ struct MenuBarItemsWidgetView: View {
             }
             Spacer(minLength: 4)
             if separatorActive {
-                NookRoundIconButton(
+                WidgetsRoundIconButton(
                     systemImage: revealed ? "eye.slash" : "eye",
                     label: revealed ? Text("Hide in Menu Bar") : Text("Show hidden items"),
                     diameter: 22
@@ -79,7 +79,7 @@ struct MenuBarItemsWidgetView: View {
     @ViewBuilder
     private var content: some View {
         if !separatorActive {
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "menubar.rectangle",
                 title: String(localized: "Hiding is off"),
                 message: String(localized: "Turn it on to keep menu bar items here instead of in the menu bar."),
@@ -90,7 +90,7 @@ struct MenuBarItemsWidgetView: View {
                 manager.applySettings()
             }
         } else if items.isEmpty {
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "command",
                 title: String(localized: "No hidden items"),
                 message: revealed
@@ -158,11 +158,11 @@ struct MenuBarItemsWidgetView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(action) { if preview == nil { perform() } }
                 .controlSize(.mini)
-                .nookButtonStyle()
+                .widgetsButtonStyle()
         }
         .padding(.horizontal, 6)
         .padding(.vertical, 4)
-        .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius)
+        .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius)
     }
 }
 
@@ -210,10 +210,10 @@ struct MenuBarItemTile: View {
             }
         }
         .background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
                 .fill(tileFill)
         )
-        .contentShape(RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous))
         .overlay(MouseButtonCatcher(toolTip: item.appName) { right in onClick(item, right) })
         .onHover { hovering = $0 }
         .accessibilityElement(children: .ignore)

@@ -82,7 +82,7 @@ enum NextUpDebug {
     private static func preview(to dir: URL) {
         log()
         let now = Date()
-        let width = NookWidgetLayout.width(of: .nextUp)
+        let width = NotchWidgetLayout.width(of: .nextUp)
         let cases: [(String, [NextUpItem]?)] = [("sample", sample(now: now)), ("live", nil), ("empty", [])]
         for (name, items) in cases {
             WidgetSnapshotter.widget("nextup-\(name)", in: dir, width: width) {

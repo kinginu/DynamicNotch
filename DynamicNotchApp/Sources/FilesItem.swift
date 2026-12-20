@@ -1,4 +1,4 @@
-// TrayFile — one file in the tray: its location, display names, icon and stack membership.
+// FilesItem — one file in the tray: its location, display names, icon and stack membership.
 // Identity for `==` / hashing is the file's inode, so the same file dropped twice is recognised;
 // Tray uses instance identity (`===`) where by-reference items may share an inode.
 //
@@ -13,7 +13,7 @@ import os
 private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", category: "tray")
 
 @Observable
-final class TrayFile: Identifiable, Hashable {
+final class FilesItem: Identifiable, Hashable {
     let id = UUID()
 
     /// Current location of the file.
@@ -24,7 +24,7 @@ final class TrayFile: Identifiable, Hashable {
     var nameTruncated: String
     /// Files dropped together share a stack id.
     var stackID: UUID?
-    /// Finder icon (TrayFileIconView loads a Quick Look thumbnail on top of it).
+    /// Finder icon (FilesItemIconView loads a Quick Look thumbnail on top of it).
     var image: Image
     var addedAt = Date()
     var isImage: Bool
@@ -121,7 +121,7 @@ final class TrayFile: Identifiable, Hashable {
         let fd = url.deletingLastPathComponent().path.withCString { Darwin.open($0, O_EVTONLY) }
         guard fd >= 0 else { return }
         let source = DispatchSource.makeFileSystemObjectSource(fileDescriptor: fd, eventMask: .write, queue: .main)
-        let owner = WeakTrayFile(self)
+        let owner = WeakFilesItem(self)
         source.setEventHandler {
             MainActor.assumeIsolated {
                 // re-read the name / inode of the (possibly renamed) file
@@ -148,13 +148,13 @@ final class TrayFile: Identifiable, Hashable {
         }
     }
 
-    static func == (lhs: TrayFile, rhs: TrayFile) -> Bool {
+    static func == (lhs: FilesItem, rhs: FilesItem) -> Bool {
         lhs.inode == rhs.inode
     }
 }
 
-/// Weak reference to a TrayFile for its dispatch-source handler, which runs on the main queue.
-private final class WeakTrayFile: @unchecked Sendable {
-    weak var file: TrayFile?
-    init(_ file: TrayFile) { self.file = file }
+/// Weak reference to a FilesItem for its dispatch-source handler, which runs on the main queue.
+private final class WeakFilesItem: @unchecked Sendable {
+    weak var file: FilesItem?
+    init(_ file: FilesItem) { self.file = file }
 }

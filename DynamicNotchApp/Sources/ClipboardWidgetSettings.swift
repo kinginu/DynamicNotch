@@ -21,7 +21,7 @@ struct ClipboardWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     static let `default` = ClipboardWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.clipboard.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.clipboard.gridSizeType }
 
     init() {}
 

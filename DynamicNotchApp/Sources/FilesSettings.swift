@@ -6,14 +6,14 @@ import Observation
 
 import Foundation
 
-// Settings for the Files Tray. The legacy keys (trayPosition / autoHide / autoHideDelay / iconSize)
+// Settings for the Files Tray. The legacy keys (filesPosition / autoHide / autoHideDelay / iconSize)
 //   have no use site and are kept for stored-value compatibility; the other options are the ones
 //   the tray implements. Decoding is tolerant (decodeIfPresent), so a
 //   value stored by an older build keeps working.
-struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
+struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
 
     // legacy keys (unused by the UI)
-    var trayPosition: TrayPosition = .rightEdge
+    var filesPosition: FilesPosition = .rightEdge
     var autoHide: Bool = true
     var autoHideDelay: Double = 3.0
     var iconSize: CGFloat = 32.0
@@ -21,11 +21,11 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // show file names under the tray icons
     var showLabels: Bool = true
 
-    // true: dropped files are copied into the tray folder (Tray.addFilesFromURLs copies);
+    // true: dropped files are copied into the tray folder (FilesStore.addFilesFromURLs copies);
     //   false: the tray keeps a reference to the original file.
     var copyFiles: Bool = true
 
-    // keep the tray's files across relaunches (Tray.persist/loadPersistedFiles)
+    // keep the tray's files across relaunches (FilesStore.persist/loadPersistedFiles)
     var keepFilesAfterQuit: Bool = true
 
     // remove a file from the tray once it has been dragged out to another app
@@ -34,9 +34,9 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // show the "Files" live activity beside the notch while the tray has files
     var showLiveActivity: Bool = true
 
-    // MARK: - TrayPosition
+    // MARK: - FilesPosition
 
-    enum TrayPosition: String, Codable, Equatable, Hashable {
+    enum FilesPosition: String, Codable, Equatable, Hashable {
         case rightEdge = "rightEdge"
         case leftEdge = "leftEdge"
     }
@@ -44,7 +44,7 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // MARK: - CodingKeys
 
     enum CodingKeys: String, CodingKey {
-        case trayPosition = "trayPosition" // stored key, keep when renaming the property
+        case filesPosition = "trayPosition" // stored key, keep when renaming the property
         case autoHide, autoHideDelay, iconSize, showLabels
         case copyFiles, keepFilesAfterQuit, removeAfterDraggingOut, showLiveActivity
     }
@@ -54,8 +54,8 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // tolerant decoding: missing keys fall back to the defaults
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        let d = TraySettings()
-        trayPosition = (try? c.decodeIfPresent(TrayPosition.self, forKey: .trayPosition)) ?? d.trayPosition
+        let d = FilesSettings()
+        filesPosition = (try? c.decodeIfPresent(FilesPosition.self, forKey: .filesPosition)) ?? d.filesPosition
         autoHide = (try? c.decodeIfPresent(Bool.self, forKey: .autoHide)) ?? d.autoHide
         autoHideDelay = (try? c.decodeIfPresent(Double.self, forKey: .autoHideDelay)) ?? d.autoHideDelay
         iconSize = (try? c.decodeIfPresent(CGFloat.self, forKey: .iconSize)) ?? d.iconSize

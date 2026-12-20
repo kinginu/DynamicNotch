@@ -73,6 +73,6 @@ struct ClosedNotchActivitiesView: View {
         // Display only — except while a timer alert rings: its "Stop" capsule is a button (hover
         // does not open the notch then, NotchViewModel.hoverOpenSuppressed); the rest of the row
         // opts out of hit testing again so clicks there still open the notch.
-        .allowsHitTesting(activity == .timerExpired && !NookTimersStore.shared.alertingIDs.isEmpty)
+        .allowsHitTesting(activity == .timerExpired && !WidgetsTimersStore.shared.alertingIDs.isEmpty)
     }
 }

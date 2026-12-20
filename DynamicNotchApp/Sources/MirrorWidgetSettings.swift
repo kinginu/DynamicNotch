@@ -7,9 +7,9 @@ import Foundation
 struct MirrorWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Stored grid size (the displayed width follows the camera's aspect).
-    var gridSize: NookGrid.Size = NookGrid.Size(width: .init(value: 1), height: .init(value: 1))
+    var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Camera quality (unused).
     var highQuality: Bool = false
     /// Show a frame around the preview.
@@ -23,7 +23,7 @@ struct MirrorWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hasha
 
     static let `default` = MirrorWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.mirror.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.mirror.gridSizeType }
 }
 
 extension MirrorWidgetSettings {

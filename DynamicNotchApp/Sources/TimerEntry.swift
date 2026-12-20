@@ -1,5 +1,5 @@
 // TimerEntry — one Timer-widget timer (label, duration, remaining time, state), owned and mutated
-// by NookTimersStore on the main actor; views observe it directly.
+// by WidgetsTimersStore on the main actor; views observe it directly.
 import Foundation
 import Observation
 
@@ -60,7 +60,7 @@ final class TimerEntry: Codable, Identifiable {
 
 // MARK: - Presentation helpers
 
-// State meanings used by NookTimersStore:
+// State meanings used by WidgetsTimersStore:
 //   .running   counting down (`expiresAt` set);
 //   .idle      paused (`pause(_:)` sets `.idle` and clears `expiresAt`; `remainingSeconds` is kept);
 //   .cancelled ended (the tick sets `.cancelled` when a timer reaches 0); `.expired` is treated

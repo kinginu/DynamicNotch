@@ -16,7 +16,7 @@ struct BatteriesWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     static let `default` = BatteriesWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.batteries.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.batteries.gridSizeType }
 
     init() {}
 

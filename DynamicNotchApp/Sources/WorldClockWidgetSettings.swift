@@ -102,7 +102,7 @@ struct WorldClockWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, H
 
     static let `default` = WorldClockWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.worldClocks.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.worldClocks.gridSizeType }
 
     init() {}
 
@@ -159,14 +159,14 @@ enum WorldClockWidgetLayout {
     static func width(count: Int, showSeconds: Bool) -> CGFloat {
         guard count > 0 else { return 150 }
         let n = CGFloat(count)
-        return 2 * NookWidgetMetrics.padding + n * tileWidth(showSeconds: showSeconds) + (n - 1) * tileSpacing
+        return 2 * NotchWidgetMetrics.padding + n * tileWidth(showSeconds: showSeconds) + (n - 1) * tileSpacing
     }
 
-    /// Grid cells (fractional, like the Mirror widget) for NookWidgetLayout.cells(of: .worldClocks).
+    /// Grid cells (fractional, like the Mirror widget) for NotchWidgetLayout.cells(of: .worldClocks).
     /// Reads the settings through the store's Observation tracking, so the Nook row re-lays out
     /// when clocks are added or removed.
     static func preferredCells() -> CGFloat {
         let settings = SettingsStore.shared.observedValue(.worldClocksWidgetSettings)
-        return width(count: settings.clocks.count, showSeconds: settings.showSeconds) / NookWidgetLayout.cell
+        return width(count: settings.clocks.count, showSeconds: settings.showSeconds) / NotchWidgetLayout.cell
     }
 }

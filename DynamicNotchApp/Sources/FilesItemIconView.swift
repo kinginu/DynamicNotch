@@ -8,8 +8,8 @@ import QuickLookThumbnailing
 
 // File icon: QuickLook thumbnail when available (generated asynchronously), else
 //   nonShockingWhite if isImage, stroked Rectangle overlay with shadow).
-struct TrayFileIconView: View {
-    var file: TrayFile
+struct FilesItemIconView: View {
+    var file: FilesItem
     @State private var thumbnail: NSImage?
 
     var body: some View {
@@ -27,7 +27,7 @@ struct TrayFileIconView: View {
             }
         }
         .task(id: file.url) {
-            thumbnail = await TrayThumbnails.thumbnail(for: file.url, side: 128)
+            thumbnail = await FilesThumbnails.thumbnail(for: file.url, side: 128)
         }
     }
 }

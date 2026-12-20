@@ -8,8 +8,8 @@ import Observation
 
 // Layout: HStack(center, spacing: 6) { Image; VStack { Text(countdown); Button if expired } }
 //   background RoundedRectangle(cornerRadius: 8, continuous) — red 0.2 when expired, white 0.12 otherwise
-// adds pause/resume and cancel/dismiss controls (NookTimersStore API) and a
-//   progress ring; `state == .cancelled` is what NookTimersStore.tick sets when a timer ends.
+// adds pause/resume and cancel/dismiss controls (WidgetsTimersStore API) and a
+//   progress ring; `state == .cancelled` is what WidgetsTimersStore.tick sets when a timer ends.
 // timer pass (2026-10-20, iOS Clock / Dynamic Island, docs/ios-timer-reference.md):
 //   one row of the multiple-timers list, like a Lock Screen timer Live Activity — orange progress
 //   ring, orange remaining time (dimmed when paused), label, an orange pause / green resume button
@@ -17,7 +17,7 @@ import Observation
 struct TimerRowView: View {
     // the timer this row displays (TimerWidgetView passes `entry:`)
     var entry: TimerEntry
-    var store: NookTimersStore = .shared
+    var store: WidgetsTimersStore = .shared
 
     @StoredSetting(.timerWidgetSettings) private var settings
 
@@ -108,7 +108,7 @@ struct TimerRowView: View {
         .padding(.vertical, 5)
         .padding(.horizontal, 6)
         .background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)  // real init labels
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)  // real init labels
                 .fill(isExpired ? AnyShapeStyle(TimerInsets.tint.opacity(0.2)) : AnyShapeStyle(.quinary))
         )
         .animation(.easeInOut, value: isExpired)
@@ -152,9 +152,9 @@ struct TimerRoundButton: View {
             // does not tint / hide it
             Color.clear
                 .frame(width: diameter, height: diameter)
-                .nookGlass(in: Circle(), tint: tint?.opacity(0.3), interactive: true)
+                .widgetsGlass(in: Circle(), tint: tint?.opacity(0.3), interactive: true)
                 .overlay {
-                    if #available(macOS 26, *), !NookGlass.forceFallback {
+                    if #available(macOS 26, *), !WidgetsGlass.forceFallback {
                         // glass responds to hover / press itself
                     } else {
                         Circle().fill(.primary.opacity(hovering ? 0.08 : 0))
@@ -186,7 +186,7 @@ struct TimerCapsuleButton: View {
         Button(action: action) {
             Capsule().fill(.clear)
                 .frame(maxWidth: .infinity, minHeight: 30, maxHeight: 30)
-                .nookGlass(in: Capsule(), tint: prominent ? tint : nil, interactive: true)
+                .widgetsGlass(in: Capsule(), tint: prominent ? tint : nil, interactive: true)
                 .overlay {
                     Label { title } icon: { Image(systemName: systemImage) }
                         .font(.subheadline.weight(.semibold))

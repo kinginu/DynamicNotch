@@ -1,7 +1,7 @@
 // Reminders widget (Apple Reminders via EventKit, 2026-10-20). Replaces the in-app
 // To-dos widget (TodoWidgetView, discarded with its SwiftData data — user decision).
 //
-// Layout (Apple-native, NookWidgetChrome): list name in the list colour with the open count on
+// Layout (Apple-native, NotchWidgetChrome): list name in the list colour with the open count on
 // the right (like a list header in Reminders), a "New reminder…" field, then the incomplete
 // reminders sorted by due date then creation: an empty circle (list colour when ticked, a second
 // tap within the delay undoes it), the title, and the due date caption (red when overdue).
@@ -15,7 +15,7 @@ struct RemindersWidgetView: View {
     private var manager: RemindersManager { RemindersManager.shared }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.spacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.spacing) {
             if manager.hasAccess {
                 header
                 ReminderCreatorField(onAdd: { manager.add(title: $0) })
@@ -25,8 +25,8 @@ struct RemindersWidgetView: View {
                 accessView
             }
         }
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
         .onAppear { manager.reload() }
         .onChange(of: settings.listIdentifiers) { _, _ in manager.reload() }
     }
@@ -66,7 +66,7 @@ struct RemindersWidgetView: View {
     @ViewBuilder
     private var content: some View {
         if manager.reminders.isEmpty {
-            NookWidgetPlaceholder(systemImage: manager.isLoading ? "ellipsis" : "checkmark.circle",
+            NotchWidgetPlaceholder(systemImage: manager.isLoading ? "ellipsis" : "checkmark.circle",
                                   title: Text(manager.isLoading ? "" : String(localized: "No Reminders")))
         } else {
             // re-evaluates "overdue" once a minute while the Nook is open
@@ -90,7 +90,7 @@ struct RemindersWidgetView: View {
             }
         }
         if let error = manager.lastError {
-            NookWidgetFootnote(text: error, tone: .error)
+            NotchWidgetFootnote(text: error, tone: .error)
         }
     }
 
@@ -101,12 +101,12 @@ struct RemindersWidgetView: View {
         let status = manager.authorizationStatus
         Group {
             if status == .notDetermined {
-                NookWidgetAccessState(systemImage: "checklist", title: Text("Show your reminders here"),
+                NotchWidgetAccessState(systemImage: "checklist", title: Text("Show your reminders here"),
                                       actionTitle: "Allow Access", prominent: true) {
                     Task { await manager.requestAccess() }
                 }
             } else {
-                NookWidgetAccessState(systemImage: "checklist", title: Text("No access to Reminders"),
+                NotchWidgetAccessState(systemImage: "checklist", title: Text("No access to Reminders"),
                                       actionTitle: "Open System Settings", prominent: false) {
                     manager.openSystemSettings()
                 }
@@ -160,7 +160,7 @@ private struct ReminderRowView: View {
         }
         .padding(.vertical, 4)
         .padding(.horizontal, 4)
-        .nookListRowBackground(highlighted: hovering, separatorInset: 28)
+        .widgetsListRowBackground(highlighted: hovering, separatorInset: 28)
         .contentShape(Rectangle())
         .onHover { hovering = $0 }
         .animation(.easeOut(duration: 0.15), value: isCompleting)
@@ -218,7 +218,7 @@ private struct ReminderCreatorField: View {
                 .onExitCommand { text = ""; isActive = false }
                 .accessibilityLabel(Text("New reminder"))
         }
-        .nookFieldChrome(focused: isActive)
+        .widgetsFieldChrome(focused: isActive)
         .onTapGesture { isActive = true }
     }
 }

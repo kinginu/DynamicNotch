@@ -7,12 +7,12 @@ struct RemindersWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
 
     // WidgetPrefs: grid size type follows the widget case
     static let `default` = RemindersWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.reminders.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.reminders.gridSizeType }
 
     /// `calendarIdentifier`s of the Reminders lists shown, in this order. Empty = the default
     /// list for new reminders (Reminders ▸ Settings ▸ Default List).

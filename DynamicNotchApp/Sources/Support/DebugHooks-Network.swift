@@ -50,8 +50,8 @@ enum NetworkWidgetDebug {
 
     static func render(to dir: URL) {
         log()
-        let width = NookWidgetLayout.width(of: .network)
-        let height = NookWidgetLayout.cellHeight
+        let width = NotchWidgetLayout.width(of: .network)
+        let height = NotchWidgetLayout.cellHeight
         WidgetSnapshotter.widget("network-live", in: dir, width: width, height: height, alignment: .top, settle: 0.8) {
             NetworkWidgetView()
         }

@@ -13,7 +13,7 @@ import FanControlUI
 @MainActor
 final class LiveAutomationActions: AutomationActions {
 
-    var nookWidgets: [NookWidget] { SettingsStore[.nookSettings].widgets }
+    var notchWidgets: [NotchWidget] { SettingsStore[.widgetsSettings].widgets }
 
     // MARK: Fan Control
 
@@ -95,11 +95,11 @@ final class LiveAutomationActions: AutomationActions {
     // MARK: Timers
 
     func startTimer(seconds: Int, label: String) {
-        NookTimersStore.shared.add(label: label, totalSeconds: seconds)
+        WidgetsTimersStore.shared.add(label: label, totalSeconds: seconds)
     }
 
     func stopTimers(label: String?) -> Int {
-        let store = NookTimersStore.shared
+        let store = WidgetsTimersStore.shared
         let matching = store.timers.filter { entry in
             guard let label else { return true }
             return entry.label.compare(label, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
@@ -111,7 +111,7 @@ final class LiveAutomationActions: AutomationActions {
     // MARK: Notch
 
     func openNotch() {
-        withAnimation(.notchOpen) { DynamicNotchState.shared.select(.nook) }
+        withAnimation(.notchOpen) { DynamicNotchState.shared.select(.widgets) }
     }
 
     func closeNotch() {
@@ -120,10 +120,10 @@ final class LiveAutomationActions: AutomationActions {
         }
     }
 
-    func showWidget(_ widget: NookWidget) {
-        let pager = NookWidgetPager.shared
-        let pages = pager.pages(SettingsStore[.nookSettings])
-        if let location = NookPagesModel.location(of: widget, in: pages) {
+    func showWidget(_ widget: NotchWidget) {
+        let pager = NotchWidgetPager.shared
+        let pages = pager.pages(SettingsStore[.widgetsSettings])
+        if let location = WidgetPagesModel.location(of: widget, in: pages) {
             // not animated: the notch opens straight onto the page (it sizes itself to that page)
             pager.show(page: location.page, count: pages.count, animated: false)
         }

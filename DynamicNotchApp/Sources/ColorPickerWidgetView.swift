@@ -1,5 +1,5 @@
 // Color Picker widget (2026-10-20), 4 cells (200 pt) × 202 pt. Apple-style per
-// Support/NookWidgetChrome.swift:
+// Support/NotchWidgetChrome.swift:
 //   - a swatch of the current colour: its HEX value, the eyedropper (NSColorSampler — the notch
 //     stays open while the loupe is up), and "Aa" in white and in black with the WCAG contrast
 //     ratio of each, drawn on the colour itself;
@@ -19,12 +19,12 @@ struct ColorPickerWidgetView: View {
     private let historyColumns = 6
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.spacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.spacing) {
             swatch
             valueRow
             history
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { store.start() }
         .onChange(of: settings.historyLimit) { _, _ in store.trim() }
         .onChange(of: store.lastCopied?.date) { _, _ in
@@ -34,7 +34,7 @@ struct ColorPickerWidgetView: View {
                 if copiedFlash == id { withAnimation(.easeOut(duration: 0.2)) { copiedFlash = nil } }
             }
         }
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
         .colorPickerDebugHook()
     }
 
@@ -42,7 +42,7 @@ struct ColorPickerWidgetView: View {
 
     @ViewBuilder
     private var swatch: some View {
-        let shape = RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
         if let color = store.current {
             let text: Color = color.prefersDarkText ? .black : .white
             ZStack(alignment: .topLeading) {
@@ -67,7 +67,7 @@ struct ColorPickerWidgetView: View {
                     }
                     .help(String(localized: "Contrast of white and black text on this color (WCAG)"))
                 }
-                .padding(NookWidgetMetrics.padding)
+                .padding(NotchWidgetMetrics.padding)
             }
             .frame(height: swatchHeight)
         } else {
@@ -92,7 +92,7 @@ struct ColorPickerWidgetView: View {
     }
 
     private var pickButton: some View {
-        NookRoundIconButton(
+        WidgetsRoundIconButton(
             systemImage: store.isSampling ? "eyedropper.full" : "eyedropper",
             label: Text("Pick a Color"),
             diameter: 26,
@@ -144,8 +144,8 @@ struct ColorPickerWidgetView: View {
                 }
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, minHeight: 30)
-                .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius, highlighted: copied)
-                .contentShape(RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius))
+                .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius, highlighted: copied)
+                .contentShape(RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius))
             }
             .buttonStyle(.plain)
             .help(copied ? String(localized: "Copied") : String(localized: "Copy \(settings.format.title) value"))

@@ -4,7 +4,7 @@
 import SwiftUI
 import Charts
 
-enum NookSparklineStyle {
+enum WidgetsSparklineStyle {
     /// Stroke of a sparkline's line marks.
     static let lineStroke = StrokeStyle(lineWidth: 1.25, lineCap: .round, lineJoin: .round)
 
@@ -17,7 +17,7 @@ enum NookSparklineStyle {
 extension View {
     /// Chart chrome of a widget sparkline: hidden axes and legend, the plot area on a rounded
     /// `plotFill`, and `placeholder` centred over it while `showsPlaceholder`.
-    func nookSparklineChrome<Fill: ShapeStyle>(cornerRadius: CGFloat, plotFill: Fill,
+    func widgetsSparklineChrome<Fill: ShapeStyle>(cornerRadius: CGFloat, plotFill: Fill,
                                                showsPlaceholder: Bool, placeholder: Text,
                                                placeholderFont: Font) -> some View {
         chartXAxis(.hidden)

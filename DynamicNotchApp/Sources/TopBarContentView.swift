@@ -10,18 +10,18 @@ import SwiftUI
 
 // Top bar content with tabs, mini player, and circle button in collapsed/expanded states
 struct TopBarContentView: View {
-    @Environment(\.dynamicNotchState) private var envNookState // per-screen state
+    @Environment(\.dynamicNotchState) private var envDynamicNotchState // per-screen state
 
     // MARK: - collapsed
 
-    // Checks DynamicNotchState.mode; returns NookGrid.Point comparison < 9
+    // Checks DynamicNotchState.mode; returns WidgetsGrid.Point comparison < 9
     var collapsed: Bool {
         // Read DynamicNotchState.mode
-        let mode = (envNookState ?? .shared).mode // this screen's state
+        let mode = (envDynamicNotchState ?? .shared).mode // this screen's state
 
-        // Compare NookGrid.Point < 9
+        // Compare WidgetsGrid.Point < 9
         // NotchMode has no associated grid point; treat any non-nook mode as collapsed
-        return mode != .nook
+        return mode != .widgets
     }
 
     // MARK: - liveActivities

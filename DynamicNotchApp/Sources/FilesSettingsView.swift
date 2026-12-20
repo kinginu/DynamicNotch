@@ -1,9 +1,9 @@
-// Settings ▸ Tray: the options the tray implements (TraySettings).
+// Settings ▸ Tray: the options the tray implements (FilesSettings).
 import SwiftUI
 
-struct TraySettingsView: View {
-    @StoredSetting(.traySettings) private var settings
-    private var tray: Tray { Tray.shared }
+struct FilesSettingsView: View {
+    @StoredSetting(.filesSettings) private var settings
+    private var filesStore: FilesStore { FilesStore.shared }
 
     var body: some View {
         SettingsForm {
@@ -21,23 +21,23 @@ struct TraySettingsView: View {
 
             Section {
                 LabeledContent("Items in Files:") {
-                    Text("\(tray.files.count)")
+                    Text("\(filesStore.files.count)")
                         .monospacedDigit()
                 }
                 HStack {
                     Button("Show in Finder") {
-                        if let dir = tray.storageDirectory {
+                        if let dir = filesStore.storageDirectory {
                             NSWorkspace.shared.activateFileViewerSelecting([dir])
                         }
                     }
                     Button("Clear Files", role: .destructive) {
-                        tray.removeAll()
+                        filesStore.removeAll()
                     }
-                    .disabled(tray.files.isEmpty)
+                    .disabled(filesStore.files.isEmpty)
                 }
             }
         }
-        .onChange(of: settings.showLiveActivity) { _, _ in tray.updateLiveActivity() }
-        .onChange(of: settings.keepFilesAfterQuit) { _, _ in tray.filesDidChange() }
+        .onChange(of: settings.showLiveActivity) { _, _ in filesStore.updateLiveActivity() }
+        .onChange(of: settings.keepFilesAfterQuit) { _, _ in filesStore.filesDidChange() }
     }
 }

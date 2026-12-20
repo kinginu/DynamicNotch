@@ -1,5 +1,5 @@
 // NSAttributedStringTransformer — stores `Note.richText` as RTF data in SwiftData
-// (`@Attribute(.transformable(by:))`). Registered by NookModelContainer before the schema is built.
+// (`@Attribute(.transformable(by:))`). Registered by WidgetsModelContainer before the schema is built.
 import AppKit
 import Foundation
 import os

@@ -1,19 +1,19 @@
-// F9: unit tests for NookPagesModel (Sources/Support/NookWidgetPagesModel.swift).
+// F9: unit tests for WidgetPagesModel (Sources/Support/WidgetPagesModel.swift).
 import Foundation
 import Testing
 import SwiftUI
 @testable import DynamicNotchApp
 
-private typealias M = NookPagesModel
+private typealias M = WidgetPagesModel
 
-/// Mirror of NookSettings' stored shape (synthesized Codable, optional page split).
-private struct StoredNookSettings: Codable, Equatable {
+/// Mirror of WidgetsSettings' stored shape (synthesized Codable, optional page split).
+private struct StoredWidgetsSettings: Codable, Equatable {
     var widgets: [String] = []
     var separatorSpacing: Double = 24
     var widgetPages: [[String]]? = nil
 }
 
-@Suite("NookPages storage") struct NookPagesStorageTests {
+@Suite("NookPages storage") struct WidgetPagesStorageTests {
     @Test func nilStoredIsOnePage() {
         #expect(M.pages(stored: nil, flat: ["a", "b"]) == [["a", "b"]])
         #expect(M.pages(stored: [], flat: ["a"]) == [["a"]])
@@ -43,27 +43,27 @@ private struct StoredNookSettings: Codable, Equatable {
     @Test func oldSettingsJSONDecodes() throws {
         // written before pages existed (sorted keys, like SettingsStore)
         let old = #"{"separatorSpacing":24,"widgets":["calendar","media"]}"#
-        let s = try JSONDecoder().decode(StoredNookSettings.self, from: Data(old.utf8))
+        let s = try JSONDecoder().decode(StoredWidgetsSettings.self, from: Data(old.utf8))
         #expect(s.widgetPages == nil)
         #expect(M.pages(stored: s.widgetPages, flat: s.widgets) == [["calendar", "media"]])
         // a single page encodes without the key
         let enc = JSONEncoder(); enc.outputFormatting = .sortedKeys
         #expect(String(decoding: try enc.encode(s), as: UTF8.self) == old)
     }
-    @Test func realNookSettingsMigrateAndRoundTrip() throws {
+    @Test func realWidgetsSettingsMigrateAndRoundTrip() throws {
         let old = #"{"separatorSpacing":24,"widgets":["calendar","media","timer"]}"#
-        var s = try JSONDecoder().decode(NookSettings.self, from: Data(old.utf8))
+        var s = try JSONDecoder().decode(WidgetsSettings.self, from: Data(old.utf8))
         #expect(s.pages == [[.calendar, .media, .timer]])
         s.pages = [[.timer], [.calendar, .media]]
         #expect(s.widgets == [.timer, .calendar, .media])
-        let back = try JSONDecoder().decode(NookSettings.self, from: JSONEncoder().encode(s))
+        let back = try JSONDecoder().decode(WidgetsSettings.self, from: JSONEncoder().encode(s))
         #expect(back.pages == [[.timer], [.calendar, .media]])
         s.pages = [[.media, .timer, .calendar]]
         #expect(s.widgetPages == nil)
     }
 }
 
-@Suite("NookPages editing") struct NookPagesEditingTests {
+@Suite("NookPages editing") struct WidgetPagesEditingTests {
     @Test func moveWithinPage() {
         #expect(M.move("a", toPage: 0, index: 2, in: [["a", "b", "c"]]) == [["b", "c", "a"]])
         #expect(M.move("c", toPage: 0, index: 0, in: [["a", "b", "c"]]) == [["c", "a", "b"]])
@@ -94,7 +94,7 @@ private struct StoredNookSettings: Codable, Equatable {
     }
 }
 
-@Suite("NookPages settings rows") struct NookPagesSettingsRowsTests {
+@Suite("NookPages settings rows") struct WidgetPagesSettingsRowsTests {
     @Test func singlePageHasNoHeaders() {
         #expect(M.rows([["a", "b"]]) == [.item("a"), .item("b")])
         #expect(M.pages(fromRows: [M.Row<String>.item("a")]) == [["a"]])
@@ -125,7 +125,7 @@ private struct StoredNookSettings: Codable, Equatable {
     }
 }
 
-@Suite("NookPages layout") struct NookPagesLayoutTests {
+@Suite("NookPages layout") struct WidgetPagesLayoutTests {
     @Test func clamp() {
         #expect(M.clampPage(3, count: 2) == 1); #expect(M.clampPage(-1, count: 2) == 0); #expect(M.clampPage(0, count: 0) == 0)
     }

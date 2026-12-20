@@ -60,7 +60,7 @@ final class ClipboardHistoryManager {
         load()
         reconcile()
         settingsTask = Task { @MainActor [weak self] in
-            for await _ in SettingsStore.updates([.nookSettings, .clipboardWidgetSettings], initial: false) {
+            for await _ in SettingsStore.updates([.widgetsSettings, .clipboardWidgetSettings], initial: false) {
                 self?.reconcile()
             }
         }
@@ -69,7 +69,7 @@ final class ClipboardHistoryManager {
     private var settings: ClipboardWidgetSettings { SettingsStore[.clipboardWidgetSettings] }
 
     private func reconcile() {
-        let shouldPoll = settings.isRecording && SettingsStore[.nookSettings].widgets.contains(.clipboard)
+        let shouldPoll = settings.isRecording && SettingsStore[.widgetsSettings].widgets.contains(.clipboard)
         if shouldPoll != isPolling {
             shouldPoll ? startPolling() : stopPolling()
         }

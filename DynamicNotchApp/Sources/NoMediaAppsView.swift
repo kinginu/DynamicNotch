@@ -21,10 +21,10 @@ struct NoMediaAppsView: View {
     // restyle (2026-10-20): artwork-sized placeholder tile (music.note on a
     //   quaternary fill, like an empty Now Playing), "Not Playing", and up to four app icons.
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.spacing) {
+        VStack(spacing: NotchWidgetMetrics.spacing) {
             HStack(spacing: 12) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+                    RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
                         .fill(.quaternary)
                     Image(systemName: "music.note")
                         .font(.title2.weight(.medium))

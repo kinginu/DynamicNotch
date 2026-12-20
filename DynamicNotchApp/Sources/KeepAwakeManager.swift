@@ -44,7 +44,7 @@ final class KeepAwakeManager {
     @ObservationIgnored private var started = false
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var settingsTask: Task<Void, Never>?
-    @ObservationIgnored private var nookTask: Task<Void, Never>?
+    @ObservationIgnored private var widgetsSettingsTask: Task<Void, Never>?
     @ObservationIgnored private var settings = SettingsStore[.keepAwakeWidgetSettings]
     /// DEBUG `kalive`: a session that is never written to UserDefaults.
     @ObservationIgnored var persists = true
@@ -64,7 +64,7 @@ final class KeepAwakeManager {
         #endif
 
         if let saved = Self.loadSession() {
-            if settings.resumeAfterRelaunch, Self.widgetInNook,
+            if settings.resumeAfterRelaunch, Self.widgetInWidgets,
                saved.endDate.map({ $0 > Date().addingTimeInterval(1) }) ?? true {
                 begin(saved)
             } else {
@@ -89,16 +89,16 @@ final class KeepAwakeManager {
             }
         }
         // the widget left the Nook: end its session (nothing else would turn the assertion off)
-        nookTask = Task { @MainActor in
-            for await nook in SettingsStore.updates(.nookSettings, initial: true) {
-                if !nook.widgets.contains(.keepAwake), KeepAwakeManager.shared.isActive {
+        widgetsSettingsTask = Task { @MainActor in
+            for await widgetsSettings in SettingsStore.updates(.widgetsSettings, initial: true) {
+                if !widgetsSettings.widgets.contains(.keepAwake), KeepAwakeManager.shared.isActive {
                     KeepAwakeManager.shared.deactivate()
                 }
             }
         }
     }
 
-    private static var widgetInNook: Bool { SettingsStore[.nookSettings].widgets.contains(.keepAwake) }
+    private static var widgetInWidgets: Bool { SettingsStore[.widgetsSettings].widgets.contains(.keepAwake) }
 
     // MARK: control
 

@@ -1,5 +1,5 @@
 // Dropping files onto the notch: NotchDropModifier / NotchDropController (drag lifecycle and drop
-// routing), TrayDropContent (pasteboard content → files) and NotchDropTempFiles (AirDrop shares
+// routing), FilesDropContent (pasteboard content → files) and NotchDropTempFiles (AirDrop shares
 // of generated files and their cleanup).
 //
 // NotchView applies `NotchDropModifier` to the footprint-sized gesture layer behind the content
@@ -8,10 +8,10 @@
 //
 //   - drag enters the notch (or, while the notch is closed and fully transparent, comes near it —
 //     detected with a global mouse-dragged monitor + the drag pasteboard's change count, which
-//     needs no permission) → `DynamicNotchState.shared.mode = .dragging` → TrayView shows the
+//     needs no permission) → `DynamicNotchState.shared.mode = .dragging` → FilesView shows the
 //     drop targets (Tray, AirDrop);
 //   - while dragging, `NotchViewModel.droppingCoords` follows the pointer (SwiftUI global space);
-//     TrayView publishes the targets' frames into `NotchViewModel.targetsCoords`, so
+//     FilesView publishes the targets' frames into `NotchViewModel.targetsCoords`, so
 //     `hoveredDropTargetID` (original logic) names the target under the pointer;
 //   - drop → the items (file URLs, file promises, images, links, text) go to the hovered target
 //     (default: Tray); the notch then shows the tray (or closes after AirDrop);
@@ -41,7 +41,7 @@ struct NotchDropModifier: ViewModifier {
 
 /// Identifiers of the drop targets shown while dragging (keys of NotchViewModel.targetsCoords).
 enum NotchDropTarget: String, CaseIterable {
-    case tray = "tray" // also the DebugHooks `traydrag:` argument
+    case files = "tray" // also the DebugHooks `traydrag:` argument
     case airDrop = "airdrop"
 }
 
@@ -71,9 +71,9 @@ final class NotchDropController {
     init(viewModel: NotchViewModel) {
         self.viewModel = viewModel
         installMonitors()
-        // load the persisted tray at launch (so its `.tray` live activity shows without first
+        // load the persisted tray at launch (so its `.files` live activity shows without first
         // opening the tray); deferred out of the SwiftUI update that creates this controller
-        DispatchQueue.main.async { MainActor.assumeIsolated { _ = Tray.shared } }
+        DispatchQueue.main.async { MainActor.assumeIsolated { _ = FilesStore.shared } }
         #if DEBUG
         Self.debugInstance = self
         #endif
@@ -137,8 +137,8 @@ final class NotchDropController {
         guard info.draggingSource == nil, accepts(info.draggingPasteboard) else { return false }
         cancelExit()
         updateCoords(info)
-        let target = NotchDropTarget(rawValue: viewModel.hoveredDropTargetID ?? "") ?? .tray
-        let target2 = (target == .airDrop && !SettingsStore[.dropAreaSettings].showAirDropTarget) ? .tray : target
+        let target = NotchDropTarget(rawValue: viewModel.hoveredDropTargetID ?? "") ?? .files
+        let target2 = (target == .airDrop && !SettingsStore[.dropAreaSettings].showAirDropTarget) ? .files : target
         return handleDrop(pasteboard: info.draggingPasteboard, target: target2)
     }
 
@@ -169,7 +169,7 @@ final class NotchDropController {
             return true
         }
 
-        if let generated = TrayDropContent.materialize(pasteboard: pasteboard, into: Self.destinationDirectory(for: target)) {
+        if let generated = FilesDropContent.materialize(pasteboard: pasteboard, into: Self.destinationDirectory(for: target)) {
             done(generated)
             return true
         }
@@ -183,8 +183,8 @@ final class NotchDropController {
     /// temporary folder for AirDrop.
     static func destinationDirectory(for target: NotchDropTarget) -> URL {
         switch target {
-        case .tray:
-            return Tray.shared.newItemDirectory()
+        case .files:
+            return FilesStore.shared.newItemDirectory()
         case .airDrop:
             let dir = NotchDropTempFiles.root
                 .appendingPathComponent(UUID().uuidString, isDirectory: true)
@@ -233,15 +233,15 @@ final class NotchDropController {
         viewModel.droppingCoords = nil
         guard !urls.isEmpty else { finish(close: true); return }
         switch target {
-        case .tray:
-            let tray = Tray.shared
-            let own = urls.filter { tray.isStoredCopy($0) }
-            let foreign = urls.filter { !tray.isStoredCopy($0) }
-            if !own.isEmpty { tray.adoptFiles(own) }
-            if !foreign.isEmpty { tray.addFilesFromURLs(foreign) }
+        case .files:
+            let filesStore = FilesStore.shared
+            let own = urls.filter { filesStore.isStoredCopy($0) }
+            let foreign = urls.filter { !filesStore.isStoredCopy($0) }
+            if !own.isEmpty { filesStore.adoptFiles(own) }
+            if !foreign.isEmpty { filesStore.addFilesFromURLs(foreign) }
             ownsDrag = false
-            if state.mode != .tray {
-                withAnimation(.notchOpen) { state.mode = .tray }
+            if state.mode != .files {
+                withAnimation(.notchOpen) { state.mode = .files }
             }
         case .airDrop:
             // like airDropItems(items:), but removes the files this controller generated under
@@ -339,7 +339,7 @@ final class NotchDropController {
 /// Turns non-file pasteboard content (images, links, text) into files, so the
 /// tray (and AirDrop) can hold it. Writes into `directory`; returns nil (and removes the
 /// directory if it is empty) when there is nothing usable.
-enum TrayDropContent {
+enum FilesDropContent {
     static func materialize(pasteboard: NSPasteboard, into directory: URL) -> [URL]? {
         let fileManager = FileManager.default
         try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -431,7 +431,7 @@ final class NotchDropTempFiles: NSObject, NSSharingServiceDelegate {
         service.perform(withItems: fileURLs)
     }
 
-    /// AirDrop zone of the open tray (TrayAirDropZone / AirDropZoneDropView): sends
+    /// AirDrop zone of the open tray (FilesAirDropZone / AirDropZoneDropView): sends
     /// whatever was dropped there — file URLs as they are (tray copies and Finder originals are
     /// never deleted), file promises / images / links / text materialised under `root` first
     /// (removed again when the share finishes). Returns false when nothing usable was dropped.
@@ -448,7 +448,7 @@ final class NotchDropTempFiles: NSObject, NSSharingServiceDelegate {
             NotchDropController.receivePromises(receivers, target: .airDrop) { urls in airDrop(urls) }
             return true
         }
-        if let generated = TrayDropContent.materialize(
+        if let generated = FilesDropContent.materialize(
             pasteboard: pasteboard, into: NotchDropController.destinationDirectory(for: .airDrop)) {
             airDrop(generated)
             return true

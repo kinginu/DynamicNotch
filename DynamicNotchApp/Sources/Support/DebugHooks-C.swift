@@ -28,30 +28,30 @@ extension DebugHooks {
                 guard let controller = NotchDropController.debugInstance else {
                     print("[DebugHooks-C] no NotchDropController"); return
                 }
-                controller.handleDrop(pasteboard: pasteboard, target: .tray)
+                controller.handleDrop(pasteboard: pasteboard, target: .files)
             }
         }
         r.register("traydrag", usage: "traydrag[:tray|airdrop]", "simulate a drag over the notch") { arg in
-            NotchDropController.debugInstance?.debugSimulateDrag(target: NotchDropTarget(rawValue: arg) ?? .tray)
+            NotchDropController.debugInstance?.debugSimulateDrag(target: NotchDropTarget(rawValue: arg) ?? .files)
         }
         r.register("trayenddrag", "end a simulated drag without dropping") { _ in
             NotchDropController.debugInstance?.finish(close: true)
         }
         r.register("trayselect", usage: "trayselect:<index>", "select tray item <index>") { arg in
-            let tray = Tray.shared
-            if let i = Int(arg), tray.files.indices.contains(i) { tray.selectFile(tray.files[i]) }
+            let filesStore = FilesStore.shared
+            if let i = Int(arg), filesStore.files.indices.contains(i) { filesStore.selectFile(filesStore.files[i]) }
         }
         r.register("trayremove", usage: "trayremove:<index>", "remove tray item <index>") { arg in
-            let tray = Tray.shared
-            if let i = Int(arg), tray.files.indices.contains(i) { tray.removeFile(tray.files[i]) }
+            let filesStore = FilesStore.shared
+            if let i = Int(arg), filesStore.files.indices.contains(i) { filesStore.removeFile(filesStore.files[i]) }
         }
         r.register("trayclear", "remove everything from the tray") { _ in
-            Tray.shared.removeAll()
+            FilesStore.shared.removeAll()
         }
         r.register("traystate", "print the tray contents / mode / live activities to stdout") { _ in
-            let tray = Tray.shared
-            print("[DebugHooks-C] mode=\(DynamicNotchState.shared.mode.rawValue) files=\(tray.files.map(\.url.path)) "
-                  + "items=\(tray.trayItems.count) selected=\(tray.selectedFiles.count) "
+            let filesStore = FilesStore.shared
+            print("[DebugHooks-C] mode=\(DynamicNotchState.shared.mode.rawValue) files=\(filesStore.files.map(\.url.path)) "
+                  + "items=\(filesStore.entries.count) selected=\(filesStore.selectedFiles.count) "
                   + "targets=\(NotchDropController.debugInstance?.viewModel.targetsCoords ?? [:]) coords=\(String(describing: NotchDropController.debugInstance?.viewModel.droppingCoords)) hovered=\(String(describing: NotchDropController.debugInstance?.viewModel.hoveredDropTargetID)) "
                   + "liveActivities=\(ActiveLiveActivitiesManager.shared.activeLiveActivities.map(\.id))")
             fflush(stdout)

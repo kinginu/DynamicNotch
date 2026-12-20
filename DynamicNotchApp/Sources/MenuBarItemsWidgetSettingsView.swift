@@ -3,10 +3,10 @@ import SwiftUI
 
 struct MenuBarItemsWidgetSettingsView: View {
     @StoredSetting(.menuBarItemsWidgetSettings) private var settings
-    @StoredSetting(.nookSettings) private var nookSettings
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
     @State private var manager = MenuBarItemsManager.shared
 
-    private var inNook: Bool { nookSettings.widgets.contains(.menuBarItems) }
+    private var inWidgets: Bool { widgetsSettings.widgets.contains(.menuBarItems) }
 
     var body: some View {
         SettingsForm {
@@ -19,13 +19,13 @@ struct MenuBarItemsWidgetSettingsView: View {
                     get: { settings.showHiddenItems },
                     set: { manager.setShowHiddenItems($0) }
                 ))
-                .disabled(!settings.hidingEnabled || !inNook)
+                .disabled(!settings.hidingEnabled || !inWidgets)
                 Toggle("Show item images", isOn: $settings.showItemImages)
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("DynamicNotch adds a separator (‹) to the menu bar. Items to its left are hidden from the menu bar and appear in the Menu Bar widget, where clicking one opens it. To choose which items are hidden, show the separator, then hold ⌘ and drag menu bar items across it.")
                     Text("Quit DynamicNotch or turn hiding off to bring every item back.")
-                    if !inNook {
+                    if !inWidgets {
                         Text("Add the Menu Bar widget to the Widgets tab to use hiding.")
                             .foregroundStyle(.orange)
                     }

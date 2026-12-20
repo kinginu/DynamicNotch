@@ -22,15 +22,15 @@ struct MediaPlayerView: Equatable, View {
     //   (SF Symbols backward.fill / play.fill·pause.fill / forward.fill) centred below.
     var body: some View {
         let track = mediaManager.track
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.spacing) {  // alignment
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.spacing) {  // alignment
             HStack(alignment: .center, spacing: 12) {
                 // Button wrapping AlbumCoverView with ShrinkOnClick
                 Button { mediaManager.openApp() } label: {
                     artwork(track)
                         .frame(width: 64, height: 64)
-                        .clipShape(RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous))
                         .overlay(
-                            RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+                            RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
                                 .strokeBorder(.primary.opacity(0.08), lineWidth: 0.5)
                         )
                         .shadow(color: .black.opacity(0.3), radius: 6, y: 2)

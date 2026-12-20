@@ -62,7 +62,7 @@ extension DebugHooks {
         let cases: [(String, UsageSummary?, Bool?)] = [
             ("live", nil, nil), ("sample", usageSample(), true), ("empty", empty, true), ("off", nil, false),
         ]
-        let width = NookWidgetLayout.cells(of: .usage) * NookWidgetLayout.cell
+        let width = NotchWidgetLayout.cells(of: .usage) * NotchWidgetLayout.cell
         for (name, summary, enabled) in cases {
             WidgetSnapshotter.widget("usage-\(name)", in: dir, width: width) {
                 UsageWidgetView(previewSummary: summary, previewEnabled: enabled)

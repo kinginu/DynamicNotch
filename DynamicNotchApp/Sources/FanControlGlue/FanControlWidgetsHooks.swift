@@ -3,7 +3,7 @@
 // glue on top of FanControlUI.
 //
 // "Pause When Nook Is Hidden" (fan-control-integration.md (b-2)): the host's Nook open /
-// close hook (`FanControlNookVisibility`) and the widgets' appear / disappear fallback
+// close hook (`FanControlWidgetsVisibility`) and the widgets' appear / disappear fallback
 // (`FanControlWidgetPresence`, used by the Fan Control and Temperature widgets).
 
 import Foundation
@@ -12,14 +12,14 @@ import FanControlKit
 import FanControlUI
 
 /// Host hook for "Pause When Nook Is Hidden" (fan-control-integration.md (b)):
-/// call `nookVisibilityChanged(isVisible:)` from the host's Nook open / close
+/// call `widgetsVisibilityChanged(isVisible:)` from the host's Nook open / close
 /// handling. Pausing is driven by the Nook itself, not by the Fan Control widget's
 
 /// always cleared when the Nook opens again. Turning the setting off resumes
 /// polling (`FanControlAlertCoordinator.syncManagerSettings`).
 @MainActor
-enum FanControlNookVisibility {
-    static func nookVisibilityChanged(isVisible: Bool) {
+enum FanControlWidgetsVisibility {
+    static func widgetsVisibilityChanged(isVisible: Bool) {
         // The host reports Nook visibility; the widget's own appear/disappear becomes a fallback only.
         FanControlWidgetPresence.hostReportsVisibility = true
         let general = FanControlSettingKey.general.value
@@ -31,7 +31,7 @@ enum FanControlNookVisibility {
 
 /// How many Fan Control widgets are on screen (one per screen whose Nook is open), and whether
 /// the host reports Nook visibility itself. `hostReportsVisibility` is meant to be set by the
-/// host hook (`FanControlNookVisibility.nookVisibilityChanged`, below —
+/// host hook (`FanControlWidgetsVisibility.widgetsVisibilityChanged`, below —
 /// one line: `FanControlWidgetPresence.hostReportsVisibility = true`); until then the widget's
 /// fallback pause only fires when the last visible widget disappears.
 /// Shared by the Fan Control and Temperature widgets (both need live readings).
@@ -54,7 +54,7 @@ enum FanControlWidgetPresence {
     }
 
     /// Fallback only (fan-control-integration.md (b-2)): pausing is driven by the host's
-    /// FanControlNookVisibility hook, which sees every screen's Nook. A widget's own disappear
+    /// FanControlWidgetsVisibility hook, which sees every screen's Nook. A widget's own disappear
     /// runs after that hook (the Nook content fades out), so it must never re-pause while a
     /// Fan Control / Temperature widget is still shown on another screen, and it stays out of
     /// the way once a host has reported Nook visibility.

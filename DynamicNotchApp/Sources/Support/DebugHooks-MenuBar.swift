@@ -155,9 +155,9 @@ enum MenuBarItemsDebug {
             ("empty", MenuBarItemsPreviewState(items: [])),
             ("off", MenuBarItemsPreviewState(items: [], separatorActive: false)),
         ]
-        let width = NookWidgetLayout.width(of: .menuBarItems)
+        let width = NotchWidgetLayout.width(of: .menuBarItems)
         for (name, state) in states {
-            WidgetSnapshotter.widget("menubar-\(name)", in: dir, width: width, height: NookWidgetLayout.cellHeight) {
+            WidgetSnapshotter.widget("menubar-\(name)", in: dir, width: width, height: NotchWidgetLayout.cellHeight) {
                 MenuBarItemsWidgetView(preview: state)
             }
         }

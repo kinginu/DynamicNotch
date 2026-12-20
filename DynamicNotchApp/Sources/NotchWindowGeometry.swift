@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Size of one screen's notch window and the widest the open notch may be there.
-/// The open notch is exactly as wide as its content (NookWidgetLayout.openWidth); the window is
+/// The open notch is exactly as wide as its content (NotchWidgetLayout.openWidth); the window is
 /// refitted (never during an animation frame: only when that width changes, i.e. when the widget
 /// set / sizes change, at the latest when the notch opens) so the canvas always holds the open
 /// notch plus the spring's overshoot, centred on the screen's notch and clamped to the screen.

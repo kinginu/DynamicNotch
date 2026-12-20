@@ -12,7 +12,7 @@ struct BluetoothWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     static let `default` = BluetoothWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }
 
     init() {}
 

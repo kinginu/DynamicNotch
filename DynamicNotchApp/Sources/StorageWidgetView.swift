@@ -2,7 +2,7 @@
 // red from 95 %) with the volume's SF Symbol inside, its name, and free space in GB or the
 // percentage used (Settings ▸ Widgets ▸ Storage). A single volume gets a large ring with details.
 // Removable / external / disk-image / network volumes have an eject button. Apple-style per
-// Support/NookWidgetChrome.swift; 4 grid cells (200 pt), more than 4 volumes scroll vertically.
+// Support/NotchWidgetChrome.swift; 4 grid cells (200 pt), more than 4 volumes scroll vertically.
 // Data: StorageVolumesManager (60 s + NSWorkspace mount notifications).
 import SwiftUI
 import AppKit
@@ -46,10 +46,10 @@ struct StorageWidgetView: View {
     private var volumes: [StorageVolume] { settings.visible(previewVolumes ?? manager.volumes) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
-            NookWidgetHeader("Storage", systemImage: "internaldrive")
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
+            NotchWidgetHeader("Storage", systemImage: "internaldrive")
             if volumes.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "internaldrive",
                     title: String(localized: "No volumes"),
                     message: manager.lastRefresh == nil && previewVolumes == nil ? nil
@@ -64,11 +64,11 @@ struct StorageWidgetView: View {
                 grid
             }
             if let error = manager.ejectError, previewVolumes == nil {
-                NookWidgetFootnote(text: error, tone: .error, lineLimit: 2, minimumScaleFactor: 0.8)
+                NotchWidgetFootnote(text: error, tone: .error, lineLimit: 2, minimumScaleFactor: 0.8)
                     .onTapGesture { manager.dismissEjectError() }
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear {
             if previewVolumes == nil { manager.setVisible(true) }
             #if DEBUG
@@ -129,7 +129,7 @@ struct StorageEjectButton: View {
                 .controlSize(.mini)
                 .frame(width: diameter, height: diameter)
         } else {
-            NookRoundIconButton(systemImage: "eject.fill",
+            WidgetsRoundIconButton(systemImage: "eject.fill",
                                 label: Text(String(format: String(localized: "Eject “%@”"), name)),
                                 diameter: diameter, action: action)
         }

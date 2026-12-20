@@ -3,6 +3,6 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-struct NookSettingsKey: EnvironmentKey {
-    static let defaultValue: NookSettings = NookSettings()
+struct WidgetsSettingsKey: EnvironmentKey {
+    static let defaultValue: WidgetsSettings = WidgetsSettings()
 }

@@ -4,16 +4,16 @@
 import SwiftUI
 
 struct WidgetsSettingsTabView: View {
-    @StoredSetting(.nookSettings) private var nookSettings
-    @State private var navigation = NookSettingsNavigation.shared
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
+    @State private var navigation = WidgetsSettingsNavigation.shared
 
-    private var selection: NookWidget {
-        navigation.widget ?? nookSettings.widgets.first ?? NookWidget.allCases[0]
+    private var selection: NotchWidget {
+        navigation.widget ?? widgetsSettings.widgets.first ?? NotchWidget.allCases[0]
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            NookWidgetPagesSettingsList() // F9: pages (was `widgetList`)
+            NotchWidgetPagesSettingsList() // F9: pages (was `widgetList`)
                 .frame(width: 230)
             Divider()
             VStack(alignment: .leading, spacing: 0) {
@@ -24,7 +24,7 @@ struct WidgetsSettingsTabView: View {
                     Text(LocalizedStringKey(selection.name))
                         .font(.title3.weight(.semibold))
                     Spacer()
-                    if nookSettings.widgets.contains(selection) {
+                    if widgetsSettings.widgets.contains(selection) {
                         Button("Remove from Widgets") { remove(selection) }
                     } else {
                         Button("Add to Widgets") { add(selection) }
@@ -40,22 +40,22 @@ struct WidgetsSettingsTabView: View {
         }
     }
 
-    // MARK: - Add / remove (through the pages, like the list: NookSettings.addWidget / removeWidget)
+    // MARK: - Add / remove (through the pages, like the list: WidgetsSettings.addWidget / removeWidget)
 
-    private func add(_ widget: NookWidget) {
-        guard !nookSettings.widgets.contains(widget) else { return }
-        nookSettings.addWidget(widget)
+    private func add(_ widget: NotchWidget) {
+        guard !widgetsSettings.widgets.contains(widget) else { return }
+        widgetsSettings.addWidget(widget)
         navigation.widget = widget
     }
 
-    private func remove(_ widget: NookWidget) {
-        nookSettings.removeWidget(widget)
+    private func remove(_ widget: NotchWidget) {
+        widgetsSettings.removeWidget(widget)
     }
 
     // MARK: - Per-widget settings
 
     @ViewBuilder
-    private func settings(for widget: NookWidget) -> some View {
+    private func settings(for widget: NotchWidget) -> some View {
         switch widget {
         case .shortcuts:
             ShortcutsWidgetSettingsView()

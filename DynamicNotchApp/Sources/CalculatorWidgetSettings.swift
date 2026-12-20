@@ -18,7 +18,7 @@ struct CalculatorWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, H
 
     static let `default` = CalculatorWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }
 
     init() {}
 

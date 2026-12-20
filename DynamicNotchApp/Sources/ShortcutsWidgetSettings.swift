@@ -6,9 +6,9 @@ import Foundation
 struct ShortcutsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Stored grid size (kept for stored-value compatibility).
-    var gridSize: NookGrid.Size = NookGrid.Size(width: .init(value: 1), height: .init(value: 1))
+    var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Show the shortcut name.
     var showName: Bool = true
     /// Show the shortcut icon.
@@ -23,9 +23,9 @@ struct ShortcutsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
     static let `default` = ShortcutsWidgetSettings()
 
     /// Width in grid cells (`screenPoints.double * 50` pt).
-    var screenPoints: NookGrid.Point { gridSize.width }
+    var screenPoints: WidgetsGrid.Point { gridSize.width }
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.shortcuts.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.shortcuts.gridSizeType }
 }
 
 extension ShortcutsWidgetSettings {

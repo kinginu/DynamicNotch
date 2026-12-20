@@ -96,7 +96,7 @@ func groupAndSortEventsByDateAndTime(_ events: [EKEvent]) -> [Date: [EKEvent]] {
 // Computes min/mid/max fits for the settings window
 // Accounts for chrome offset
 // Returns fitted frame within visible bounds
-func fittedNookSettingsFrame(
+func fittedWidgetsSettingsFrame(
     current: CGRect,
     visible: CGRect,
     chrome: CGSize,

@@ -4,7 +4,7 @@ import SwiftUI
 struct LiveActivitiesCustomizeSettingsTabView: View {
     @State private var selection: LiveActivity = .media
 
-    private let activities: [LiveActivity] = [.media, .battery, .calendar, .tray, .hud] // F5: + .hud
+    private let activities: [LiveActivity] = [.media, .battery, .calendar, .files, .hud] // F5: + .hud
 
     var body: some View {
         VStack(spacing: 4) {
@@ -24,7 +24,7 @@ struct LiveActivitiesCustomizeSettingsTabView: View {
                 case .media: MediaLiveAcitivitySettingsView()
                 case .battery: BatteryLiveActivitySettingsView()
                 case .calendar: CalendarLiveActivitySettingsView()
-                case .tray: TrayLiveActivitySettingsView()
+                case .files: FilesLiveActivitySettingsView()
                 case .hud: HUDSettingsView() // F5:
                 default: NoOptionsSettingsView()
                 }

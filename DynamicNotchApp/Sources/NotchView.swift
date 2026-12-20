@@ -22,11 +22,11 @@ struct NotchView: View {
 
     /// Hardware notch size of this screen.
     @Environment(\.notchSize) private var screenNotchSize
-    @Environment(\.dynamicNotchState) private var envNookState
+    @Environment(\.dynamicNotchState) private var envDynamicNotchState
     // This screen's window geometry; the widget settings are observed so the open width follows
     // the widget set and sizes.
     @Environment(\.notchWindowGeometry) private var envGeometry
-    @StoredSetting(.nookSettings) private var nookSettings
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
     #if canImport(FanControlKit)
     @StoredSetting(.fanControlWidgetSettings) private var fanWidgetSettings // its size changes the row width
     #endif
@@ -36,7 +36,7 @@ struct NotchView: View {
     /// Offset applied by the width / height fine-tuning views.
     @State private var fineTuningValue: CGFloat = 0
 
-    private var nookState: DynamicNotchState { envNookState ?? .shared }
+    private var dynamicNotchState: DynamicNotchState { envDynamicNotchState ?? .shared }
 
     // MARK: Geometry
 
@@ -61,14 +61,14 @@ struct NotchView: View {
         #if canImport(FanControlKit)
         _ = fanWidgetSettings // observed: the Fan Control widget's size is part of the row width
         #endif
-        let clamped = NookWidgetLayout.openWidth(NookWidgetPager.shared.visibleWidgets(nookSettings), // F9: current page
-                                                 separatorSpacing: nookSettings.separatorSpacing,
+        let clamped = NotchWidgetLayout.openWidth(NotchWidgetPager.shared.visibleWidgets(widgetsSettings), // F9: current page
+                                                 separatorSpacing: widgetsSettings.separatorSpacing,
                                                  maxWidth: geometry.maxOpenWidth)
         return CGSize(
             width: max(width, clamped),
             // the widget row keeps its full height below the notch: a taller notch (built-in display
             // at a "More Space" scaling: 64 pt) would otherwise clip the widgets' bottoms
-            height: max(sz.height + NookWidgetLayout.rowHeight, 250.0)
+            height: max(sz.height + NotchWidgetLayout.rowHeight, 250.0)
         )
     }
 
@@ -78,7 +78,7 @@ struct NotchView: View {
         let activeCount = ActiveLiveActivitiesManager.shared.activeLiveActivities.count
         if activeCount == 0 && !CaptureClosedNotchIndicator.isShown // Capture widget: recording indicator
             && !DownloadsClosedNotchIndicator.isShown { // F8: Downloads widget progress indicator
-            let quickPeeks = nookState.quickPeeks
+            let quickPeeks = dynamicNotchState.quickPeeks
             if quickPeeks == nil || quickPeeks!.isEmpty {
                 return CGSize(width: 0, height: notchSize.height)
             }
@@ -113,7 +113,7 @@ struct NotchView: View {
     /// Liquid-glass hover bloom of the closed notch (nil unless liquid glass is on).
     var beadCatchBand: (size: CGSize, pose: CGFloat)? {
         guard NotchViewFlags.liquidGlass else { return nil }
-        let state = nookState
+        let state = dynamicNotchState
         guard state.mode == .closed else { return nil }
 
         let notchSz = notchSize
@@ -174,7 +174,7 @@ struct NotchView: View {
 
     /// Horizontal scale of the closed notch: hover pop, squashed by the pan (identity when open).
     var actualScaleX: Double {
-        if nookState.mode != .closed { return 1.0 }
+        if dynamicNotchState.mode != .closed { return 1.0 }
         if !viewModel.animatingBack {
             let result = viewModel.panPadding.top * 0.02
             let sign: Double = result <= 0 ? 1.0 : -1.0
@@ -188,7 +188,7 @@ struct NotchView: View {
         if !viewModel.animatingBack {
             var result = viewModel.panPadding.top * 0.0075
             result += viewModel.scaleDown
-            let multiplier: Double = nookState.mode == .closed ? 3.0 : 6.0
+            let multiplier: Double = dynamicNotchState.mode == .closed ? 3.0 : 6.0
             let sign: Double = result <= 0 ? 1.0 : -1.0
             return hoverPop - result * sign * multiplier
         }
@@ -196,20 +196,20 @@ struct NotchView: View {
     }
 
     /// The Nook (widgets) is shown: open on the Nook, or scrubbing the closed notch.
-    var showNook: Bool {
-        switch nookState.mode {
-        case .tray, .dragging: return false
-        case .nook: return true
+    var showWidgets: Bool {
+        switch dynamicNotchState.mode {
+        case .files, .dragging: return false
+        case .widgets: return true
         case .closed: return viewModel.scrubExpansion != nil
         }
     }
 
     /// The closed notch "pops" (×1.25) while hovered, unless pressed or animating back.
     var hoverPop: Double {
-        if nookState.quickPeeks == nil,
+        if dynamicNotchState.quickPeeks == nil,
            viewModel.hovering,
            !viewModel.pressing,
-           nookState.mode == .closed,
+           dynamicNotchState.mode == .closed,
            !viewModel.animatingBack {
             return 1.25
         }
@@ -232,7 +232,7 @@ struct NotchView: View {
     }
 
     var shouldShowIndicator: Bool {
-        guard nookState.indicator != nil else { return false }
+        guard dynamicNotchState.indicator != nil else { return false }
         return NSScreen.main != nil
     }
 
@@ -243,7 +243,7 @@ struct NotchView: View {
         if let scrubValue = viewModel.scrubExpansion {
             value = Double(scrubValue)
         } else {
-            value = (nookState.mode == .closed) ? 0.0 : 1.0
+            value = (dynamicNotchState.mode == .closed) ? 0.0 : 1.0
         }
         var t = (value - Double(start)) / (Double(end) - Double(start))
         if t <= 0 { t = 0 }
@@ -255,7 +255,7 @@ struct NotchView: View {
     private var currentFootprint: CGSize {
         if viewModel.showIntro { return expectedOpenFootprint } // the intro card is open-sized
         if let frame = scrubFrame { return frame }
-        if nookState.mode == .closed {
+        if dynamicNotchState.mode == .closed {
             return CGSize(width: notchSize.width + closedNotchFootprint.width,
                           height: closedNotchFootprint.height)
         }
@@ -273,7 +273,7 @@ struct NotchView: View {
     //     one spring per direction (AnimationsModifier); the widget grid is not rebuilt or
     //     re-laid-out during the animation.
     var cornerRadius: CGFloat {
-        (nookState.mode == .closed && viewModel.scrubExpansion == nil && !viewModel.showIntro) ? 10 : 24
+        (dynamicNotchState.mode == .closed && viewModel.scrubExpansion == nil && !viewModel.showIntro) ? 10 : 24
     }
 
     /// Intro / indicator / (top row + nook or tray), at fixed sizes (see the layout notes above).
@@ -303,14 +303,14 @@ struct NotchView: View {
                     .frame(width: max(footprint.width, notchSize.width), height: notchSize.height)
                     if mountContent {
                         Group {
-                            if nookState.mode == .tray || nookState.mode == .dragging {
-                                TrayView()
+                            if dynamicNotchState.mode == .files || dynamicNotchState.mode == .dragging {
+                                FilesView()
                             } else {
-                                NookView()
+                                WidgetsView()
                             }
                         }
                         // fixed size: the grid is laid out once at the open size, never per frame
-                        .environment(\.nookRowAvailableWidth, openFootprint.width)
+                        .environment(\.widgetsRowAvailableWidth, openFootprint.width)
                         .frame(width: openFootprint.width,
                                height: max(openFootprint.height - notchSize.height, 0),
                                alignment: .top)
@@ -318,7 +318,7 @@ struct NotchView: View {
                         .blur(radius: (1.0 - reveal) * 4.0)
                         .scaleEffect(0.94 + 0.06 * reveal, anchor: .top)
                         .opacity(reveal)
-                        .allowsHitTesting(nookState.mode != .closed)
+                        .allowsHitTesting(dynamicNotchState.mode != .closed)
                         .transition(.opacity)
                     }
                 }
@@ -335,7 +335,7 @@ struct NotchView: View {
         let reveal = openReveal(0.3, 1.0)
         let openFootprint = expectedOpenFootprint
         let canvas = geometry.canvas
-        let isOpen = nookState.mode != .closed || viewModel.scrubExpansion != nil
+        let isOpen = dynamicNotchState.mode != .closed || viewModel.scrubExpansion != nil
 
         notchContent(footprint: footprint, reveal: reveal, openFootprint: openFootprint,
                      isOpen: isOpen, mountContent: isOpen)
@@ -352,25 +352,25 @@ struct NotchView: View {
                 .frame(width: canvas.width, height: canvas.height)
         }
         .coordinateSpace(name: "drop-zone")
-        .modifier(ShapeModifier(viewModel: viewModel, state: nookState, footprint: footprint, cornerRadius: cornerRadius, canvas: canvas))
+        .modifier(ShapeModifier(viewModel: viewModel, state: dynamicNotchState, footprint: footprint, cornerRadius: cornerRadius, canvas: canvas))
         #if canImport(FanControlKit) // fan-control-integration.md (b-2): pause fan polling while the Nook is hidden
-        .onChange(of: nookState.mode, initial: true) { _, _ in
+        .onChange(of: dynamicNotchState.mode, initial: true) { _, _ in
             // per-screen states: the Nook is visible while any screen shows it; idempotent
-            FanControlNookVisibility.nookVisibilityChanged(isVisible: DynamicNotchState.anyScreen(in: .nook))
+            FanControlWidgetsVisibility.widgetsVisibilityChanged(isVisible: DynamicNotchState.anyScreen(in: .widgets))
         }
         #endif
         // refit this screen's window when the open width changes (widget set / sizes); not per frame
         .onChange(of: openFootprint, initial: true) { _, size in
             viewModel.openFootprintSize = size
-            geometry.fit(openWidth: max(size.width, NookWidgetLayout.windowOpenWidth(nookSettings, maxWidth: geometry.maxOpenWidth))) // F9: widest page
+            geometry.fit(openWidth: max(size.width, NotchWidgetLayout.windowOpenWidth(widgetsSettings, maxWidth: geometry.maxOpenWidth))) // F9: widest page
         }
         .offset(x: scrubLateralOffset)
         .scaleEffect(x: actualScaleX, y: actualScaleY, anchor: .top)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .modifier(LockedIndicatorModifier(state: nookState))
-        .modifier(AnimationsModifier(state: nookState, hovering: viewModel.hovering))
-        .modifier(GesturesModifier(viewModel: viewModel, state: nookState))
-        .modifier(EnvironmentsModifier(viewModel: viewModel, state: nookState, notchSize: notchSize))
+        .modifier(LockedIndicatorModifier(state: dynamicNotchState))
+        .modifier(AnimationsModifier(state: dynamicNotchState, hovering: viewModel.hovering))
+        .modifier(GesturesModifier(viewModel: viewModel, state: dynamicNotchState))
+        .modifier(EnvironmentsModifier(viewModel: viewModel, state: dynamicNotchState, notchSize: notchSize))
         .modifier(SideEffectsModifier())
         .onChange(of: FullscreenMonitor.shared.fullScreenStateDict, initial: false) { _, _ in
             viewModel.update(settings: GeneralSettings.defaultValue,
@@ -379,9 +379,9 @@ struct NotchView: View {
         }
         .onChange(of: isDisabledDueToFullScreen, initial: false) { _, disabled in
             // close the notch while a fullscreen app is frontmost
-            if disabled && nookState.mode != .closed {
+            if disabled && dynamicNotchState.mode != .closed {
                 withAnimation(.notchClose) {
-                    nookState.mode = .closed
+                    dynamicNotchState.mode = .closed
                 }
             }
         }
@@ -535,7 +535,7 @@ extension NotchView {
                 let animation: Animation = NotchViewFlags.liquidGlass ? .liquidHoverOut : .notchClose
                 let notch = self.state
                 viewModel.scheduleGuardedClose {
-                    guard !notch.locked, notch.mode == .nook || notch.mode == .tray else { return }
+                    guard !notch.locked, notch.mode == .widgets || notch.mode == .files else { return }
                     withAnimation(animation) { notch.mode = .closed }
                 }
             } else if state.mode == .closed {
@@ -553,7 +553,7 @@ extension NotchView {
         private func openNotch() {
             let animation: Animation = NotchViewFlags.liquidGlass ? .liquidOpenFootprint : .notchOpen
             withAnimation(animation) {
-                state.select(DynamicNotchState.preferredOpenMode == .tray ? .tray : .nook)
+                state.select(DynamicNotchState.preferredOpenMode == .files ? .files : .widgets)
             }
         }
 
@@ -579,7 +579,7 @@ extension NotchView {
                     viewModel.endScrub()
                     // after a drop the notch is in the tray, but no hover-out will come (drag sessions
                     // do not report hover): arm the guarded close so it closes once the pointer is away
-                    if old == .dragging, new == .tray, !viewModel.hovering { applyHover(false) }
+                    if old == .dragging, new == .files, !viewModel.hovering { applyHover(false) }
                     if new == .closed { viewModel.cancelHoverGuard() }
                 }
         }
@@ -660,8 +660,8 @@ extension NotchView {
         let state: DynamicNotchState
         var notchSize: CGSize = .zero
 
-        var nookWidgetsWidth: NookGrid.Point {
-            NookSettings.defaultValue.widgetsWidth
+        var notchWidgetsWidth: WidgetsGrid.Point {
+            WidgetsSettings.defaultValue.widgetsWidth
         }
 
         func openNotch(in mode: DynamicNotchState.NotchMode) {

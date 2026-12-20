@@ -3,7 +3,7 @@
 // Control profile list); clicking a row makes it the default. Below the outputs an output volume
 // slider with a mute button, below the inputs a level meter of the default input (only while the
 // widget is visible and microphone access is granted; otherwise no meter). Apple-style per
-// Support/NookWidgetChrome.swift. Data: AudioDevicesManager (CoreAudio).
+// Support/NotchWidgetChrome.swift. Data: AudioDevicesManager (CoreAudio).
 import SwiftUI
 import AppKit
 import CoreAudio
@@ -13,7 +13,7 @@ enum AudioDevicesWidgetLayout {
     static let oneColumnCells: CGFloat = 4    // 200 pt: outputs only
     static let twoColumnCells: CGFloat = 8    // 400 pt: outputs | inputs
 
-    /// Grid cells (NookWidgetLayout.cells(of: .audioDevices)).
+    /// Grid cells (NotchWidgetLayout.cells(of: .audioDevices)).
     static func preferredCells() -> CGFloat {
         guard Thread.isMainThread else { return twoColumnCells }
         return MainActor.assumeIsolated { cells(for: SettingsStore[.audioDevicesWidgetSettings]) }
@@ -59,7 +59,7 @@ struct AudioDevicesWidgetView: View {
 
     var body: some View {
         let s = snapshot
-        HStack(alignment: .top, spacing: NookWidgetMetrics.spacing + 4) {
+        HStack(alignment: .top, spacing: NotchWidgetMetrics.spacing + 4) {
             column(title: String(localized: "Output"), icon: "speaker.wave.2", devices: s.outputs,
                    selected: s.defaultOutputID, input: false) {
                 if preview == nil { AirPodsListeningModeRow(output: s.outputs.first { $0.id == s.defaultOutputID }) } // F7:
@@ -72,7 +72,7 @@ struct AudioDevicesWidgetView: View {
                 }
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear {
             guard preview == nil else { return }
             manager.start()
@@ -90,10 +90,10 @@ struct AudioDevicesWidgetView: View {
 
     private func column<Footer: View>(title: String, icon: String, devices: [AudioDevice], selected: AudioObjectID,
                                       input: Bool, @ViewBuilder footer: () -> Footer) -> some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
-            NookWidgetHeaderLabel(title: Text(title), systemImage: icon)
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
+            NotchWidgetHeaderLabel(title: Text(title), systemImage: icon)
             if devices.isEmpty {
-                NookWidgetEmptyState(systemImage: input ? "mic.slash" : "speaker.slash",
+                NotchWidgetEmptyState(systemImage: input ? "mic.slash" : "speaker.slash",
                                      title: input ? String(localized: "No input devices") : String(localized: "No output devices"))
             } else {
                 ScrollView(.vertical, showsIndicators: false) {
@@ -126,7 +126,7 @@ struct AudioDevicesWidgetView: View {
                     .foregroundStyle(muted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
                     .frame(width: 22, height: 22)
                     .contentShape(Circle())
-                    .nookGlass(in: Circle(), interactive: true)
+                    .widgetsGlass(in: Circle(), interactive: true)
             }
             .buttonStyle(.plain)
             .disabled(s.isMuted == nil)
@@ -173,12 +173,12 @@ struct AudioDeviceRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                NookIconBadge(systemImage: device.systemImage(input: input), diameter: 20, symbolSize: 11,
+                WidgetsIconBadge(systemImage: device.systemImage(input: input), diameter: 20, symbolSize: 11,
                               isActive: isSelected)
                 Text(device.name)
                     .font(.callout)
                     .fontWeight(isSelected ? .semibold : .regular)
-                    .foregroundStyle(NookSelectionTextStyle.style(isSelected: isSelected, colorScheme: colorScheme))
+                    .foregroundStyle(WidgetsSelectionTextStyle.style(isSelected: isSelected, colorScheme: colorScheme))
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .minimumScaleFactor(0.85)
@@ -192,7 +192,7 @@ struct AudioDeviceRow: View {
             .padding(.leading, 3)
             .padding(.trailing, 8)
             .frame(height: AudioDevicesWidgetLayout.rowHeight)
-            .nookSelectionPill(isSelected: isSelected, hovering: hovering)
+            .widgetsSelectionPill(isSelected: isSelected, hovering: hovering)
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }

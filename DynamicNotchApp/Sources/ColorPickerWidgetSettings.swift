@@ -39,7 +39,7 @@ struct ColorPickerWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, 
 
     static let `default` = ColorPickerWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }   // width: NookWidgetLayout.cells (4 = 200 pt)
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }   // width: NotchWidgetLayout.cells (4 = 200 pt)
 
     init() {}
 

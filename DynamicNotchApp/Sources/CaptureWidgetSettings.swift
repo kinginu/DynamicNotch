@@ -6,7 +6,7 @@ import Foundation
 enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
     case desktop
     case clipboard
-    case tray = "tray"
+    case files = "tray"
 
     var id: String { rawValue }
 
@@ -14,7 +14,7 @@ enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
         switch self {
         case .desktop:   return String(localized: "Desktop")
         case .clipboard: return String(localized: "Clipboard")
-        case .tray:      return String(localized: "Files")
+        case .files:      return String(localized: "Files")
         }
     }
 
@@ -22,7 +22,7 @@ enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
         switch self {
         case .desktop:   return "menubar.dock.rectangle"
         case .clipboard: return "doc.on.clipboard"
-        case .tray:      return "folder"
+        case .files:      return "folder"
         }
     }
 }
@@ -60,7 +60,7 @@ struct CaptureWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hash
 
     static let `default` = CaptureWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }
 
     init() {}
 

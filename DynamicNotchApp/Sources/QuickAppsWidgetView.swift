@@ -11,8 +11,8 @@ import UniformTypeIdentifiers
 //   truncated — "Bitwar…"). Each app is a ROW: its 30 pt icon with the full name to the right in one
 //   line (names hidden when "Show app names" is off → icon-only columns). Up to 5 rows per column;
 //   further apps start a new column and the widget grows by it
-//   (`QuickAppsWidgetLayout.shared.preferredCells()` for `NookWidgetLayout.cells(of: .quickApps)`).
-//   A small "+" row at the end of the last column adds apps. Shared machinery: `NookRowColumns*`
+//   (`QuickAppsWidgetLayout.shared.preferredCells()` for `NotchWidgetLayout.cells(of: .quickApps)`).
+//   A small "+" row at the end of the last column adds apps. Shared machinery: `WidgetsRowColumns*`
 //   in WidgetUI/WidgetRowColumns.swift.
 struct QuickAppsWidgetView: View {
     @StoredSetting(.quickAppsPaths) private var paths
@@ -28,13 +28,13 @@ struct QuickAppsWidgetView: View {
     var body: some View {
         Group {
             if apps.isEmpty {
-                NookWidgetEmptyState(systemImage: "square.grid.3x3",
+                NotchWidgetEmptyState(systemImage: "square.grid.3x3",
                                      title: String(localized: "No apps"),
                                      actionTitle: String(localized: "Add Apps…"),
                                      action: { QuickAppsPicker.addApps() })
-                    .padding(NookWidgetMetrics.padding)
+                    .padding(NotchWidgetMetrics.padding)
             } else {
-                NookRowColumnsView(
+                WidgetsRowColumnsView(
                     items: apps,
                     plan: QuickAppsWidgetLayout.plan(for: apps, showNames: showNames),
                     addTitle: QuickAppsWidgetLayout.addTitle,
@@ -46,15 +46,15 @@ struct QuickAppsWidgetView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
         #if DEBUG
-        .onAppear { NookRowWidgetsDebug.install() }
+        .onAppear { RowWidgetsDebug.install() }
         #endif
     }
 }
 
 /// Column plan of the Quick Apps widget for the grid (see `ShortcutsWidgetLayout`):
-///   `NookWidgetLayout.cells(of: .quickApps)` reads `QuickAppsWidgetLayout.shared.preferredCells()`,
+///   `NotchWidgetLayout.cells(of: .quickApps)` reads `QuickAppsWidgetLayout.shared.preferredCells()`,
 ///   which tracks the stored app list and the "Show app names" setting.
 @Observable
 final class QuickAppsWidgetLayout {
@@ -94,8 +94,8 @@ final class QuickAppsWidgetLayout {
         FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
     }
 
-    static func plan(for apps: [URL], showNames: Bool) -> NookRowColumnsPlan {
-        NookRowColumnsPlan(names: apps.map(displayName(of:)), showNames: showNames, addTitle: addTitle)
+    static func plan(for apps: [URL], showNames: Bool) -> WidgetsRowColumnsPlan {
+        WidgetsRowColumnsPlan(names: apps.map(displayName(of:)), showNames: showNames, addTitle: addTitle)
     }
 
     /// Widget width in 50 pt grid cells (fractional). Reading it in a view body tracks the apps.
@@ -115,11 +115,11 @@ private struct QuickAppButton: View {
         Button {
             NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
         } label: {
-            NookIconRow(hovering: hovering, showsText: showName) {
+            WidgetsIconRow(hovering: hovering, showsText: showName) {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: url.path))
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: NookRowColumnsMetrics.appIconDrawSize, height: NookRowColumnsMetrics.appIconDrawSize)
+                    .frame(width: WidgetsRowColumnsMetrics.appIconDrawSize, height: WidgetsRowColumnsMetrics.appIconDrawSize)
                     .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
             } title: {
                 Text(verbatim: name)

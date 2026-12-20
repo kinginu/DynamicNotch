@@ -1,5 +1,5 @@
 // Note — the SwiftData model of a Notes-widget note (rich text, or code with a language), stored
-// in the app's model container (NookModelContainer). `richText` is persisted through
+// in the app's model container (WidgetsModelContainer). `richText` is persisted through
 // NSAttributedStringTransformer (`@Attribute(.transformable(by:))`).
 //
 // DN_CLT_HARNESS: the Command Line Tools harness (Package.swift) has no SwiftDataMacros plugin, so

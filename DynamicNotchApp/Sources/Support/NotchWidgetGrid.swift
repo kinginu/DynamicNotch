@@ -1,30 +1,30 @@
-// Nook widget row: NookWidget → View dispatch.
+// Nook widget row: NotchWidget → View dispatch.
 //
-// Turns the enabled `NookSettings.widgets` into widget views (fan-control-integration.md (b)) and
+// Turns the enabled `WidgetsSettings.widgets` into widget views (fan-control-integration.md (b)) and
 // lays them out in one row:
-//   - widths are multiples of the 50 pt grid cell (`NookSettings.widgetsWidthInPoints`
+//   - widths are multiples of the 50 pt grid cell (`WidgetsSettings.widgetsWidthInPoints`
 //     multiplies grid cells by 50); the per-widget cell counts below are chosen so each widget's
 //     content fits (`gridSizeType` is not used for the width);
-//   - widgets are separated by a hairline with `NookSettings.separatorSpacing` extra space on
+//   - widgets are separated by a hairline with `WidgetsSettings.separatorSpacing` extra space on
 //     both sides;
 //   - the row is `rowHeight` (218 pt) tall below the top bar, whatever the notch height (the open
 //     notch is notch height + 218, at least 250 — NotchView.expectedOpenFootprint);
 //   - the open notch is exactly as wide as this row (`openWidth`: at least `minOpenWidth` for the
 //     top bar, at most 80 % of the screen — NotchWindowGeometry.maxOpenWidth); a wider row scrolls
-//     horizontally inside the notch (`\.nookRowAvailableWidth`), with edge fades on the sides
+//     horizontally inside the notch (`\.widgetsRowAvailableWidth`), with edge fades on the sides
 //     that have more content.
 // F9 (2026-10-20): widget pages and drag-to-reorder. The widgets can be split into pages
-//   (`NookSettings.pages`, NookWidgetPagesModel.swift): with several, the pages sit side by side
+//   (`WidgetsSettings.pages`, WidgetPagesModel.swift): with several, the pages sit side by side
 //   and slide (two-finger swipe, ← / →, page dots below the row), and the open notch takes the
 //   current page's width. Review fix (2026-10-21): all cells are placed by hand in one container
 //   keyed by widget (a widget keeps its view across pages, and one page is a strip of one), and
-//   only the pages on screen are mounted (`NookWidgetPager.livePages`). Press and hold a widget to lift it, drag to
+//   only the pages on screen are mounted (`NotchWidgetPager.livePages`). Press and hold a widget to lift it, drag to
 //   reorder (live reflow), hold at the notch's edge to carry it to the neighbouring page, release to
-//   drop (saved to the settings). Event handling and state: NookWidgetPager.swift.
+//   drop (saved to the settings). Event handling and state: NotchWidgetPager.swift.
 import SwiftUI
 
-enum NookWidgetLayout {
-    /// Original grid cell width (NookSettings.widgetsWidthInPoints: cells × 50).
+enum NotchWidgetLayout {
+    /// Original grid cell width (WidgetsSettings.widgetsWidthInPoints: cells × 50).
     static let cell: CGFloat = 50
     /// Base gap between two widgets (plus `separatorSpacing` on each side of the separator).
     static let spacing: CGFloat = 8
@@ -43,12 +43,12 @@ enum NookWidgetLayout {
     static let edgeFade: CGFloat = 28
 
     /// Open notch width for a widget row: the row's exact width, clamped to [minOpenWidth, maxWidth].
-    static func openWidth(_ widgets: [NookWidget], separatorSpacing: CGFloat, maxWidth: CGFloat) -> CGFloat {
+    static func openWidth(_ widgets: [NotchWidget], separatorSpacing: CGFloat, maxWidth: CGFloat) -> CGFloat {
         min(max(rowWidth(widgets, separatorSpacing: separatorSpacing), minOpenWidth), max(maxWidth, minOpenWidth))
     }
 
     /// Grid cells per widget.
-    static func cells(of widget: NookWidget) -> CGFloat {
+    static func cells(of widget: NotchWidget) -> CGFloat {
         switch widget {
         case .calendar:  return 4.4   // 220 pt: 7-day strip + event list
         case .media:     return 5     // 250 pt (.doubleWide)
@@ -87,7 +87,7 @@ enum NookWidgetLayout {
         }
     }
 
-    static func width(of widget: NookWidget) -> CGFloat {
+    static func width(of widget: NotchWidget) -> CGFloat {
         (cells(of: widget) * cell).rounded()
     }
 
@@ -97,11 +97,11 @@ enum NookWidgetLayout {
     }
 
     /// Width of the whole widget row (used by NotchView for the open footprint).
-    static func rowWidth(_ widgets: [NookWidget]) -> CGFloat {
-        rowWidth(widgets, separatorSpacing: SettingsStore[.nookSettings].separatorSpacing)
+    static func rowWidth(_ widgets: [NotchWidget]) -> CGFloat {
+        rowWidth(widgets, separatorSpacing: SettingsStore[.widgetsSettings].separatorSpacing)
     }
 
-    static func rowWidth(_ widgets: [NookWidget], separatorSpacing: CGFloat) -> CGFloat {
+    static func rowWidth(_ widgets: [NotchWidget], separatorSpacing: CGFloat) -> CGFloat {
         guard !widgets.isEmpty else { return 0 }
         return widgets.map(width(of:)).reduce(0, +)
             + separatorWidth(separatorSpacing) * CGFloat(widgets.count - 1)
@@ -109,25 +109,25 @@ enum NookWidgetLayout {
     }
 }
 
-private struct NookRowAvailableWidthKey: EnvironmentKey {
+private struct WidgetsRowAvailableWidthKey: EnvironmentKey {
     static let defaultValue: CGFloat = 820
 }
 
 extension EnvironmentValues {
     /// Width of the open notch the widget row is shown in (set by NotchView).
-    var nookRowAvailableWidth: CGFloat {
-        get { self[NookRowAvailableWidthKey.self] }
-        set { self[NookRowAvailableWidthKey.self] = newValue }
+    var widgetsRowAvailableWidth: CGFloat {
+        get { self[WidgetsRowAvailableWidthKey.self] }
+        set { self[WidgetsRowAvailableWidthKey.self] = newValue }
     }
 }
 
-struct NookWidgetGrid: View {
-    @StoredSetting(.nookSettings) private var nookSettings
-    @Environment(\.nookRowAvailableWidth) private var availableWidth
+struct NotchWidgetGrid: View {
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
+    @Environment(\.widgetsRowAvailableWidth) private var availableWidth
     @Environment(\.notchWindowGeometry) private var windowGeometry
     // F9: pages / drag state (shared) and this window's pointer, trackpad and key handling
-    @State private var pager = NookWidgetPager.shared
-    @State private var interaction = NookGridInteraction()
+    @State private var pager = NotchWidgetPager.shared
+    @State private var interaction = WidgetsGridInteraction()
 
     struct EdgeAmounts: Equatable {
         var leading: CGFloat = 0
@@ -136,14 +136,14 @@ struct NookWidgetGrid: View {
 
     /// One mounted widget: where it is in the pages.
     private struct Placement: Identifiable {
-        var widget: NookWidget
+        var widget: NotchWidget
         var page: Int
         var index: Int
-        var id: NookWidget { widget }
+        var id: NotchWidget { widget }
     }
 
     var body: some View {
-        let pages = pager.pages(nookSettings)
+        let pages = pager.pages(widgetsSettings)
         let geo = geometry(pages)
         Group {
             if pages.count == 1 && pages[0].isEmpty {
@@ -155,7 +155,7 @@ struct NookWidgetGrid: View {
         // a reader view being replaced reports nil after its successor reported the window: keep it
         // (zero-sized and not hit-testable: AppKit hit testing must find the widgets' controls)
         .background(alignment: .topLeading) {
-            NookGridWindowReader { if let w = $0 { interaction.window = w } }
+            WidgetsGridWindowReader { if let w = $0 { interaction.window = w } }
                 .frame(width: 0, height: 0)
                 .allowsHitTesting(false)
         }
@@ -165,30 +165,30 @@ struct NookWidgetGrid: View {
         .onAppear {
             interaction.install()
             #if DEBUG
-            NookWidgetPagesDebug.install()
+            NotchWidgetPagesDebug.install()
             #endif
         }
         .onDisappear { interaction.uninstall() }
     }
 
-    private func geometry(_ pages: [[NookWidget]]) -> NookGridGeometry {
-        NookGridGeometry(pages: pages, current: pager.pageIndex(count: pages.count), containerWidth: availableWidth,
-                         maxOpenWidth: windowGeometry?.maxOpenWidth ?? 820, separatorSpacing: nookSettings.separatorSpacing,
+    private func geometry(_ pages: [[NotchWidget]]) -> WidgetsGridGeometry {
+        WidgetsGridGeometry(pages: pages, current: pager.pageIndex(count: pages.count), containerWidth: availableWidth,
+                         maxOpenWidth: windowGeometry?.maxOpenWidth ?? 820, separatorSpacing: widgetsSettings.separatorSpacing,
                          scrollOffsets: interaction.scroll.offsets, swipeOffset: pager.swipeOffset)
     }
 
     // MARK: Pages
 
-    /// Every page's cells in one container, each placed at its model frame (`NookGridGeometry`, the
+    /// Every page's cells in one container, each placed at its model frame (`WidgetsGridGeometry`, the
     /// numbers hit testing and the drag use): one page is just a strip of one. Two rules:
-    ///   - only the pages on screen are mounted (`NookWidgetPager.livePages`: the current page, the
+    ///   - only the pages on screen are mounted (`NotchWidgetPager.livePages`: the current page, the
     ///     neighbours while a swipe shows them, the pages of a running page slide), so widgets on
     ///     hidden pages run no onAppear work (the Camera widget would turn the camera on);
 
     ///     (drag + edge dwell) or adding a page keeps its view and @State (a calculator's input, the
     ///     camera session).
-    /// Overflowing pages scroll by hand (`NookGridInteraction.scrollWheel`), with edge fades.
-    private func strip(_ geo: NookGridGeometry) -> some View {
+    /// Overflowing pages scroll by hand (`WidgetsGridInteraction.scrollWheel`), with edge fades.
+    private func strip(_ geo: WidgetsGridGeometry) -> some View {
         let live = pager.livePages(count: geo.pages.count)
         let placements = live.sorted().flatMap { p in
             geo.pages[p].enumerated().map { Placement(widget: $1, page: p, index: $0) }
@@ -197,15 +197,15 @@ struct NookWidgetGrid: View {
         return ZStack(alignment: .topLeading) {
             ForEach(live.sorted().filter { geo.pages[$0].isEmpty }, id: \.self) { p in
                 emptyPage
-                    .frame(width: geo.pageWidth(p), height: NookWidgetLayout.rowHeight, alignment: .top)
+                    .frame(width: geo.pageWidth(p), height: NotchWidgetLayout.rowHeight, alignment: .top)
                     .offset(x: geo.pageX(p))
                     .allowsHitTesting(false)
             }
             ForEach(separators(placements, geo), id: \.key) { sep in
                 separator
-                    .frame(height: NookWidgetLayout.cellHeight)
+                    .frame(height: NotchWidgetLayout.cellHeight)
                     .pageMask(page: sep.page, geometry: geo, at: sep.x, fade: edgeAmounts(sep.page, geo), unmasked: false)
-                    .offset(x: sep.x, y: NookWidgetLayout.topPadding)
+                    .offset(x: sep.x, y: NotchWidgetLayout.topPadding)
                     .allowsHitTesting(false)
             }
             ForEach(placements) { item in
@@ -213,23 +213,23 @@ struct NookWidgetGrid: View {
                     .transition(.asymmetric(insertion: .offset(x: shift), removal: .identity))
             }
         }
-        .frame(width: availableWidth, height: NookWidgetLayout.rowHeight, alignment: .topLeading)
+        .frame(width: availableWidth, height: NotchWidgetLayout.rowHeight, alignment: .topLeading)
         .frame(maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
         .overlay(alignment: .top) {
             if geo.isPaged {
                 pageDots(count: geo.pages.count, current: geo.current)
-                    .offset(y: NookWidgetLayout.topPadding + NookWidgetLayout.cellHeight)
+                    .offset(y: NotchWidgetLayout.topPadding + NotchWidgetLayout.cellHeight)
             }
         }
     }
 
     /// Pages mounted for a page slide come in from where they would have been before it (else they
     /// would appear at their final place while the others slide).
-    private func insertionShift(_ geo: NookGridGeometry) -> CGFloat {
+    private func insertionShift(_ geo: WidgetsGridGeometry) -> CGFloat {
         guard let from = pager.transitionFrom, from != geo.current, geo.pages.indices.contains(from) else { return 0 }
         let w = geo.pageWidths
-        return NookPagesModel.pageOffset(widths: w, current: geo.current) - NookPagesModel.pageOffset(widths: w, current: from)
+        return WidgetPagesModel.pageOffset(widths: w, current: geo.current) - WidgetPagesModel.pageOffset(widths: w, current: from)
             + pager.transitionSwipe
     }
 
@@ -242,14 +242,14 @@ struct NookWidgetGrid: View {
     }
 
     /// The hairlines between neighbouring cells of the mounted pages (leading x of each gap).
-    private func separators(_ placements: [Placement], _ geo: NookGridGeometry) -> [Separator] {
+    private func separators(_ placements: [Placement], _ geo: WidgetsGridGeometry) -> [Separator] {
         placements.filter { $0.index > 0 }.map { item in
             let f = geo.cellFrame(page: item.page, index: item.index)
             return Separator(page: item.page, index: item.index, x: f.minX - geo.gap)
         }
     }
 
-    private func edgeAmounts(_ p: Int, _ geo: NookGridGeometry) -> EdgeAmounts {
+    private func edgeAmounts(_ p: Int, _ geo: WidgetsGridGeometry) -> EdgeAmounts {
         let hidden = geo.hiddenContent(p)
         return EdgeAmounts(leading: hidden.leading, trailing: hidden.trailing)
     }
@@ -257,16 +257,16 @@ struct NookWidgetGrid: View {
     /// One widget at its slot; the lifted one follows the pointer (its slot moves with the live
     /// reflow, the offset is computed from the same model change, so the two cancel out on screen).
     /// Clipped to its page (with the page's edge fades) unless lifted.
-    private func cell(_ item: Placement, geometry geo: NookGridGeometry) -> some View {
+    private func cell(_ item: Placement, geometry geo: WidgetsGridGeometry) -> some View {
         let widget = item.widget
         let lifted = pager.dragged == widget && pager.dragOwner == interaction.id
         let slot = geo.cellFrame(page: item.page, index: item.index)
         let lift = lifted ? liftOffset(widget, geometry: geo) : .zero
-        return NookWidgetContentView(widget: widget)
-            .frame(width: NookWidgetLayout.width(of: widget), height: NookWidgetLayout.cellHeight, alignment: .top)
+        return NotchWidgetContentView(widget: widget)
+            .frame(width: NotchWidgetLayout.width(of: widget), height: NotchWidgetLayout.cellHeight, alignment: .top)
             .clipped()
             // where press-and-hold lifts this widget (its header label), in cell coordinates
-            .overlayPreferenceValue(NookWidgetLiftHandlesKey.self) { anchors in
+            .overlayPreferenceValue(NotchWidgetLiftHandlesKey.self) { anchors in
                 GeometryReader { proxy in
                     let rects = anchors.map { proxy[$0] }
                     Color.clear.onChange(of: rects, initial: true) { _, r in interaction.liftHandles[widget] = r }
@@ -281,7 +281,7 @@ struct NookWidgetGrid: View {
             .zIndex(lifted ? 1 : 0)
     }
 
-    private func liftOffset(_ widget: NookWidget, geometry geo: NookGridGeometry) -> CGSize {
+    private func liftOffset(_ widget: NotchWidget, geometry geo: WidgetsGridGeometry) -> CGSize {
         guard let slot = geo.frame(of: widget) else { return .zero }
         let x = pager.dragPoint.x - pager.grabOffset.width - slot.minX
         let y = pager.dragPoint.y - pager.grabOffset.height - slot.minY
@@ -298,7 +298,7 @@ struct NookWidgetGrid: View {
                     Circle()
                         .fill(Color.white.opacity(p == current ? 0.9 : 0.3))
                         .frame(width: 6, height: 6)
-                        .frame(width: 14, height: NookWidgetLayout.bottomPadding)
+                        .frame(width: 14, height: NotchWidgetLayout.bottomPadding)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -314,7 +314,7 @@ struct NookWidgetGrid: View {
             .fill(Color.white.opacity(0.08))
             .frame(width: 1)
             .padding(.vertical, 18)
-            .padding(.horizontal, (NookWidgetLayout.separatorWidth(nookSettings.separatorSpacing) - 1) / 2)
+            .padding(.horizontal, (NotchWidgetLayout.separatorWidth(widgetsSettings.separatorSpacing) - 1) / 2)
     }
 
     /// A page without widgets (added in Settings, or emptied by dragging): a drop target.
@@ -329,12 +329,12 @@ struct NookWidgetGrid: View {
                 .foregroundStyle(.secondary)
         }
         .foregroundStyle(.white.opacity(0.7))
-        .frame(width: NookWidgetLayout.minOpenWidth - 2 * NookWidgetLayout.horizontalPadding, height: NookWidgetLayout.cellHeight)
+        .frame(width: NotchWidgetLayout.minOpenWidth - 2 * NotchWidgetLayout.horizontalPadding, height: NotchWidgetLayout.cellHeight)
         .background {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.15), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
         }
-        .padding(.top, NookWidgetLayout.topPadding)
+        .padding(.top, NotchWidgetLayout.topPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
     }
@@ -349,10 +349,10 @@ struct NookWidgetGrid: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Button("Open Settings") {
-                NookSettingsNavigation.shared.tab = .widgets
+                WidgetsSettingsNavigation.shared.tab = .widgets
                 WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
             }
-            .buttonStyle(NookCapsuleButtonStyle())
+            .buttonStyle(WidgetsCapsuleButtonStyle())
             .padding(.top, 4)
         }
         .foregroundStyle(.white.opacity(0.8))
@@ -366,24 +366,24 @@ private extension View {
     /// page never draws over another), with the page's edge fades. `unmasked` (the lifted widget)
     /// keeps the same structure with a mask that covers everything, so lifting never changes the
     /// view's identity.
-    func pageMask(page p: Int, geometry geo: NookGridGeometry, at x: CGFloat,
-                  fade: NookWidgetGrid.EdgeAmounts, unmasked: Bool) -> some View {
+    func pageMask(page p: Int, geometry geo: WidgetsGridGeometry, at x: CGFloat,
+                  fade: NotchWidgetGrid.EdgeAmounts, unmasked: Bool) -> some View {
         let huge: CGFloat = 20_000
         let width = unmasked ? huge : geo.pageWidth(p)
         let dx = unmasked ? -huge / 2 : geo.pageX(p) - x
         return mask(alignment: .topLeading) {
-            NookWidgetGrid.edgeFadeMask(unmasked ? NookWidgetGrid.EdgeAmounts() : fade)
-                .frame(width: width, height: NookWidgetLayout.rowHeight + 2 * 60)
+            NotchWidgetGrid.edgeFadeMask(unmasked ? NotchWidgetGrid.EdgeAmounts() : fade)
+                .frame(width: width, height: NotchWidgetLayout.rowHeight + 2 * 60)
                 .offset(x: dx, y: -60)
         }
     }
 }
 
-extension NookWidgetGrid {
+extension NotchWidgetGrid {
     /// Opaque in the middle, fading out over `edgeFade` at an edge with hidden content (the fade
     /// grows in over the first points scrolled, so the row's own padding is never faded at rest).
     static func edgeFadeMask(_ hidden: EdgeAmounts) -> some View {
-        let fade = NookWidgetLayout.edgeFade
+        let fade = NotchWidgetLayout.edgeFade
         let lead = min(hidden.leading, fade), trail = min(hidden.trailing, fade)
         return HStack(spacing: 0) {
             LinearGradient(colors: [.black.opacity(0), .black], startPoint: .leading, endPoint: .trailing)
@@ -396,7 +396,7 @@ extension NookWidgetGrid {
 }
 
 /// F9: reports the hosting window (the notch window) to the grid's event handling.
-private struct NookGridWindowReader: NSViewRepresentable {
+private struct WidgetsGridWindowReader: NSViewRepresentable {
     let onWindow: (NSWindow?) -> Void
 
     func makeNSView(context: Context) -> ReaderView {
@@ -420,8 +420,8 @@ private struct NookGridWindowReader: NSViewRepresentable {
 }
 
 /// The widget → view switch (fan-control-integration.md (b) adds `case .fanControl` here).
-struct NookWidgetContentView: View {
-    let widget: NookWidget
+struct NotchWidgetContentView: View {
+    let widget: NotchWidget
 
     var body: some View {
         switch widget {

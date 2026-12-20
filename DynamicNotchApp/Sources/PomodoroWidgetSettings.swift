@@ -28,7 +28,7 @@ struct PomodoroWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Has
 
     static let `default` = PomodoroWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.pomodoro.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.pomodoro.gridSizeType }
 
     init() {}
 

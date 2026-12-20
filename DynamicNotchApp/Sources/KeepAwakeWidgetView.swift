@@ -1,4 +1,4 @@
-// Keep Awake widget (2026-10-20). Apple-style per Support/NookWidgetChrome.swift: header
+// Keep Awake widget (2026-10-20). Apple-style per Support/NotchWidgetChrome.swift: header
 // (title + on/off switch), a ring around a cup that empties as the countdown runs, the remaining
 // time and what is kept awake, and duration chips (15m / 1h / 2h / ∞) that start or restart a
 // session. KeepAwakeManager holds the IOKit assertion.
@@ -27,7 +27,7 @@ struct KeepAwakeWidgetView: View {
     private var allowDisplaySleep: Bool { preview?.allowDisplaySleep ?? settings.allowDisplaySleep }
 
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(spacing: NotchWidgetMetrics.stackSpacing) {
             header
             if let preview {
                 content(now: preview.now)
@@ -38,13 +38,13 @@ struct KeepAwakeWidgetView: View {
             }
             chips
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if preview == nil { manager.start() } }
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
     }
 
     private var header: some View {
-        NookWidgetHeader("Keep Awake", systemImage: session != nil ? "cup.and.saucer.fill" : "cup.and.saucer") {
+        NotchWidgetHeader("Keep Awake", systemImage: session != nil ? "cup.and.saucer.fill" : "cup.and.saucer") {
             Toggle(isOn: Binding(
                 get: { session != nil },
                 set: { on in
@@ -124,7 +124,7 @@ struct KeepAwakeWidgetView: View {
     private var chips: some View {
         HStack(spacing: 4) {
             ForEach(KeepAwakeDuration.allCases, id: \.self) { duration in
-                NookChip(isSelected: session?.duration == duration, horizontalPadding: 4) {
+                WidgetsChip(isSelected: session?.duration == duration, horizontalPadding: 4) {
                     guard preview == nil else { return }
                     manager.activate(duration)
                 } label: {

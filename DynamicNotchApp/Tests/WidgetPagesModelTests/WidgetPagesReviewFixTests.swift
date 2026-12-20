@@ -5,9 +5,9 @@ import Foundation
 import Testing
 @testable import DynamicNotchApp
 
-private typealias M = NookPagesModel
+private typealias M = WidgetPagesModel
 
-@Suite("NookPages settings add / remove") struct NookPagesAddRemoveTests {
+@Suite("NookPages settings add / remove") struct WidgetPagesAddRemoveTests {
     @Test func addingGoesToTheLastPageOnce() {
         #expect(M.adding("c", to: [["a"], ["b"]]) == [["a"], ["b", "c"]])
         #expect(M.adding("a", to: [["a"], ["b"]]) == [["a"], ["b"]])
@@ -22,7 +22,7 @@ private typealias M = NookPagesModel
     /// Finding: the detail pane's Remove left `widgetPages` stale, and Add put the widget back at
     /// its old page position instead of the last page.
     @Test func settingsRemoveThenAddUpdatesThePageSplit() {
-        var s = NookSettings()
+        var s = WidgetsSettings()
         s.pages = [[.calendar, .media], [.notes]]
         s.removeWidget(.notes)
         #expect(!s.widgets.contains(.notes))
@@ -34,9 +34,9 @@ private typealias M = NookPagesModel
     }
 }
 
-@Suite("Nook grid geometry scrolling") struct NookGridScrollGeometryTests {
-    private func geometry(_ pages: [[NookWidget]], width: CGFloat, scroll: [Int: CGFloat] = [:]) -> NookGridGeometry {
-        NookGridGeometry(pages: pages, current: 0, containerWidth: width, maxOpenWidth: width,
+@Suite("Nook grid geometry scrolling") struct WidgetsGridScrollGeometryTests {
+    private func geometry(_ pages: [[NotchWidget]], width: CGFloat, scroll: [Int: CGFloat] = [:]) -> WidgetsGridGeometry {
+        WidgetsGridGeometry(pages: pages, current: 0, containerWidth: width, maxOpenWidth: width,
                          separatorSpacing: 24, scrollOffsets: scroll)
     }
 
@@ -47,7 +47,7 @@ private typealias M = NookPagesModel
         #expect(g.maxScroll(0) == max)
         #expect(g.scroll(0) == max)
         #expect(g.hiddenContent(0).trailing == 0)
-        #expect(g.cellFrame(page: 0, index: 0).minX == NookWidgetLayout.horizontalPadding - max)
+        #expect(g.cellFrame(page: 0, index: 0).minX == NotchWidgetLayout.horizontalPadding - max)
     }
 
     @Test func fittingPageNeverScrolls() {
@@ -58,10 +58,10 @@ private typealias M = NookPagesModel
     }
 }
 
-@Suite("Nook pager live pages") @MainActor struct NookPagerLivePagesTests {
+@Suite("Nook pager live pages") @MainActor struct NotchWidgetPagerLivePagesTests {
     /// Finding: every page's widgets were mounted (an off-page Camera widget turned the camera on).
     @Test func onlyTheCurrentPageIsMountedAtRest() {
-        let pager = NookWidgetPager()
+        let pager = NotchWidgetPager()
         #expect(pager.livePages(count: 3) == [0])
         pager.currentPage = 1
         #expect(pager.livePages(count: 3) == [1])
@@ -73,7 +73,7 @@ private typealias M = NookPagesModel
     }
 
     @Test func aPageSlideKeepsBothPagesMounted() {
-        let pager = NookWidgetPager()
+        let pager = NotchWidgetPager()
         pager.show(page: 2, count: 3)
         #expect(pager.currentPage == 2)
         #expect(pager.livePages(count: 3) == [0, 2])
@@ -81,13 +81,13 @@ private typealias M = NookPagesModel
     }
 }
 
-@Suite("Nook grid swipes", .serialized) @MainActor struct NookGridSwipeTests {
-    private func withDraft(_ pages: [[NookWidget]], _ body: (NookGridInteraction) -> Void) {
-        let pager = NookWidgetPager.shared
+@Suite("Nook grid swipes", .serialized) @MainActor struct WidgetsGridSwipeTests {
+    private func withDraft(_ pages: [[NotchWidget]], _ body: (WidgetsGridInteraction) -> Void) {
+        let pager = NotchWidgetPager.shared
         let saved = (pager.currentPage, pager.draftPages, pager.dragged)
         pager.draftPages = pages
         pager.currentPage = 0
-        let g = NookGridInteraction()
+        let g = WidgetsGridInteraction()
         g.containerWidth = 300
         g.maxOpenWidth = 300
         g.gridFrame = CGRect(x: 0, y: 0, width: 300, height: 218)
@@ -97,7 +97,7 @@ private typealias M = NookPagesModel
         (pager.currentPage, pager.draftPages, pager.dragged) = saved
     }
 
-    private func sample(_ dx: CGFloat, _ phase: NSEvent.Phase) -> NookGridInteraction.ScrollSample {
+    private func sample(_ dx: CGFloat, _ phase: NSEvent.Phase) -> WidgetsGridInteraction.ScrollSample {
         .init(dx: dx, dy: 0, precise: true, phase: phase)
     }
 
@@ -108,10 +108,10 @@ private typealias M = NookPagesModel
             let at = CGPoint(x: 150, y: 100)
             #expect(!g.scrollWheel(sample(0, .began), at: at))
             #expect(g.scrollWheel(sample(-40, .changed), at: at))
-            #expect(NookWidgetPager.shared.isSwiping)
-            NookWidgetPager.shared.dragged = .calendar
+            #expect(NotchWidgetPager.shared.isSwiping)
+            NotchWidgetPager.shared.dragged = .calendar
             #expect(g.scrollWheel(sample(0, .ended), at: at))
-            #expect(!NookWidgetPager.shared.isSwiping)
+            #expect(!NotchWidgetPager.shared.isSwiping)
         }
     }
 
@@ -120,9 +120,9 @@ private typealias M = NookPagesModel
             let at = CGPoint(x: 150, y: 100)
             _ = g.scrollWheel(sample(0, .began), at: at)
             _ = g.scrollWheel(sample(-40, .changed), at: at)
-            #expect(NookWidgetPager.shared.isSwiping)
+            #expect(NotchWidgetPager.shared.isSwiping)
             _ = g.scrollWheel(sample(0, .began), at: at)   // the previous end was lost
-            #expect(!NookWidgetPager.shared.isSwiping)
+            #expect(!NotchWidgetPager.shared.isSwiping)
         }
     }
 
@@ -136,7 +136,7 @@ private typealias M = NookPagesModel
             #expect(g.scrollWheel(sample(-10_000, .changed), at: at))
             #expect(g.scrollOffsets[0] == g.geometry().maxScroll(0))
             #expect(g.scrollWheel(sample(0, .ended), at: at))
-            #expect(!NookWidgetPager.shared.isSwiping)
+            #expect(!NotchWidgetPager.shared.isSwiping)
         }
     }
 

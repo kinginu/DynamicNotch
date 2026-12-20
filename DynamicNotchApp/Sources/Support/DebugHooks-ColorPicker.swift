@@ -43,7 +43,7 @@ enum ColorPickerDebug {
             store.isPreview = wasPreview
         }
         let light = [PickedColor(red: 1.0, green: 0.85, blue: 0.4)] + Array(sample.prefix(5))
-        let width = NookWidgetLayout.cell * 4
+        let width = NotchWidgetLayout.cell * 4
         for (name, colors) in [("sample", sample), ("light", light), ("empty", [PickedColor]())] {
             store.setPreviewColors(colors)
             WidgetSnapshotter.widget("colorpicker-\(name)", in: dir, width: width) { ColorPickerWidgetView() }

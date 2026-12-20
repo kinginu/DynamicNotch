@@ -76,7 +76,7 @@ struct WeatherWidgetView: View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             content(now: previewNow ?? context.date)
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if !isPreview { manager.start() } }
         .onDisappear { if !isPreview { manager.stop() } }
         .onChange(of: settings.locationMode) { _, _ in if !isPreview { manager.settingsChanged() } }
@@ -88,7 +88,7 @@ struct WeatherWidgetView: View {
         if let forecast {
             tile(forecast, now: now)
         } else if let error {
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "cloud.sun",
                 title: String(localized: "Weather unavailable"),
                 message: error,
@@ -145,7 +145,7 @@ struct WeatherWidgetView: View {
         .padding(10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.cornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.cornerRadius, style: .continuous)
                 .fill(skyGradient(isDay: f.current.isDay, code: f.current.code))
         )
         .environment(\.colorScheme, .dark)

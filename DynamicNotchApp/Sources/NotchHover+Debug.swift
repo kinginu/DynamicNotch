@@ -19,7 +19,7 @@ extension NotchInteractionMonitor {
                         let vm = kit.dynamicnotchWindow.flatMap { NotchViewModel.debugByWindow.object(forKey: $0) }
                         NSLog("[DebugHooks] hoverprobe %@ screen %u: mode=%@ hovering=%d suppressed=%d alerting=%d", what, id,
                               kit.notchState.mode.rawValue, (vm?.hovering ?? false) ? 1 : 0,
-                              NotchViewModel.hoverOpenSuppressed ? 1 : 0, NookTimersStore.shared.alertingIDs.count)
+                              NotchViewModel.hoverOpenSuppressed ? 1 : 0, WidgetsTimersStore.shared.alertingIDs.count)
                     }
                 }
                 switch arg {
@@ -31,7 +31,7 @@ extension NotchInteractionMonitor {
                     let t = Timer(timeInterval: 0.5, repeats: false) { _ in MainActor.assumeIsolated { log(arg + " +0.5s") } }
                     RunLoop.main.add(t, forMode: .common)
                 case "stop":
-                    NookTimersStore.shared.stopAllAlerts()
+                    WidgetsTimersStore.shared.stopAllAlerts()
                     log("stop")
                 default:
                     log("state")
@@ -46,7 +46,7 @@ extension NotchInteractionMonitor {
 extension NotchInteractionMonitor {
     /// DEBUG `notchgeom` (log, per screen: screen frame, notch size, row width, max/actual open
     /// width, open footprint, window frame, canvas; per widget: width and the height its content
-    /// asks for in a `NookWidgetLayout.cellHeight` cell — more than that is clipped inside the cell).
+    /// asks for in a `NotchWidgetLayout.cellHeight` cell — more than that is clipped inside the cell).
     /// `notchgeom:aspect=<w/h>` first changes the Camera widget's aspect (as a camera reporting
     /// its format does) and logs 0.5 s later, to check that every window refits.
     fileprivate static func installDebugGeometryProbe() {
@@ -65,11 +65,11 @@ extension NotchInteractionMonitor {
     }
 
     @MainActor private static func logGeometry() {
-        let settings = SettingsStore[.nookSettings]
-        let row = NookWidgetLayout.rowWidth(settings.widgets, separatorSpacing: settings.separatorSpacing)
+        let settings = SettingsStore[.widgetsSettings]
+        let row = NotchWidgetLayout.rowWidth(settings.widgets, separatorSpacing: settings.separatorSpacing)
         for (id, kit) in WindowsManager.shared.displayKits {
             let g = kit.notchGeometry
-            let open = NookWidgetLayout.openWidth(settings.widgets, separatorSpacing: settings.separatorSpacing, maxWidth: g.maxOpenWidth)
+            let open = NotchWidgetLayout.openWidth(settings.widgets, separatorSpacing: settings.separatorSpacing, maxWidth: g.maxOpenWidth)
             let vm = kit.dynamicnotchWindow.flatMap { NotchViewModel.debugByWindow.object(forKey: $0) }
             let window = kit.dynamicnotchWindow?.frame ?? .zero
             NSLog("[notchgeom] screen %u frame=%@ notch=%@ row=%.0f maxOpen=%.0f open=%.0f footprint=%@ window=%@ canvas=%@ scrolls=%d windowFits=%d",
@@ -90,16 +90,16 @@ extension NotchInteractionMonitor {
                       NSStringFromRect(v.convert(v.bounds, to: nil)), NSStringFromRect(v.visibleRect), v.isHiddenOrHasHiddenAncestor ? 1 : 0)
             }
         }
-        let cellHeight = NookWidgetLayout.cellHeight
+        let cellHeight = NotchWidgetLayout.cellHeight
         for widget in settings.widgets {
-            let w = NookWidgetLayout.width(of: widget)
-            let host = NSHostingController(rootView: NookWidgetContentView(widget: widget).environment(\.colorScheme, .dark))
+            let w = NotchWidgetLayout.width(of: widget)
+            let host = NSHostingController(rootView: NotchWidgetContentView(widget: widget).environment(\.colorScheme, .dark))
             // in a cell-sized proposal, and the least height the content accepts (proposal 0)
             let fit = host.sizeThatFits(in: CGSize(width: w, height: cellHeight))
             let least = host.sizeThatFits(in: CGSize(width: w, height: 0))
             let need = max(fit.height, least.height)
             NSLog("[notchgeom] widget %@ width=%.0f cells=%.2f height=%.0f minHeight=%.0f cell=%.0f%@", widget.rawValue, w,
-                  NookWidgetLayout.cells(of: widget), fit.height, least.height, cellHeight, need > cellHeight + 0.5 ? " OVERFLOWS" : "")
+                  NotchWidgetLayout.cells(of: widget), fit.height, least.height, cellHeight, need > cellHeight + 0.5 ? " OVERFLOWS" : "")
         }
     }
 }

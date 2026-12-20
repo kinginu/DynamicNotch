@@ -43,7 +43,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // live-activity monitors (LiveActivities/LiveActivityCenter.swift)
         MainActor.assumeIsolated { LiveActivitiesStartup.start() }
         // resume saved running timers at launch (not only when the notch opens)
-        _ = NookTimersStore.shared
+        _ = WidgetsTimersStore.shared
         // mirror the real login-item state into GeneralSettings.launchAtLogin
         //   (Support/LoginItemManager.swift)
         LoginItemManager.syncSetting()
@@ -114,7 +114,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Opens settings/preferences window
     @objc private func openSettings() {
-        // Show NookSettingsView in a window
+        // Show WidgetsSettingsView in a window
         WindowsManager.shared.showSettings()
     }
 }

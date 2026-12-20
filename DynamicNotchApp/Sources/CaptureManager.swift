@@ -16,7 +16,7 @@
 // (`suppressesNotchHoverOpen` tells the hover code a capture is pending). Destinations: Desktop
 // (~/Desktop), Clipboard (`-c`; a recording cannot go to the clipboard, so it is saved on the
 // Desktop and its file is put on the clipboard), Tray (the file is written straight into a new
-// `<tray>/<UUID>/` folder and adopted by `Tray.shared`).
+// `<tray>/<UUID>/` folder and adopted by `FilesStore.shared`).
 //
 // Quitting the app ends a running screencapture (a recording is stopped and its movie delivered
 // like a normal stop; a pending countdown or an interactive selection is cancelled), so no
@@ -267,8 +267,8 @@ final class CaptureManager {
         // reopen the notch after a screenshot if the pointer is still over it
         if !run.kind.isRecording, let notch = run.notch, SettingsStore[.captureWidgetSettings].reopenNotch,
            notch.mode == .closed, Self.pointerIsOver(notch) {
-            var mode: DynamicNotchState.NotchMode = .nook
-            if case .tray(let url) = run.output, Self.exists(url) { mode = .tray }
+            var mode: DynamicNotchState.NotchMode = .widgets
+            if case .files(let url) = run.output, Self.exists(url) { mode = .files }
             withAnimation(.notchOpen) { notch.select(mode) }
         }
     }
@@ -287,12 +287,12 @@ final class CaptureManager {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.writeObjects([url as NSURL])
             return String(localized: "Saved to Desktop and copied")
-        case .tray(let url):
+        case .files(let url):
             guard Self.exists(url) else {
                 run.output.discard()
                 return failure
             }
-            Tray.shared.adoptFiles([url])
+            FilesStore.shared.adoptFiles([url])
             return String(localized: "Added to Files")
         }
     }
@@ -460,7 +460,7 @@ private enum CaptureOutput {
     case clipboard
     case desktop(URL)
     case desktopAndClipboard(URL)
-    case tray(URL)
+    case files(URL)
 
     /// The destination for `kind` under `settings` (a Tray capture gets a new item folder; a
     /// recording cannot go to the clipboard, so it is saved on the Desktop and its file copied).
@@ -470,8 +470,8 @@ private enum CaptureOutput {
         switch settings.destination {
         case .clipboard where !kind.isRecording:
             return .clipboard
-        case .tray:
-            return .tray(Tray.shared.newItemDirectory().appendingPathComponent("\(name).\(ext)"))
+        case .files:
+            return .files(FilesStore.shared.newItemDirectory().appendingPathComponent("\(name).\(ext)"))
         case .desktop, .clipboard:
             let desktop = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first
                 ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Desktop")
@@ -483,13 +483,13 @@ private enum CaptureOutput {
     var fileURL: URL? {
         switch self {
         case .clipboard: return nil
-        case .desktop(let u), .desktopAndClipboard(let u), .tray(let u): return u
+        case .desktop(let u), .desktopAndClipboard(let u), .files(let u): return u
         }
     }
 
     /// Removes the empty tray folder of a capture that produced no file.
     func discard() {
-        if case .tray(let url) = self, !FileManager.default.fileExists(atPath: url.path) {
+        if case .files(let url) = self, !FileManager.default.fileExists(atPath: url.path) {
             try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
         }
     }

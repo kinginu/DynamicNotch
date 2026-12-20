@@ -4,7 +4,7 @@
 // progress or Safari's bundle records the total, else size growth + rate). Click opens; hover shows
 // Quick Look and Show in Finder; the context menu adds Add to Tray and Copy; rows drag out as files
 // (NSItemProvider). The … menu has Open Folder and Clear Old Items… (an inline confirmation, then
-// NSWorkspace.recycle). Apple-style per Support/NookWidgetChrome.swift and WidgetUI/; 5 grid cells (250 pt).
+// NSWorkspace.recycle). Apple-style per Support/NotchWidgetChrome.swift and WidgetUI/; 5 grid cells (250 pt).
 // Data: DownloadsWatcher. The closed-notch progress indicator is `DownloadsClosedNotchIndicator`.
 import SwiftUI
 import AppKit
@@ -79,7 +79,7 @@ struct DownloadsWidgetView: View {
     private var clearPlan: DownloadsWatcher.ClearPlan? { preview != nil ? preview?.clearPlan : watcher.clearPlan }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header
             if let plan = clearPlan {
                 DownloadsClearConfirmation(plan: plan,
@@ -91,7 +91,7 @@ struct DownloadsWidgetView: View {
                 content
             }
             if preview == nil, let message = watcher.clearMessage {
-                NookWidgetFootnote(text: message, lineLimit: 2, minimumScaleFactor: 0.8)
+                NotchWidgetFootnote(text: message, lineLimit: 2, minimumScaleFactor: 0.8)
                     .onTapGesture { watcher.dismissClearMessage() }
                     .task(id: message) {
                         try? await Task.sleep(for: .seconds(5))
@@ -99,7 +99,7 @@ struct DownloadsWidgetView: View {
                     }
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear {
             if preview == nil && tracksVisibility { watcher.setVisible(true) }
         }
@@ -114,7 +114,7 @@ struct DownloadsWidgetView: View {
     // MARK: header
 
     private var header: some View {
-        NookWidgetHeader("Downloads", systemImage: "arrow.down.circle") {
+        NotchWidgetHeader("Downloads", systemImage: "arrow.down.circle") {
             Menu {
                 Button("Open Folder", systemImage: "folder") { watcher.openFolder() }
                 Button("Clear Old Items…", systemImage: "trash") { watcher.prepareClear() }
@@ -139,7 +139,7 @@ struct DownloadsWidgetView: View {
     private var content: some View {
         switch status {
         case .denied:
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "lock",
                 title: String(localized: "No access to the folder"),
                 message: String(localized: "Allow DynamicNotch in System Settings ▸ Privacy & Security ▸ Files and Folders."),
@@ -147,7 +147,7 @@ struct DownloadsWidgetView: View {
                 action: { DownloadsWatcher.openFilesAndFoldersPrivacy() }
             )
         case .missing, .notFolder:
-            NookWidgetEmptyState(
+            NotchWidgetEmptyState(
                 systemImage: "questionmark.folder",
                 title: String(localized: "Folder not found"),
                 message: settings.folderURL.path
@@ -156,7 +156,7 @@ struct DownloadsWidgetView: View {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
         default:
             if items.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "arrow.down.circle",
                     title: String(localized: "No downloads"),
                     message: String(localized: "Files you download appear here.")
@@ -233,7 +233,7 @@ struct DownloadRow: View {
         .padding(.horizontal, 4)
         .frame(height: inProgress ? DownloadsWidgetLayout.progressRowHeight : DownloadsWidgetLayout.rowHeight)
         .contentShape(Rectangle())
-        .nookListRowBackground(highlighted: hovering)
+        .widgetsListRowBackground(highlighted: hovering)
         .onHover { h in withAnimation(.easeOut(duration: 0.12)) { hovering = h } }
         .onTapGesture(count: 1) {
             // a download still being written opens in Finder instead
@@ -248,7 +248,7 @@ struct DownloadRow: View {
             Button("Quick Look", systemImage: "eye") { watcher.quickLook(item) }
             Button("Show in Finder", systemImage: "folder") { watcher.reveal(item) }
             Divider()
-            Button("Add to Files", systemImage: "folder.badge.plus") { watcher.addToTray(item) }
+            Button("Add to Files", systemImage: "folder.badge.plus") { watcher.addToFiles(item) }
                 .disabled(inProgress)
             Button("Copy", systemImage: "doc.on.doc") { watcher.copyToPasteboard(item) }
         }
@@ -348,7 +348,7 @@ struct DownloadThumbnail: View {
                 thumbnail = nil
                 return
             }
-            thumbnail = await TrayThumbnails.thumbnail(for: item.url, side: side)
+            thumbnail = await FilesThumbnails.thumbnail(for: item.url, side: side)
         }
         .accessibilityHidden(true)
     }
@@ -381,7 +381,7 @@ struct DownloadsClearConfirmation: View {
                     .multilineTextAlignment(.center)
                 Button("OK", action: cancel)
                     .controlSize(.small)
-                    .nookButtonStyle()
+                    .widgetsButtonStyle()
             } else {
                 Text(String(format: String(localized: "Move %lld items to the Trash?"), plan.urls.count))
                     .font(.subheadline.weight(.semibold))
@@ -397,9 +397,9 @@ struct DownloadsClearConfirmation: View {
                 HStack(spacing: 8) {
                     Button("Cancel", action: cancel)
                         .keyboardShortcut(.cancelAction)
-                        .nookButtonStyle()
+                        .widgetsButtonStyle()
                     Button("Move to Trash", role: .destructive, action: confirm)
-                        .nookButtonStyle(prominent: true)
+                        .widgetsButtonStyle(prominent: true)
                         .tint(.red)
                 }
                 .controlSize(.small)

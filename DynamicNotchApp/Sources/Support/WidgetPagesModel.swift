@@ -1,10 +1,10 @@
 // F9 (widget pages): the pure model behind Nook widget pages and drag-to-reorder.
 //
 // Kept free of app types (generic over the element, Foundation/CoreGraphics only) so it is easy to
-// unit-test (Tests/NookPagesModelTests). The app binds it to `NookSettings` in NookWidgetPager.swift:
-//   - `NookSettings.widgets` stays the flat list of every widget in the Nook (all pages, in page
+// unit-test (Tests/WidgetPagesModelTests). The app binds it to `WidgetsSettings` in NotchWidgetPager.swift:
+//   - `WidgetsSettings.widgets` stays the flat list of every widget in the Nook (all pages, in page
 //     order) — the many `widgets.contains(.x)` checks elsewhere keep working unchanged;
-//   - `NookSettings.widgetPages` (optional, so settings written before pages existed still decode)
+//   - `WidgetsSettings.widgetPages` (optional, so settings written before pages existed still decode)
 //     stores the page split; nil = one page = the behaviour before pages.
 // Reconciliation is tolerant: widgets removed from the flat list disappear from their page,
 // widgets added to the flat list (Settings "Add to Widgets", DebugHooks `nookwidgets:`) land on the
@@ -12,7 +12,7 @@
 import CoreGraphics
 import Foundation
 
-enum NookPagesModel {
+enum WidgetPagesModel {
     // MARK: - Storage
 
     /// The pages to show for a stored page split and the flat widget list (always ≥ 1 page).

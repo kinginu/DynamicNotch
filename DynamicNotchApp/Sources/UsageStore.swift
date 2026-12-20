@@ -1,6 +1,6 @@
 // Usage widget (2026-10-20): SwiftData storage of the daily totals.
 //
-// Own container (not NookModelContainer's Note schema, so a schema change here never touches the
+// Own container (not WidgetsModelContainer's Note schema, so a schema change here never touches the
 // notes store): `~/Library/Application Support/<bundle id>/Usage.store`. Two models:
 //   UsageAppDayRecord   seconds one app was frontmost and in use on a local day ("yyyy-MM-dd")
 //   UsageDayRecord      pickups (unlocks) on a local day
