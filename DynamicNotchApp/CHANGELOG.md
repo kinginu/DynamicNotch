@@ -8,6 +8,10 @@ All notable changes to the DynamicNotch app are documented here. The format foll
 
 - The area of the closed notch that opens it on hover is now a setting, **Hover area** in Settings ▸ Gestures: Whole notch, 75%, 50% or 33% of the notch's width and height, centred under the top edge of the screen (default 50%). It replaces the fixed 12 pt side and 8 pt bottom margins of 1.1.0. Live activity wings still never count; clicking still opens the notch at once.
 
+### Fixed
+
+- Closed notch: wide or tall media artwork is fitted inside the square artwork slot, so the notch no longer changes width with the artwork.
+
 ## [1.1.0] — 2026-12-20
 
 ### Changed
