@@ -12,12 +12,12 @@ struct DropAreaGeneralSettingsTabView: View {
             } header: {
                 Text("Drop Area")
             } footer: {
-                Text("Drop files on the notch to keep them in the tray or send them with AirDrop.")
+                Text("Drop files on the notch to keep them in Files or send them with AirDrop.")
                     .settingsFootnote()
             }
 
             Section {
-                LabeledContent("Tray") {
+                LabeledContent("Files") {
                     Text("Always on")
                         .foregroundStyle(.secondary)
                 }
@@ -25,7 +25,7 @@ struct DropAreaGeneralSettingsTabView: View {
             } header: {
                 Text("Targets")
             } footer: {
-                Text("Shows an AirDrop area on the right side of the tray. Drop files on it, from Finder or from the tray, to send them via AirDrop.")
+                Text("Shows an AirDrop area on the right side of the Files tab. Drop files on it, from Finder or from the Files tab, to send them via AirDrop.")
                     .settingsFootnote()
             }
             .disabled(!settings.enabled)

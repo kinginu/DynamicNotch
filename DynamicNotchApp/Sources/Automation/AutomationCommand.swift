@@ -193,12 +193,12 @@ enum AutomationError: Error, Equatable, LocalizedError {
         case .missingArgument(let what): return "Missing \(what)."
         case .invalidArgument(let name, let value): return "Invalid \(name) “\(value)”."
         case .unknownWidget(let id): return "Unknown widget “\(id)”."
-        case .widgetNotInNook(let name): return "Add the \(name) widget to the Nook first (Settings ▸ Nook ▸ Widgets)."
+        case .widgetNotInNook(let name): return "Add the \(name) widget to the Widgets tab first (Settings ▸ Widgets ▸ Manage)."
         case .profileNotFound(let name): return "No fan profile named “\(name)”."
         case .fanControlUnavailable: return "Fan Control is not available in this build."
         case .fanControlDisabled: return "Fan Control is turned off (Settings ▸ Fan Control)."
         case .noFans: return "No fans found."
-        case .capturesNotAllowed: return "Screenshots from URLs are off. Turn on “Allow automation to take screenshots” in Settings ▸ Nook ▸ Widgets ▸ Capture."
+        case .capturesNotAllowed: return "Screenshots from URLs are off. Turn on “Allow automation to take screenshots” in Settings ▸ Widgets ▸ Manage ▸ Capture."
         case .busy(let what): return "\(what) is busy."
         case .failed(let message): return message
         }

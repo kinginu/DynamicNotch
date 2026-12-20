@@ -27,7 +27,7 @@ struct CalculatorWidgetSettingsView: View {
                                      choices: CalculatorWidgetSettings.decimalDigitChoices) { n in
                     Text(n == 0 ? String(localized: "None") : "\(n)")
                 }
-                Toggle("Focus the field when the Nook opens", isOn: $settings.focusOnOpen)
+                Toggle("Focus the field when the Widgets tab opens", isOn: $settings.focusOnOpen)
             } footer: {
                 Text("Type arithmetic (2^10, 15% of 80, sqrt(2)), units (12 km in mi, 72 F to C, 500 MB in GB), currencies (100 usd in jpy), bases (255 in hex, 0xff) or times (15:00 JST in PST). Return keeps the result in the history; click a result to copy it.")
                     .settingsFootnote()

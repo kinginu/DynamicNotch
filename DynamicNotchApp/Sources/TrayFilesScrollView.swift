@@ -20,7 +20,7 @@ struct TrayFilesScrollView: View {
             // restyle (2026-10-20): secondary caption title + count, round glass
             //   action buttons (NookRoundIconButton), Finder-style tiles below.
             HStack(spacing: 6) {
-                Text("Files Tray")
+                Text("Files")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader)
@@ -38,7 +38,7 @@ struct TrayFilesScrollView: View {
                 headerButton("folder", help: "Show in Finder") {
                     tray.revealInFinder(targets)
                 }
-                headerButton("trash", help: "Clear Tray") {
+                headerButton("trash", help: "Clear Files") {
                     tray.removeAll()
                 }
             }

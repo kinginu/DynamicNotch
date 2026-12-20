@@ -25,9 +25,9 @@ struct WidgetsSettingsTabView: View {
                         .font(.title3.weight(.semibold))
                     Spacer()
                     if nookSettings.widgets.contains(selection) {
-                        Button("Remove from Nook") { remove(selection) }
+                        Button("Remove from Widgets") { remove(selection) }
                     } else {
-                        Button("Add to Nook") { add(selection) }
+                        Button("Add to Widgets") { add(selection) }
                     }
                 }
                 .padding(.horizontal, 16)

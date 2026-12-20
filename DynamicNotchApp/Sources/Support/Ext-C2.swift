@@ -107,7 +107,7 @@ extension Tray {
             self?.airDrop(targets)
         })
         menu.addItem(.separator())
-        menu.addItem(TrayClosureMenuItem(String(localized: "Remove from tray"), systemImage: "xmark.circle") { [weak self] in
+        menu.addItem(TrayClosureMenuItem(String(localized: "Remove from Files"), systemImage: "xmark.circle") { [weak self] in
             self?.remove(targets)
         })
         return menu

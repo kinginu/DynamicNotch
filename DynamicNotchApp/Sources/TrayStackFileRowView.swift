@@ -26,7 +26,7 @@ struct TrayStackFileRowView: View {
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(ShrinkOnClick())
-            .help(Text("Remove from tray"))
+            .help(Text("Remove from Files"))
         }
         .padding(6)
         .background(

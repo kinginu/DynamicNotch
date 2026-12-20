@@ -18,7 +18,7 @@
     "Open",
     "Quick Look",
     "Show in Finder",
-    "Add to Tray",
+    "Add to Files",
     "Copy",
     "No items older than %lld days.",
     "OK",
@@ -45,7 +45,7 @@
     "Clear Old Items… in the widget's menu asks before moving anything. Hidden files and downloads in progress are never moved. Items in the Trash can be put back.",
     "Move items older than %lld days to the Trash automatically?",
     "Turn On",
-    "Items in “%@” added more than %lld days ago are moved to the Trash now and every few hours while the widget is in the Nook.",
+    "Items in “%@” added more than %lld days ago are moved to the Trash now and every few hours while the widget is in the Widgets tab.",
     "DynamicNotch can't read this folder.",
     "%lld items in the folder"
   ]

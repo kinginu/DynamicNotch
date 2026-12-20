@@ -60,9 +60,9 @@ struct SettingsRootView: View {
     var body: some View {
         TabView(selection: $navigation.pane) {
             tab(.general, "General", "gearshape") { GeneralSettingsView() }
-            tab(.nook, "Nook", "rectangle.topthird.inset.filled") { NookSettingsView() }
+            tab(.nook, "Widgets", "square.grid.2x2") { NookSettingsView() }
             tab(.liveActivities, "Live Activities", "waveform") { LiveActivitiesSettingsView() }
-            tab(.tray, "Tray", "tray") { TraySettingsView() }
+            tab(.tray, "Files", "folder") { TraySettingsView() }
             tab(.liquidGlass, "Liquid Glass", "drop") { LiquidSettingsView() }
             tab(.gestures, "Gestures", "hand.draw") { GesturesSettingsView() }
             #if canImport(FanControlKit) // fan-control-integration.md (d): before About

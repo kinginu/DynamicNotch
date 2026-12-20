@@ -6,7 +6,7 @@
 // a result; context menu reuses the expression or removes it). Return adds the current result to
 // the history; Esc clears the field; ⌘K focuses the field.
 //
-// Focus: with "Focus the field when the Nook opens" (default on) the notch window becomes key and
+// Focus: with "Focus the field when the Widgets tab opens" (default on) the notch window becomes key and
 // the field takes the keyboard when the Nook opens. The app that was in front is remembered and
 // re-activated when the Nook closes or when the pointer leaves the widget with an empty field —
 // an empty, focused field would otherwise keep the notch open (NotchHover keeps the notch open

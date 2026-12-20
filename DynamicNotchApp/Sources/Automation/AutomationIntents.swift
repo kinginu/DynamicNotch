@@ -114,7 +114,7 @@ struct StartTimerIntent: AppIntent {
 
 struct ToggleKeepAwakeIntent: AppIntent {
     static let title: LocalizedStringResource = "Toggle Keep Awake"
-    static let description = IntentDescription("Keeps the Mac awake, or lets it sleep again. The Keep Awake widget must be in the Nook.")
+    static let description = IntentDescription("Keeps the Mac awake, or lets it sleep again. The Keep Awake widget must be in the Widgets tab.")
 
     @Parameter(title: "Mode", default: .toggle)
     var mode: KeepAwakeIntentMode
@@ -131,7 +131,7 @@ struct ToggleKeepAwakeIntent: AppIntent {
 
 struct StartFocusSessionIntent: AppIntent {
     static let title: LocalizedStringResource = "Start Focus Session"
-    static let description = IntentDescription("Starts (or resumes) the Focus / Pomodoro timer. The Focus widget must be in the Nook.")
+    static let description = IntentDescription("Starts (or resumes) the Focus / Pomodoro timer. The Focus widget must be in the Widgets tab.")
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {

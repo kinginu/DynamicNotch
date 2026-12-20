@@ -7,9 +7,9 @@ import Observation
 //   Image + Text, nonShockingWhite foreground, opacity, scaleAndBlur transition).
 struct TrayEmptyView: View {
     var body: some View {
-        // restyle (2026-10-20): tray.and.arrow.down (hierarchical) + subheadline, secondary.
+        // restyle (2026-10-20): folder.badge.plus (hierarchical) + subheadline, secondary.
         VStack(spacing: 6) {
-            Image(systemName: "tray.and.arrow.down")
+            Image(systemName: "folder.badge.plus")
                 .font(.title.weight(.regular))
                 .symbolRenderingMode(.hierarchical)
             Text("Drop files here")

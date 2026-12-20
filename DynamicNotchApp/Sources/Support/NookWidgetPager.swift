@@ -48,12 +48,12 @@ extension NookSettings {
         }
     }
 
-    /// Settings "Add to Nook": the widget goes to the end of the last page.
+    /// Settings "Add to Widgets": the widget goes to the end of the last page.
     mutating func addWidget(_ widget: NookWidget) {
         pages = NookPagesModel.adding(widget, to: pages)
     }
 
-    /// Settings "Remove from Nook": removed from its page too (re-adding puts it on the last page).
+    /// Settings "Remove from Widgets": removed from its page too (re-adding puts it on the last page).
     mutating func removeWidget(_ widget: NookWidget) {
         pages = NookPagesModel.removing(widget, from: pages)
     }

@@ -293,7 +293,7 @@ final class CaptureManager {
                 return failure
             }
             Tray.shared.adoptFiles([url])
-            return String(localized: "Added to Tray")
+            return String(localized: "Added to Files")
         }
     }
 

@@ -46,7 +46,7 @@ struct SystemStatsWidgetView: View {
             if rows.isEmpty {
                 NookWidgetEmptyState(systemImage: "gauge.with.dots.needle.33percent",
                                      title: String(localized: "No rows selected"),
-                                     message: String(localized: "Choose rows in Settings ▸ Nook ▸ Widgets ▸ System."))
+                                     message: String(localized: "Choose rows in Settings ▸ Widgets ▸ Manage ▸ System."))
             } else {
                 ForEach(chartRows) { row in
                     rowView(row, samples: shown, latest: all.last, now: now, window: window)

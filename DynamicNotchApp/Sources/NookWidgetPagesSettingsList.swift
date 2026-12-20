@@ -27,7 +27,7 @@ struct NookWidgetPagesSettingsList: View {
         )) {
             Section {
                 if pages.count == 1 && nookSettings.widgets.isEmpty {
-                    Text("No widgets in the Nook")
+                    Text("No widgets added")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(NookPagesModel.rows(pages), id: \.self) { row in
@@ -49,13 +49,13 @@ struct NookWidgetPagesSettingsList: View {
                     Label("Add Page", systemImage: "plus.rectangle.on.rectangle")
                 }
                 .buttonStyle(.borderless)
-                .help("Add a page of widgets to the Nook (swipe or use the page dots to switch pages)")
+                .help("Add a page of widgets to the Widgets tab (swipe or use the page dots to switch pages)")
                 Text("Hold ⌥ and drag a widget to move it, or press and hold its header")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } header: {
-                Text(pages.count > 1 ? "In the Nook (drag between pages)" : "In the Nook (drag to reorder)")
+                Text(pages.count > 1 ? "In the Widgets tab (drag between pages)" : "In the Widgets tab (drag to reorder)")
             }
             if !availableWidgets.isEmpty {
                 Section {
@@ -112,7 +112,7 @@ struct NookWidgetPagesSettingsList: View {
                     .foregroundStyle(active ? Color.red.opacity(0.85) : Color.green)
             }
             .buttonStyle(.plain)
-            .help(active ? String(localized: "Remove from Nook") : String(localized: "Add to Nook"))
+            .help(active ? String(localized: "Remove from Widgets") : String(localized: "Add to Widgets"))
         }
         .contentShape(Rectangle())
     }

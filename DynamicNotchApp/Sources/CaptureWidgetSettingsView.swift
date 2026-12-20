@@ -26,7 +26,7 @@ struct CaptureWidgetSettingsView: View {
             } header: {
                 Text("Output")
             } footer: {
-                Text("Tokens: {kind} (Screenshot or Screen Recording), {date}, {time}. Recordings cannot go to the clipboard: they are saved on the Desktop and the file is copied. Tray adds the capture to the Files Tray.")
+                Text("Tokens: {kind} (Screenshot or Screen Recording), {date}, {time}. Recordings cannot go to the clipboard: they are saved on the Desktop and the file is copied. Files adds the capture to the Files tab.")
                     .settingsFootnote()
             }
 

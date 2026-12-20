@@ -55,11 +55,11 @@ struct TopBarTabsView: View {
     }
 
     static func icon(for mode: DynamicNotchState.NotchMode) -> String {
-        mode == .tray ? "tray.fill" : "square.grid.2x2.fill"
+        mode == .tray ? "folder.fill" : "square.grid.2x2.fill"
     }
 
     static func label(for mode: DynamicNotchState.NotchMode) -> String {
-        mode == .tray ? String(localized: "Tray") : String(localized: "Nook")
+        mode == .tray ? String(localized: "Files") : String(localized: "Widgets")
     }
 
     // MARK: - getHeight

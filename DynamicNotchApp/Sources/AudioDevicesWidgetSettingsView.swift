@@ -33,7 +33,7 @@ struct AudioDevicesWidgetSettingsView: View {
                 Text("Input Level")
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("The level is measured only while the Nook is open. macOS shows the microphone indicator while it runs.")
+                    Text("The level is measured only while the Widgets tab is open. macOS shows the microphone indicator while it runs.")
                     if manager.defaultInputIsBluetooth {
                         Text("The level is not shown for a Bluetooth input: opening its microphone would switch the headset to lower-quality call audio.")
                     }

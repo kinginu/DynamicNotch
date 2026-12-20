@@ -66,7 +66,7 @@ struct DownloadsWidgetSettingsView: View {
             Button("Turn On", role: .destructive) { settings.autoClear = true }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(String(format: String(localized: "Items in “%@” added more than %lld days ago are moved to the Trash now and every few hours while the widget is in the Nook."),
+            Text(String(format: String(localized: "Items in “%@” added more than %lld days ago are moved to the Trash now and every few hours while the widget is in the Widgets tab."),
                         FileManager.default.displayName(atPath: settings.folderURL.path), settings.clearAfterDays))
         }
         .onAppear { if tracksVisibility { watcher.setVisible(true) } }

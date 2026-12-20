@@ -11,7 +11,7 @@ struct NookSettingsView: View {
         //   otherwise unreachable. The original nested TabView became a segmented control
         //   (SettingsSubTabs): the native Settings scene would hoist a nested TabView into its toolbar.
         SettingsSubTabs(selection: $navigation.tab, tabs: [
-            (.general, "General"), (.widgets, "Widgets"), (.dropArea, "Drop Area"),
+            (.general, "General"), (.widgets, "Manage"), (.dropArea, "Drop Area"),
         ]) { tab in
             switch tab {
             case .general: NookGeneralSettingsTabView()

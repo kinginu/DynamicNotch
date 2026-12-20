@@ -46,7 +46,7 @@ struct LiveActivityView: View {
             PomodoroLiveActivityView(side: side, store: .shared)
 
         case (.tray, .leading):
-            Image(systemName: "tray.fill")
+            Image(systemName: "folder.fill")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.nonShockingWhite)
         case (.tray, .trailing):

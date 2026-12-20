@@ -27,7 +27,7 @@ struct SystemStatsWidgetSettingsView: View {
                     Text("\(n) min")
                 }
             } footer: {
-                Text("Values are sampled every 2 seconds while the widget is in the Nook, also when the notch is closed. Only public system statistics are read (no helper, no SMC).")
+                Text("Values are sampled every 2 seconds while the widget is in the Widgets tab, also when the notch is closed. Only public system statistics are read (no helper, no SMC).")
                     .settingsFootnote()
             }
 

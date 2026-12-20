@@ -345,7 +345,7 @@ struct NookWidgetGrid: View {
                 .font(.title2)
             Text("No widgets")
                 .font(.headline)
-            Text("Add widgets in Settings ▸ Nook ▸ Widgets")
+            Text("Add widgets in Settings ▸ Widgets ▸ Manage")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Button("Open Settings") {

@@ -36,7 +36,7 @@ struct DisplaysWidgetView: View {
                     systemImage: "display",
                     title: String(localized: "No displays"),
                     message: source.lastRefresh == nil ? nil
-                        : String(localized: "Turn displays on in Settings ▸ Widgets ▸ Displays.")
+                        : String(localized: "Turn displays on in Settings ▸ Widgets ▸ Manage ▸ Displays.")
                 )
             } else {
                 ScrollView(.vertical, showsIndicators: false) {
