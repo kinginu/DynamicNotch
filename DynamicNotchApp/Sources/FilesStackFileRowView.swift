@@ -26,7 +26,7 @@ struct FilesStackFileRowView: View {
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(ShrinkOnClick())
-            .help(Text("Remove from Files"))
+            .help(Text("Remove"))
         }
         .padding(6)
         .background(

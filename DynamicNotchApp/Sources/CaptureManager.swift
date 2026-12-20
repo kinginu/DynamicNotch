@@ -293,7 +293,7 @@ final class CaptureManager {
                 return failure
             }
             FilesStore.shared.adoptFiles([url])
-            return String(localized: "Added to Files")
+            return String(localized: "Added to the Files tab")
         }
     }
 

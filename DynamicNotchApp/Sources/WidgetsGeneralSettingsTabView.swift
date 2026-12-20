@@ -7,14 +7,14 @@ struct WidgetsGeneralSettingsTabView: View {
     var body: some View {
         SettingsForm {
             Section {
-                LabeledContent("Widgets") {
+                LabeledContent("Shown") {
                     Text(widgetsSettings.widgets.isEmpty
                          ? String(localized: "None")
                          : widgetsSettings.widgets.map { String(localized: String.LocalizationValue($0.name)) }.joined(separator: ", "))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.trailing)
                 }
-                Button("Choose Widgets…") {
+                Button("Manage…") {
                     WidgetsSettingsNavigation.shared.tab = .widgets
                 }
             } header: {

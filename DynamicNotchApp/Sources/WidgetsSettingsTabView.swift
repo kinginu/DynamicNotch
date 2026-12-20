@@ -25,9 +25,9 @@ struct WidgetsSettingsTabView: View {
                         .font(.title3.weight(.semibold))
                     Spacer()
                     if widgetsSettings.widgets.contains(selection) {
-                        Button("Remove from Widgets") { remove(selection) }
+                        Button("Remove Widget") { remove(selection) }
                     } else {
-                        Button("Add to Widgets") { add(selection) }
+                        Button("Add Widget") { add(selection) }
                     }
                 }
                 .padding(.horizontal, 16)

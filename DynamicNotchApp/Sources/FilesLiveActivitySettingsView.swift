@@ -6,7 +6,7 @@ struct FilesLiveActivitySettingsView: View {
 
     var body: some View {
         SettingsForm {
-            Toggle("Show while Files has items", isOn: $settings.showLiveActivity)
+            Toggle("Show while there are files", isOn: $settings.showLiveActivity)
         }
         .onChange(of: settings.showLiveActivity) { _, _ in FilesStore.shared.updateLiveActivity() }
     }

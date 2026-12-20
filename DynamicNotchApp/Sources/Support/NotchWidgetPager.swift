@@ -48,12 +48,12 @@ extension WidgetsSettings {
         }
     }
 
-    /// Settings "Add to Widgets": the widget goes to the end of the last page.
+    /// Settings "Add Widget": the widget goes to the end of the last page.
     mutating func addWidget(_ widget: NotchWidget) {
         pages = WidgetPagesModel.adding(widget, to: pages)
     }
 
-    /// Settings "Remove from Widgets": removed from its page too (re-adding puts it on the last page).
+    /// Settings "Remove Widget": removed from its page too (re-adding puts it on the last page).
     mutating func removeWidget(_ widget: NotchWidget) {
         pages = WidgetPagesModel.removing(widget, from: pages)
     }
