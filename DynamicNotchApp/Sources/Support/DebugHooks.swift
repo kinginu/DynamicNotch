@@ -15,8 +15,8 @@
 //   snapshot:<dir>      write <dir>/<n>-<title>.png for every visible window (in-process
 //                       cacheDisplay rendering; materials/blur may render flatter than on screen)
 //   settings:<paneId>   open the settings window at that pane (e.g. general, nook, fanControl)
-//   open | open:tray | close   open/close one notch (the screen under the pointer, else the main
-//                       screen; notch states are per screen). `open:all` / `open:tray,all` /
+//   open | open:files | close   open/close one notch (the screen under the pointer, else the main
+//                       screen; notch states are per screen). `open:all` / `open:files,all` /
 //                       `close` (closes every screen) act on all screens.
 //   hovertest | menutest:<x>,<y>   hover-out / menu-keeps-open checks on the open notch (see below)
 //   notchstate          log every screen's notch mode and window frame
@@ -130,13 +130,13 @@ enum DebugHooks {
         r.register("snapshot", usage: "snapshot:<dir>", "PNG of every visible window (cacheDisplay)") { arg in
             snapshot(to: URL(fileURLWithPath: arg))
         }
-        r.register("settings", usage: "settings[:<paneId>]", "open the settings window (general, nook, fanControl, …)") { arg in
+        r.register("settings", usage: "settings[:<paneId>]", "open the settings window (general, widgets, files, fanControl, …)") { arg in
             WindowsManager.shared.showSettings(pane: arg.isEmpty ? nil : AppSettings.PaneIdentifier(arg))
         }
-        r.register("open", usage: "open[:tray][,all]", "open the notch under the pointer (all = every screen)") { arg in
+        r.register("open", usage: "open[:files][,all]", "open the notch under the pointer (all = every screen)") { arg in
             let opts = Set(arg.split(separator: ",").map(String.init))
             let targets = opts.contains("all") ? Array(DynamicNotchState.perScreen.values) : [DynamicNotchState.shared]
-            withAnimation { for t in targets { t.select(opts.contains("tray") ? .files : .widgets) } }
+            withAnimation { for t in targets { t.select(opts.contains("files") ? .files : .widgets) } }
         }
         r.register("close", "close the notch on every screen") { _ in
             withAnimation { for t in DynamicNotchState.perScreen.values { t.mode = .closed } }

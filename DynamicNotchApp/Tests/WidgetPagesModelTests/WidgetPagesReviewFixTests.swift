@@ -7,7 +7,7 @@ import Testing
 
 private typealias M = WidgetPagesModel
 
-@Suite("NookPages settings add / remove") struct WidgetPagesAddRemoveTests {
+@Suite("WidgetPages settings add / remove") struct WidgetPagesAddRemoveTests {
     @Test func addingGoesToTheLastPageOnce() {
         #expect(M.adding("c", to: [["a"], ["b"]]) == [["a"], ["b", "c"]])
         #expect(M.adding("a", to: [["a"], ["b"]]) == [["a"], ["b"]])
@@ -34,7 +34,7 @@ private typealias M = WidgetPagesModel
     }
 }
 
-@Suite("Nook grid geometry scrolling") struct WidgetsGridScrollGeometryTests {
+@Suite("Widgets grid geometry scrolling") struct WidgetsGridScrollGeometryTests {
     private func geometry(_ pages: [[NotchWidget]], width: CGFloat, scroll: [Int: CGFloat] = [:]) -> WidgetsGridGeometry {
         WidgetsGridGeometry(pages: pages, current: 0, containerWidth: width, maxOpenWidth: width,
                          separatorSpacing: 24, scrollOffsets: scroll)
@@ -58,7 +58,7 @@ private typealias M = WidgetPagesModel
     }
 }
 
-@Suite("Nook pager live pages") @MainActor struct NotchWidgetPagerLivePagesTests {
+@Suite("Widget pager live pages") @MainActor struct NotchWidgetPagerLivePagesTests {
     /// Finding: every page's widgets were mounted (an off-page Camera widget turned the camera on).
     @Test func onlyTheCurrentPageIsMountedAtRest() {
         let pager = NotchWidgetPager()
@@ -81,7 +81,7 @@ private typealias M = WidgetPagesModel
     }
 }
 
-@Suite("Nook grid swipes", .serialized) @MainActor struct WidgetsGridSwipeTests {
+@Suite("Widgets grid swipes", .serialized) @MainActor struct WidgetsGridSwipeTests {
     private func withDraft(_ pages: [[NotchWidget]], _ body: (WidgetsGridInteraction) -> Void) {
         let pager = NotchWidgetPager.shared
         let saved = (pager.currentPage, pager.draftPages, pager.dragged)

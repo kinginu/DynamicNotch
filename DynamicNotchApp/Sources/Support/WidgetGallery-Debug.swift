@@ -42,7 +42,7 @@ enum WidgetGalleryDebug {
 
     static func install() {
         DebugCommandRegistry.register("widgetgallery", usage: "widgetgallery:<dir>",
-                                      "every Nook widget at its grid width, Fan Control, Temperature, Tray, the demo row") { arg in
+                                      "every widget at its grid width, Fan Control, Temperature, Files, the demo row") { arg in
             WidgetSnapshotter.session(arg, tag: "[WidgetGallery]") { render(to: $0) }
         }
     }
@@ -85,7 +85,7 @@ enum WidgetGalleryDebug {
             }
             write(cell(content, width: 560, dark: dark), dark: dark,
                   size: CGSize(width: 584, height: rowHeight + 24),
-                  to: dir.appendingPathComponent("tray-\(dark ? "dark" : "light").png"))
+                  to: dir.appendingPathComponent("files-\(dark ? "dark" : "light").png"))
         }
         // The demo's row, separated like NotchWidgetGrid.
         let demo: [NotchWidget] = [.media, .mirror, .calendar, .notes, .timer, .reminders]

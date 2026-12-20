@@ -109,7 +109,7 @@ case "$1" in
     exe="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")"
     if [ "$bundle_id" = "$user_bundle_id" ]; then
       echo "dn-debug: $app has the user's bundle id ($bundle_id); build the dev instance with" >&2
-      echo "          PRODUCT_BUNDLE_IDENTIFIER=$user_bundle_id.dev (separate settings, tray, SwiftData)." >&2
+      echo "          PRODUCT_BUNDLE_IDENTIFIER=$user_bundle_id.dev (separate settings, Files folder, SwiftData)." >&2
       exit 2
     fi
     file="${command_file:-$(/usr/bin/mktemp -t "dn-debug-$channel")}"

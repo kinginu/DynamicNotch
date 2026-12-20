@@ -16,7 +16,7 @@ import Quartz
 import SwiftUI
 import os
 
-private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", category: "tray")
+private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", category: "files")
 
 @MainActor
 @Observable

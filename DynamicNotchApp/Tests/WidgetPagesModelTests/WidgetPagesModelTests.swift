@@ -13,7 +13,7 @@ private struct StoredWidgetsSettings: Codable, Equatable {
     var widgetPages: [[String]]? = nil
 }
 
-@Suite("NookPages storage") struct WidgetPagesStorageTests {
+@Suite("WidgetPages storage") struct WidgetPagesStorageTests {
     @Test func nilStoredIsOnePage() {
         #expect(M.pages(stored: nil, flat: ["a", "b"]) == [["a", "b"]])
         #expect(M.pages(stored: [], flat: ["a"]) == [["a"]])
@@ -63,7 +63,7 @@ private struct StoredWidgetsSettings: Codable, Equatable {
     }
 }
 
-@Suite("NookPages editing") struct WidgetPagesEditingTests {
+@Suite("WidgetPages editing") struct WidgetPagesEditingTests {
     @Test func moveWithinPage() {
         #expect(M.move("a", toPage: 0, index: 2, in: [["a", "b", "c"]]) == [["b", "c", "a"]])
         #expect(M.move("c", toPage: 0, index: 0, in: [["a", "b", "c"]]) == [["c", "a", "b"]])
@@ -94,7 +94,7 @@ private struct StoredWidgetsSettings: Codable, Equatable {
     }
 }
 
-@Suite("NookPages settings rows") struct WidgetPagesSettingsRowsTests {
+@Suite("WidgetPages settings rows") struct WidgetPagesSettingsRowsTests {
     @Test func singlePageHasNoHeaders() {
         #expect(M.rows([["a", "b"]]) == [.item("a"), .item("b")])
         #expect(M.pages(fromRows: [M.Row<String>.item("a")]) == [["a"]])
@@ -125,7 +125,7 @@ private struct StoredWidgetsSettings: Codable, Equatable {
     }
 }
 
-@Suite("NookPages layout") struct WidgetPagesLayoutTests {
+@Suite("WidgetPages layout") struct WidgetPagesLayoutTests {
     @Test func clamp() {
         #expect(M.clampPage(3, count: 2) == 1); #expect(M.clampPage(-1, count: 2) == 0); #expect(M.clampPage(0, count: 0) == 0)
     }

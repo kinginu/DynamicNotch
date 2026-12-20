@@ -32,8 +32,8 @@ import Testing
     #endif
 }
 
-@Suite("Tray rename") struct FilesRenameTests {
-    private let file = URL(fileURLWithPath: "/tmp/tray/ABC/report.pdf")
+@Suite("Files item rename") struct FilesRenameTests {
+    private let file = URL(fileURLWithPath: "/tmp/files/ABC/report.pdf")
 
     @Test func keepsTheWholeTypedName() {
         #expect(FilesItem.renamedURL(for: file, typed: "report.v2.pdf")?.lastPathComponent == "report.v2.pdf")
@@ -42,11 +42,11 @@ import Testing
 
     @Test func addsTheExtensionWhenNoneIsTyped() {
         #expect(FilesItem.renamedURL(for: file, typed: "summary")?.lastPathComponent == "summary.pdf")
-        #expect(FilesItem.renamedURL(for: URL(fileURLWithPath: "/tmp/tray/ABC/README"), typed: "INFO")?.lastPathComponent == "INFO")
+        #expect(FilesItem.renamedURL(for: URL(fileURLWithPath: "/tmp/files/ABC/README"), typed: "INFO")?.lastPathComponent == "INFO")
     }
 
     @Test func staysInTheSameFolder() {
-        #expect(FilesItem.renamedURL(for: file, typed: "x.pdf")?.deletingLastPathComponent().path == "/tmp/tray/ABC")
+        #expect(FilesItem.renamedURL(for: file, typed: "x.pdf")?.deletingLastPathComponent().path == "/tmp/files/ABC")
     }
 
     @Test func ignoresUnchangedEmptyAndInvalidNames() {

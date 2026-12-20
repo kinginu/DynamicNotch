@@ -225,7 +225,7 @@ enum RowWidgetsDebug {
             let sPlan = ShortcutsWidgetLayout.plan(for: names)
             let appSlice = Array(apps.prefix(count))
             let aPlan = QuickAppsWidgetLayout.plan(for: appSlice, showNames: true)
-            NSLog("[NookRowWidgetsDebug] %d items: shortcuts %.0f pt = %.2f cells (%d columns), quick apps %.0f pt = %.2f cells",
+            NSLog("[RowWidgetsDebug] %d items: shortcuts %.0f pt = %.2f cells (%d columns), quick apps %.0f pt = %.2f cells",
                   count, sPlan.widgetWidth, sPlan.cells, sPlan.columns.count, aPlan.widgetWidth, aPlan.cells)
             for dark in [true, false] {
                 let suffix = dark ? "dark" : "light"
@@ -253,7 +253,7 @@ enum RowWidgetsDebug {
             .background(dark ? Color.black : Color(nsColor: .windowBackgroundColor))
             .environment(\.colorScheme, dark ? .dark : .light)
         NotchWidgetSnapshot.writePNG(content, dark: dark, size: CGSize(width: width + 24, height: height + 24),
-                                    to: url, tag: "[NookRowWidgetsDebug]", settle: 0.4)
+                                    to: url, tag: "[RowWidgetsDebug]", settle: 0.4)
     }
 }
 #endif

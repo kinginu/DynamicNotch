@@ -262,7 +262,7 @@ final class WidgetPresence {
     private func debugReport(_ message: String) {
         guard !debugReported else { return }
         debugReported = true
-        NSLog("[WidgetPresence] %@: %@ (visible=%ld inNook=%d active=%d)",
+        NSLog("[WidgetPresence] %@: %@ (visible=%ld inWidgets=%d active=%d)",
               label, message, visibleCount, isInWidgets, isActive)
     }
     #else
