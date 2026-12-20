@@ -350,7 +350,7 @@ struct NotchWidgetGrid: View {
                 .foregroundStyle(.secondary)
             Button("Open Settings") {
                 WidgetsSettingsNavigation.shared.tab = .widgets
-                WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
+                WindowsManager.shared.showSettings(pane: .widgets)
             }
             .buttonStyle(WidgetsCapsuleButtonStyle())
             .padding(.top, 4)

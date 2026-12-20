@@ -87,7 +87,7 @@ extension LiveActivity {
             return .init(id: "media", icon: "music.note", name: "Media", priority: 30,
                          sideWidth: .notchHeight(plus: 8), isConfigurable: true, gate: .liveActivitiesSettings)
         case .files: // tray icon | file count
-            return .init(id: "tray", icon: "folder.fill", name: "Files", priority: 20,
+            return .init(id: "files", icon: "folder.fill", name: "Files", priority: 20,
                          sideWidth: .notchHeight(plus: 8), isConfigurable: true, gate: .liveActivitiesSettings)
         case .updateAvailable:
             return .init(id: "updateAvailable", icon: "arrow.down.circle", name: "New Update", priority: 10,

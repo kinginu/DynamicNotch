@@ -38,7 +38,7 @@ final class WidgetsSettingsNavigation {
     static func showWidgetSettings(_ widget: NotchWidget? = nil) {
         shared.tab = .widgets
         if let widget { shared.widget = widget }
-        WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
+        WindowsManager.shared.showSettings(pane: .widgets)
     }
 }
 

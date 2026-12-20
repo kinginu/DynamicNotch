@@ -6,13 +6,13 @@
 // and opens the window (WindowsManager.swift, `SettingsWindowOpener`).
 //
 // `AppSettings.PaneIdentifier` keeps the spelling of the sindresorhus/Settings API it replaces
-// (`AppSettings.PaneIdentifier("nook")`), so the existing call sites (notch "Open Settings"
+// (`AppSettings.PaneIdentifier("widgets")`), so the existing call sites (notch "Open Settings"
 // buttons, DebugHooks `settings:<paneId>`, fan-control-integration.md (d)) keep working unchanged.
 import SwiftUI
 import Observation
 
 enum AppSettings {
-    /// Identifier of one settings tab ("general", "nook", …, "fanControl", "about").
+    /// Identifier of one settings tab ("general", "widgets", …, "fanControl", "about").
     struct PaneIdentifier: Hashable, RawRepresentable, Sendable {
         let rawValue: String
         init(rawValue: String) { self.rawValue = rawValue }
@@ -22,9 +22,9 @@ enum AppSettings {
 
 extension AppSettings.PaneIdentifier {
     static let general = Self("general")
-    static let widgets = Self("nook")
+    static let widgets = Self("widgets")
     static let liveActivities = Self("liveActivities")
-    static let files = Self("tray")
+    static let files = Self("files")
     static let liquidGlass = Self("liquidGlass")
     static let gestures = Self("gestures")
     static let about = Self("about")
@@ -44,7 +44,8 @@ final class SettingsNavigation {
     }
 
     private init() {
-        pane = UserDefaults.standard.string(forKey: Self.defaultsKey).map { AppSettings.PaneIdentifier($0) } ?? .general
+        pane = UserDefaults.standard.string(forKey: Self.defaultsKey)
+            .map { AppSettings.PaneIdentifier(LegacyNameMigration.currentValue($0)) } ?? .general
     }
 }
 

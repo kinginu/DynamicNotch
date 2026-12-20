@@ -44,7 +44,7 @@ struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // MARK: - CodingKeys
 
     enum CodingKeys: String, CodingKey {
-        case filesPosition = "trayPosition" // stored key
+        case filesPosition
         case autoHide, autoHideDelay, iconSize, showLabels
         case copyFiles, keepFilesAfterQuit, removeAfterDraggingOut, showLiveActivity
     }
@@ -55,7 +55,9 @@ struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = FilesSettings()
-        filesPosition = (try? c.decodeIfPresent(FilesPosition.self, forKey: .filesPosition)) ?? d.filesPosition
+        let legacy = try? decoder.container(keyedBy: LegacyNameMigration.LegacyFilesSettingsKeys.self)
+        filesPosition = (try? c.decodeIfPresent(FilesPosition.self, forKey: .filesPosition))
+            ?? (try? legacy?.decodeIfPresent(FilesPosition.self, forKey: .filesPosition)) ?? d.filesPosition
         autoHide = (try? c.decodeIfPresent(Bool.self, forKey: .autoHide)) ?? d.autoHide
         autoHideDelay = (try? c.decodeIfPresent(Double.self, forKey: .autoHideDelay)) ?? d.autoHideDelay
         iconSize = (try? c.decodeIfPresent(CGFloat.self, forKey: .iconSize)) ?? d.iconSize
