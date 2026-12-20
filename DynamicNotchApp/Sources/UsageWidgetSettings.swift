@@ -3,7 +3,7 @@
 //
 // Tracking is off by default (privacy): nothing is recorded until the user turns it on in
 // Settings ▸ Widgets ▸ Manage ▸ Usage. When on, UsageTracker runs from launch whether or not the
-// widget is in the Nook.
+// widget is in the Widgets tab.
 import Foundation
 
 struct UsageWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {

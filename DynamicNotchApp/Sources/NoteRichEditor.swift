@@ -6,7 +6,7 @@
 //   - NoteRichText — NSAttributedString (the SwiftData storage type, RTF through
 //     NSAttributedStringTransformer; unchanged) ↔ SwiftUI AttributedString conversion.
 //   - NativeRichTextEditor — TextEditor + AttributedTextSelection bound to an NSAttributedString.
-//   - NoteRichEditor (expanded note) and NoteInlineEditor (Nook Notes widget).
+//   - NoteRichEditor (expanded note) and NoteInlineEditor (Notes widget).
 //
 // Conversion keeps font (family / size / bold / italic), non-neutral text colour, underline,
 // strikethrough and links. Paragraph styles (alignment, lists, tabs) of notes written by the
@@ -311,9 +311,9 @@ struct NoteRichEditor: View {
     }
 }
 
-// MARK: - Inline editor (Nook Notes widget)
+// MARK: - Inline editor (Notes widget)
 
-/// Inline rich-text editor for the Nook Notes widget (widget restyle 2026-10-20):
+/// Inline rich-text editor for the Notes widget (widget restyle 2026-10-20):
 ///   13 pt system font for text without a font, colours follow the notch's (dark) colour scheme,
 ///   and `formatting` drives B / I / U and Bigger / Smaller from the widget's format bar.
 struct NoteInlineEditor: View {

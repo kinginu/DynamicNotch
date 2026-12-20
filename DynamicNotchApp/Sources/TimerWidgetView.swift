@@ -14,7 +14,7 @@ import Observation
 //   body: Group with emptyState vs timersList conditional
 //   .padding(.all); paddingDependingOnArrPos; frame width from TimerWidgetSettings; .onAppear
 //
-// The width now comes from the nook grid (NotchWidgetLayout). The store is the
+// The width now comes from the widget grid (NotchWidgetLayout). The store is the
 //   app-lifetime WidgetsTimersStore.shared so timers keep running while the notch is closed.
 // timer pass (2026-10-20), modelled on the iOS timer (docs/ios-timer-reference.md):
 //   - a timer alert rings → TimerAlertView (bell, label, Stop / Repeat), like the expanded
@@ -252,7 +252,7 @@ extension View {
 /// `<dir>/timer-<state>-<dark|light>.png` for the widget (creator, single running, paused, list,
 /// alert) and `<dir>/timer-notch-<compact|paused|minimal|alert>.png` for the closed-notch live
 /// activity. Uses ephemeral stores (nothing is persisted, no timers tick, no sound). The listener is
-/// installed when the Timer widget first appears, so open the Nook once first.
+/// installed when the Timer widget first appears, so open the Widgets tab once first.
 @MainActor
 enum TimerGalleryDebug {
     private static var observer: NSObjectProtocol?

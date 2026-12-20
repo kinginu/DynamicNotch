@@ -1,4 +1,4 @@
-// Shared layout pieces of the Nook widgets (refactor R13, 2026-10-20). Builds on
+// Shared layout pieces of the widgets (refactor R13, 2026-10-20). Builds on
 // Support/NotchWidgetChrome.swift (metrics, `widgetsGlass`, `widgetsCard`, buttons, chips, empty state);
 // this file adds what the widget views used to repeat inline:
 //   - `notchWidgetFrame()`: the widget's inner padding + fill-the-cell frame;

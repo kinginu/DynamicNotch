@@ -1,5 +1,5 @@
 // Settings ▸ Widgets ▸ General: the
-//   widgets in the Nook and the layout options of WidgetsSettings (widget order lives in the Widgets tab).
+//   widgets in the Widgets tab and the layout options of WidgetsSettings (widget order lives in the Manage tab).
 import SwiftUI
 struct WidgetsGeneralSettingsTabView: View {
     @StoredSetting(.widgetsSettings) private var widgetsSettings

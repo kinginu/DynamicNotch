@@ -8,7 +8,7 @@ struct TimerWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashab
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
     var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
-    /// Stored grid size (kept for compatibility; the width comes from the Nook grid).
+    /// Stored grid size (kept for compatibility; the width comes from the widget grid).
     var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Show seconds in the countdown.
     var showSeconds: Bool = true

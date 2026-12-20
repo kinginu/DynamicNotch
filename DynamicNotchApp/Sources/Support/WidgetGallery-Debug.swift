@@ -1,13 +1,13 @@
-// DEBUG-only offscreen gallery of the Nook widgets (widget restyle pass, 2026-10-20).
+// DEBUG-only offscreen gallery of the widgets (widget restyle pass, 2026-10-20).
 //
 // Command (same distributed notification as DebugHooks — `DebugHooks.notificationName`, i.e.
 // "com.example.dynamicnotch.debug[.<DN_DEBUG_CHANNEL>]"):
 //   widgetgallery:<dir>   write <dir>/widget-<name>-<size>-<dark|light>.png for every widget at its
-//                         grid width (NotchWidgetLayout) × the Nook row height (202 pt), Fan Control
+//                         grid width (NotchWidgetLayout) × the widget row height (202 pt), Fan Control
 //                         at 2x1 (100 pt) and double-wide (250 pt), Temperature at 5x1 (250 pt,
 //                         widget-temperature-5x1-*), plus row-demo-dark.png (the
 //                         demo's order: Media, Mirror, Calendar, Notes, Timer, Reminders) and
-//                         tray-<dark|light>.png (the Tray tab content at 560 pt).
+//                         files-<dark|light>.png (the Files tab content at 560 pt).
 //                         Dark = black background (the notch); light = window background, to
 //                         check that nothing breaks in light mode. Liquid Glass is not captured by
 //                         cacheDisplay, so the gallery renders the material fallback (WidgetsGlass).
@@ -37,7 +37,7 @@ extension View {
 #if DEBUG
 @MainActor
 enum WidgetGalleryDebug {
-    /// Height of a widget cell in the open Nook (250 − top bar ≈ 32 − row padding 4 + 12).
+    /// Height of a widget cell in the open Widgets tab (250 − top bar ≈ 32 − row padding 4 + 12).
     static let rowHeight: CGFloat = WidgetSnapshotter.cellHeight
 
     static func install() {
@@ -77,7 +77,7 @@ enum WidgetGalleryDebug {
                   to: dir.appendingPathComponent("widget-temperature-5x1-\(dark ? "dark" : "light").png"))
         }
         #endif
-        // The Tray tab content (file tiles or the empty state).
+        // The Files tab content (file tiles or the empty state).
         for dark in appearances {
             let filesStore = FilesStore.shared
             let content = Group {

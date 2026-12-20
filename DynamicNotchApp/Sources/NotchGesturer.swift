@@ -67,7 +67,7 @@ struct NotchGesturer: View {
         vibrate()
 
         // Set NotchMode to open (true), withAnimation using liquidOpenFootprint
-        // opens into the last-selected tab (nook or tray)
+        // opens into the last-selected tab (widgets or files)
         withAnimation(.liquidOpenFootprint) {
             nohDynamicNotchState.select(DynamicNotchState.preferredOpenMode == .files ? .files : .widgets)
         }

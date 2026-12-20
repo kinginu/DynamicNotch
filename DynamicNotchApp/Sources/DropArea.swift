@@ -13,13 +13,13 @@ struct DropArea: View {
     }
 }
 
-// MARK: - AirDrop zone destination (open tray)
+// MARK: - AirDrop zone destination (open Files tab)
 
-/// AppKit drop destination in front of the open tray's AirDrop zone (FilesAirDropZone). The
+/// AppKit drop destination in front of the open Files tab's AirDrop zone (FilesAirDropZone). The
 /// notch-wide destination (FileDropView / NotchDropController) ignores drags that start inside the
-/// app, so dragging tray files onto the zone needs its own destination; Finder drags released
-/// directly on the zone while the tray is open land here too. The view also takes the zone's
-/// clicks (send the selected / all tray files) and reports pointer hover, like the tray tiles'
+/// app, so dragging Files-tab files onto the zone needs its own destination; Finder drags released
+/// directly on the zone while the Files tab is open land here too. The view also takes the zone's
+/// clicks (send the selected / all Files-tab files) and reports pointer hover, like the Files tiles'
 /// CustomDraggableView in front of their SwiftUI content.
 struct AirDropZoneDropView: NSViewRepresentable {
     /// tooltip (SwiftUI's .help does not reach through the AppKit view in front)
@@ -136,7 +136,7 @@ struct AirDropZoneDropView: NSViewRepresentable {
             if sender.draggingSource != nil,
                let urls = pasteboard.readObjects(forClasses: [NSURL.self],
                                                  options: [.urlReadingFileURLsOnly: true]) as? [URL] {
-                // tray files: the tray must not delete them ("Remove files after dragging them
+                // Files-tab files: the Files tab must not delete them ("Remove files after dragging them
                 // out") while AirDrop still reads them
                 AirDropZoneDrops.record(urls)
             }
@@ -147,8 +147,8 @@ struct AirDropZoneDropView: NSViewRepresentable {
     }
 }
 
-/// URLs of tray files that the last in-app drag delivered to the AirDrop zone.
-/// The tray tiles' drag sources check it in `onDropCompleted` (which runs right after the drop) so
+/// URLs of Files-tab files that the last in-app drag delivered to the AirDrop zone.
+/// The Files tiles' drag sources check it in `onDropCompleted` (which runs right after the drop) so
 /// "Remove files after dragging them out" does not delete files that are being sent.
 @MainActor
 enum AirDropZoneDrops {

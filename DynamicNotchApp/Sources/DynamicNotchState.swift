@@ -14,7 +14,7 @@ class DynamicNotchState {
     // One state per notch window (screen), owned by WindowsManager.DisplayKit and
     //   injected as `\.dynamicNotchState`, so only the notch under the pointer opens (a single
     //   shared state opened every screen's notch at once). Views read the injected state; the few
-    //   non-view call sites that used the old singleton (tray key monitor, debug hooks) use
+    //   non-view call sites that used the old singleton (Files tab key monitor, debug hooks) use
     //   `shared`, which now resolves to the open notch, else the one under the pointer, else the
     //   main screen's. Lookups read `_mode` directly so they do not register Observation
     //   dependencies on other screens' states.
@@ -227,7 +227,7 @@ class DynamicNotchState {
     // every stored property has its default value above
     init() {}
 
-    // Switches the open notch to the Nook or the Tray (other modes are ignored): calls
+    // Switches the open notch to the Widgets tab or the Files tab (other modes are ignored): calls
     //   `willSelectTab`, remembers the choice as `preferredOpenMode`, then changes `mode`.
     func select(_ mode: NotchMode) {
         guard mode == .widgets || mode == .files else {
@@ -252,7 +252,7 @@ class DynamicNotchState {
         }
     }
 
-    // The last tab opened (.nook or .tray), persisted in UserDefaults; other modes are not stored.
+    // The last tab opened (.widgets or .files), persisted in UserDefaults; other modes are not stored.
     static var preferredOpenMode: NotchMode {
         get {
             guard let raw = UserDefaults.standard.string(forKey: SettingKey.preferredOpenMode) else {

@@ -1,4 +1,4 @@
-// Settings ▸ Tray: the options the tray implements (FilesSettings).
+// Settings ▸ Files: the options the Files tab implements (FilesSettings).
 import SwiftUI
 
 struct FilesSettingsView: View {

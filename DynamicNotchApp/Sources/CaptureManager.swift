@@ -15,8 +15,8 @@
 // it was hovered open meanwhile it is closed again before screencapture runs
 // (`suppressesNotchHoverOpen` tells the hover code a capture is pending). Destinations: Desktop
 // (~/Desktop), Clipboard (`-c`; a recording cannot go to the clipboard, so it is saved on the
-// Desktop and its file is put on the clipboard), Tray (the file is written straight into a new
-// `<tray>/<UUID>/` folder and adopted by `FilesStore.shared`).
+// Desktop and its file is put on the clipboard), Files (the file is written straight into a new
+// `<Files folder>/<UUID>/` folder and adopted by `FilesStore.shared`).
 //
 // Quitting the app ends a running screencapture (a recording is stopped and its movie delivered
 // like a normal stop; a pending countdown or an interactive selection is cancelled), so no
@@ -273,7 +273,7 @@ final class CaptureManager {
         }
     }
 
-    /// Puts the result where it belongs (Tray / clipboard) and returns the feedback message.
+    /// Puts the result where it belongs (Files / clipboard) and returns the feedback message.
     private func deliver(_ run: ScreencaptureRun, status: Int32) -> String {
         let failure = failureMessage(run.kind, status: status)
         switch run.output {
@@ -462,7 +462,7 @@ private enum CaptureOutput {
     case desktopAndClipboard(URL)
     case files(URL)
 
-    /// The destination for `kind` under `settings` (a Tray capture gets a new item folder; a
+    /// The destination for `kind` under `settings` (a Files capture gets a new item folder; a
     /// recording cannot go to the clipboard, so it is saved on the Desktop and its file copied).
     @MainActor static func make(for kind: CaptureKind, settings: CaptureWidgetSettings) -> CaptureOutput {
         let ext = kind.isRecording ? "mov" : settings.imageFormat.rawValue
@@ -487,7 +487,7 @@ private enum CaptureOutput {
         }
     }
 
-    /// Removes the empty tray folder of a capture that produced no file.
+    /// Removes the empty Files folder of a capture that produced no file.
     func discard() {
         if case .files(let url) = self, !FileManager.default.fileExists(atPath: url.path) {
             try? FileManager.default.removeItem(at: url.deletingLastPathComponent())

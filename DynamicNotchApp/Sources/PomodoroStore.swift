@@ -128,7 +128,7 @@ final class PomodoroStore {
                 self.settingsChanged()
             }
         }
-        // the widget (the only place with Stop / Start) left the Nook, or is absent at launch
+        // the widget (the only place with Stop / Start) left the Widgets tab, or is absent at launch
         widgetsSettingsTask = Task { @MainActor [weak self] in
             for await widgetsSettings in SettingsStore.updates(.widgetsSettings, initial: true) {
                 guard let self else { return }

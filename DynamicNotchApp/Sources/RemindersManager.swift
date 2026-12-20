@@ -1,7 +1,7 @@
 // RemindersManager — Apple Reminders integration of the Reminders widget (2026-10-20).
 //
 // User decision: to-dos must not be siloed in this app. The in-app SwiftData to-do list
-// (TodoItem / TodoWidgetView / TodoListWidgetSettings) was discarded without migration; the Nook
+// (TodoItem / TodoWidgetView / TodoListWidgetSettings) was discarded without migration; the Widgets tab
 // now shows, adds and completes reminders of the user's Reminders lists through EventKit.
 //
 // Flow:

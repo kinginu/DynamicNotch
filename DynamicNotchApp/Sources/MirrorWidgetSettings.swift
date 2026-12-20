@@ -14,7 +14,7 @@ struct MirrorWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hasha
     var highQuality: Bool = false
     /// Show a frame around the preview.
     var showFrame: Bool = true
-    /// Start the camera when the Nook opens.
+    /// Start the camera when the Widgets tab opens.
     var autoOpen: Bool = false
 
     private enum CodingKeys: String, CodingKey {

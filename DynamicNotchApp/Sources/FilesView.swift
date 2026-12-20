@@ -4,10 +4,10 @@ import SwiftUI
 import Combine
 import Observation
 
-// Content of the open notch in modes .tray and .dragging (NotchView gives it a
+// Content of the open notch in modes .files and .dragging (NotchView gives it a
 //   fixed openWidth × (250 − notch height) frame). Layout (user decision 2026-10-20, ideal demo): one row —
-//   - left (flexible): .tray → FilesScrollView (or FilesEmptyView when empty);
-//                      .dragging → the Tray drop target (DropAreaFilesTargetView);
+//   - left (flexible): .files → FilesScrollView (or FilesEmptyView when empty);
+//                      .dragging → the Files drop target (DropAreaFilesTargetView);
 //   - right (FilesLayout.airDropZoneWidth): the AirDrop zone (FilesAirDropZone), in both modes at
 //     the same place and size, shown when Settings ▸ Widgets ▸ Drop Area ▸ AirDrop is on.
 //   The drop targets' frames (DropAreaCoordPreferenceKey) go to NotchViewModel.targetsCoords.
@@ -57,8 +57,8 @@ struct FilesView: View {
     }
 }
 
-/// Shared geometry of the tray and of the drop targets (2026-10-20), so the drop
-/// layout (.dragging) lines up with the open tray (.tray).
+/// Shared geometry of the Files tab and of the drop targets (2026-10-20), so the drop
+/// layout (.dragging) lines up with the open Files tab (.files).
 enum FilesLayout {
     /// width of the AirDrop zone on the right
     static let airDropZoneWidth: CGFloat = 150

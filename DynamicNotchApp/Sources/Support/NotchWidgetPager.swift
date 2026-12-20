@@ -1,5 +1,5 @@
 // F9 (widget pages): page state, drag-to-reorder state and the open notch's pointer / trackpad /
-// keyboard handling for the Nook widget grid (NotchWidgetGrid.swift).
+// keyboard handling for the widget grid (NotchWidgetGrid.swift).
 //
 // - `WidgetsSettings.pages` binds the pure model (WidgetPagesModel.swift) to the stored settings:
 //   `widgets` stays the flat list of every widget, `widgetPages` the optional page split.
@@ -29,7 +29,7 @@
 //       handled (also mid-drag, or after the pointer left the window); a claimed swipe with no
 //       samples for `swipeTimeout` is cancelled, so the notch can always close again;
 //     * ← / → page when the notch window is key and no text is being edited.
-//   Nothing is handled with one page and fewer than two widgets (single-page Nook unchanged).
+//   Nothing is handled with one page and fewer than two widgets (single-page Widgets tab unchanged).
 import AppKit
 import Observation
 import SwiftUI
@@ -226,7 +226,7 @@ final class NotchWidgetPager {
 
 // MARK: - Grid geometry (pure; in the grid view's coordinate space)
 
-/// Where the pages and widget cells of the Nook grid are, computed from the model (the same numbers
+/// Where the pages and widget cells of the widget grid are, computed from the model (the same numbers
 /// the grid lays out with), so hit testing and the drag's slot search never depend on measuring
 /// views mid-animation.
 struct WidgetsGridGeometry {
@@ -802,7 +802,7 @@ struct NotchWidgetLiftHandlesKey: PreferenceKey {
 }
 
 extension View {
-    /// F9: marks this (non-interactive) view as a lift handle of the Nook widget it is in: press
+    /// F9: marks this (non-interactive) view as a lift handle of the widget it is in: press
     /// and hold on it lifts the widget for reordering. Do not put it on a control — a press on a
     /// handle reaches the view only when it is released or moved before `liftDelay`.
     func notchWidgetLiftHandle() -> some View {

@@ -1,4 +1,4 @@
-// `Color.selected` — the translucent "selected" fill of tray / reorder rows and note icons.
+// `Color.selected` — the translucent "selected" fill of Files / reorder rows and note icons.
 import SwiftUI
 
 extension Color {

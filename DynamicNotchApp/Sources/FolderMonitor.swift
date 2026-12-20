@@ -1,5 +1,5 @@
 // FolderMonitor — calls back (on the main actor) when the contents of a folder change: a vnode
-// dispatch source on the folder's descriptor, delivered on the main queue. Used by Tray to prune
+// dispatch source on the folder's descriptor, delivered on the main queue. Used by Files to prune
 // items whose file disappeared.
 import Foundation
 

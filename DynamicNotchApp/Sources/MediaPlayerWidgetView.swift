@@ -3,7 +3,7 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-// The Nook "Media Player" widget. The width comes from the widget grid
+// The "Media Player" widget. The width comes from the widget grid
 //   (NotchWidgetLayout: .doubleWide = 250 pt); the view fills the cell it is given.
 
 struct MediaPlayerWidgetView: View {

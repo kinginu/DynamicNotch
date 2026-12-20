@@ -5,7 +5,7 @@
 //                          screencapture and reset to idle afterwards), capture-closed-indicator.png
 //                          (the closed-notch recording indicator on a menu-bar strip) and
 //                          settings-<dark|light>.png (Settings ▸ Widgets ▸ Capture at 520 pt).
-// Nothing is captured, written to the Desktop / clipboard / tray, or stored.
+// Nothing is captured, written to the Desktop / clipboard / Files tab, or stored.
 #if DEBUG
 import SwiftUI
 import AppKit

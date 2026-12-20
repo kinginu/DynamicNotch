@@ -6,7 +6,7 @@ import Observation
 
 // A stack: files dropped together (FilesStore.addFilesFromURLs gives them one stackID).
 //   Fanned icons + "N files" name; dragging drags every file of the stack; double-click unstacks;
-//   right-click → context menu (Unstack, Show in Finder, AirDrop, Remove from tray …).
+//   right-click → context menu (Unstack, Show in Finder, AirDrop, Remove from Files …).
 //   Popovers from the notch window are unreliable, so the stack unstacks in place instead of
 //   listing its files in a popover.
 struct FilesStackView: View {

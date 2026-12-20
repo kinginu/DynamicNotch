@@ -6,7 +6,7 @@ import Observation
 // Previous / play-pause / next buttons on MediaManager
 // restyle (2026-10-20): SF Symbols backward.fill / play.fill·pause.fill / forward.fill,
 //   hierarchical primary style, a round hover highlight like Control Center's Now Playing, and
-//   accessibility labels. Used by the Nook Media widget and the mini player.
+//   accessibility labels. Used by the Media widget and the mini player.
 struct MediaControlsView: View {
     private var mediaManager = MediaManager.shared
 

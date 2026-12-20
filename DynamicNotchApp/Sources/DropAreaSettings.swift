@@ -10,7 +10,7 @@ import Observation
 struct DropAreaSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     /// open the notch (drop targets) when files are dragged over / near it
     var enabled: Bool = true
-    /// show the AirDrop drop target next to the Tray target
+    /// show the AirDrop drop target next to the Files target
     var showAirDropTarget: Bool = true
 
     // legacy keys (unused)

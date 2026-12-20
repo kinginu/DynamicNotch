@@ -53,7 +53,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated { ClipboardHistoryManager.shared.start() }
         // Menu Bar widget: its separator status item follows the settings from launch.
         MainActor.assumeIsolated { MenuBarItemsManager.shared.start() }
-        // F8: Downloads widget — watches its folder while the widget is in the Nook (closed-notch progress)
+        // F8: Downloads widget — watches its folder while the widget is in the Widgets tab (closed-notch progress)
         MainActor.assumeIsolated { DownloadsWatcher.shared.activate() }
         // Usage widget: records app usage from launch while turned on (off by default).
         MainActor.assumeIsolated { UsageStartup.applicationDidFinishLaunching() }

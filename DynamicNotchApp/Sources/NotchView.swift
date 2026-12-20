@@ -16,7 +16,7 @@ enum NotchViewFlags {
 }
 
 /// One screen's notch: the closed notch (live activities beside the camera housing) and the open
-/// Nook / tray, drawn in a fixed canvas and animated by one footprint (see `body`).
+/// Widgets tab / Files tab, drawn in a fixed canvas and animated by one footprint (see `body`).
 struct NotchView: View {
     @State var viewModel: NotchViewModel
 
@@ -195,7 +195,7 @@ struct NotchView: View {
         return hoverPop
     }
 
-    /// The Nook (widgets) is shown: open on the Nook, or scrubbing the closed notch.
+    /// The Widgets tab (widgets) is shown: open on the Widgets tab, or scrubbing the closed notch.
     var showWidgets: Bool {
         switch dynamicNotchState.mode {
         case .files, .dragging: return false
@@ -266,7 +266,7 @@ struct NotchView: View {
 
     // Layout of the open/close animation:
     //   - the whole notch is drawn in a FIXED canvas (the notch window's size), hung from the top;
-    //   - the content (top row + nook/tray) has a fixed frame (the open footprint) and is masked by
+    //   - the content (top row + widgets/files) has a fixed frame (the open footprint) and is masked by
     //     the same animatable NotchShape that draws the black background, so every element —
     //     including Canvas-drawn charts — is clipped by, and moves with, the notch;
     //   - only `footprint` (an animatable shape size) and the reveal (opacity/scale) animate, with
@@ -276,7 +276,7 @@ struct NotchView: View {
         (dynamicNotchState.mode == .closed && viewModel.scrubExpansion == nil && !viewModel.showIntro) ? 10 : 24
     }
 
-    /// Intro / indicator / (top row + nook or tray), at fixed sizes (see the layout notes above).
+    /// Intro / indicator / (top row + widgets or files), at fixed sizes (see the layout notes above).
     @ViewBuilder
     private func notchContent(footprint: CGSize, reveal: Double, openFootprint: CGSize,
                               isOpen: Bool, mountContent: Bool) -> some View {
@@ -353,9 +353,9 @@ struct NotchView: View {
         }
         .coordinateSpace(name: "drop-zone")
         .modifier(ShapeModifier(viewModel: viewModel, state: dynamicNotchState, footprint: footprint, cornerRadius: cornerRadius, canvas: canvas))
-        #if canImport(FanControlKit) // fan-control-integration.md (b-2): pause fan polling while the Nook is hidden
+        #if canImport(FanControlKit) // fan-control-integration.md (b-2): pause fan polling while the Widgets tab is hidden
         .onChange(of: dynamicNotchState.mode, initial: true) { _, _ in
-            // per-screen states: the Nook is visible while any screen shows it; idempotent
+            // per-screen states: the Widgets tab is visible while any screen shows it; idempotent
             FanControlWidgetsVisibility.widgetsVisibilityChanged(isVisible: DynamicNotchState.anyScreen(in: .widgets))
         }
         #endif
@@ -577,7 +577,7 @@ extension NotchView {
                 }
                 .onChange(of: state.mode) { old, new in
                     viewModel.endScrub()
-                    // after a drop the notch is in the tray, but no hover-out will come (drag sessions
+                    // after a drop the notch is in the Files tab, but no hover-out will come (drag sessions
                     // do not report hover): arm the guarded close so it closes once the pointer is away
                     if old == .dragging, new == .files, !viewModel.hovering { applyHover(false) }
                     if new == .closed { viewModel.cancelHoverGuard() }

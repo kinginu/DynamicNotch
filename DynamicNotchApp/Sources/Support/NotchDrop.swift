@@ -9,20 +9,20 @@
 //   - drag enters the notch (or, while the notch is closed and fully transparent, comes near it —
 //     detected with a global mouse-dragged monitor + the drag pasteboard's change count, which
 //     needs no permission) → `DynamicNotchState.shared.mode = .dragging` → FilesView shows the
-//     drop targets (Tray, AirDrop);
+//     drop targets (Files, AirDrop);
 //   - while dragging, `NotchViewModel.droppingCoords` follows the pointer (SwiftUI global space);
 //     FilesView publishes the targets' frames into `NotchViewModel.targetsCoords`, so
 //     `hoveredDropTargetID` (original logic) names the target under the pointer;
 //   - drop → the items (file URLs, file promises, images, links, text) go to the hovered target
-//     (default: Tray); the notch then shows the tray (or closes after AirDrop);
-//   - while the tray is open (.tray) its right side is a dedicated
+//     (default: Files); the notch then shows the Files tab (or closes after AirDrop);
+//   - while the Files tab is open (.files) its right side is a dedicated
 //     AirDrop zone with its own AppKit destination (AirDropZoneDropView, DropArea.swift): drags
-//     from the tray itself (which this controller ignores) and Finder drags released directly on
+//     from the Files tab itself (which this controller ignores) and Finder drags released directly on
 //     it go to `NotchDropTempFiles.airDrop(pasteboard:)`. In .dragging the zone keeps the same
 //     place and size and is routed through `hoveredDropTargetID` like before;
 //   - exit / mouse-up elsewhere without a drop → back to .closed.
 //
-// Only the Tray and AirDrop targets exist (there are no drop pipelines).
+// Only the Files and AirDrop targets exist (there are no drop pipelines).
 import AppKit
 import SwiftUI
 import os
@@ -71,8 +71,8 @@ final class NotchDropController {
     init(viewModel: NotchViewModel) {
         self.viewModel = viewModel
         installMonitors()
-        // load the persisted tray at launch (so its `.files` live activity shows without first
-        // opening the tray); deferred out of the SwiftUI update that creates this controller
+        // load the persisted files at launch (so its `.files` live activity shows without first
+        // opening the Files tab); deferred out of the SwiftUI update that creates this controller
         DispatchQueue.main.async { MainActor.assumeIsolated { _ = FilesStore.shared } }
         #if DEBUG
         Self.debugInstance = self
@@ -108,7 +108,7 @@ final class NotchDropController {
     // MARK: NSDraggingDestination entry points (called by FileDropView.DropAreaView)
 
     func draggingEntered(_ info: NSDraggingInfo) -> NSDragOperation {
-        // drags that start inside the app (files dragged out of the tray) are not drop candidates
+        // drags that start inside the app (files dragged out of the Files tab) are not drop candidates
         guard info.draggingSource == nil, accepts(info.draggingPasteboard) else { return [] }
         cancelExit()
         isInside = true
@@ -179,7 +179,7 @@ final class NotchDropController {
         return false
     }
 
-    /// Where promised / generated files are written: a tray item folder for the Tray target, a
+    /// Where promised / generated files are written: a Files item folder for the Files target, a
     /// temporary folder for AirDrop.
     static func destinationDirectory(for target: NotchDropTarget) -> URL {
         switch target {
@@ -337,7 +337,7 @@ final class NotchDropController {
 // MARK: - Pasteboard → files
 
 /// Turns non-file pasteboard content (images, links, text) into files, so the
-/// tray (and AirDrop) can hold it. Writes into `directory`; returns nil (and removes the
+/// Files tab (and AirDrop) can hold it. Writes into `directory`; returns nil (and removes the
 /// directory if it is empty) when there is nothing usable.
 enum FilesDropContent {
     static func materialize(pasteboard: NSPasteboard, into directory: URL) -> [URL]? {
@@ -431,8 +431,8 @@ final class NotchDropTempFiles: NSObject, NSSharingServiceDelegate {
         service.perform(withItems: fileURLs)
     }
 
-    /// AirDrop zone of the open tray (FilesAirDropZone / AirDropZoneDropView): sends
-    /// whatever was dropped there — file URLs as they are (tray copies and Finder originals are
+    /// AirDrop zone of the open Files tab (FilesAirDropZone / AirDropZoneDropView): sends
+    /// whatever was dropped there — file URLs as they are (Files copies and Finder originals are
     /// never deleted), file promises / images / links / text materialised under `root` first
     /// (removed again when the share finishes). Returns false when nothing usable was dropped.
     @discardableResult

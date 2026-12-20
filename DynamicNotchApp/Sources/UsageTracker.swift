@@ -12,7 +12,7 @@
 // saved every 30 s, on stop and at quit.
 //
 // Lifecycle: runs from launch while Settings ▸ Widgets ▸ Usage ▸ "Record app usage" is on, whether
-// or not the widget is in the Nook; turning it off stops everything (the recorded data stays until
+// or not the widget is in the Widgets tab; turning it off stops everything (the recorded data stays until
 // "Clear Usage Data").
 import AppKit
 import CoreGraphics

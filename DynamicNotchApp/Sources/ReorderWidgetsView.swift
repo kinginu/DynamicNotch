@@ -3,7 +3,7 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-// Lists the Nook widgets in order and lets the
+// Lists the widgets in order and lets the
 // user move them (WidgetsSettings.widgets).
 struct ReorderWidgetsView: View {
     @StoredSetting(.widgetsSettings) private var widgetsSettings

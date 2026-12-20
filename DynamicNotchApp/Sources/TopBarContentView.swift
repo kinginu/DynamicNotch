@@ -20,7 +20,7 @@ struct TopBarContentView: View {
         let mode = (envDynamicNotchState ?? .shared).mode // this screen's state
 
         // Compare WidgetsGrid.Point < 9
-        // NotchMode has no associated grid point; treat any non-nook mode as collapsed
+        // NotchMode has no associated grid point; treat any non-widgets mode as collapsed
         return mode != .widgets
     }
 

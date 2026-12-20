@@ -6,10 +6,10 @@ import Observation
 
 import Foundation
 
-// Settings for Files. The legacy keys (trayPosition / autoHide / autoHideDelay / iconSize)
+// Settings for Files. The legacy keys (filesPosition / autoHide / autoHideDelay / iconSize)
 //   have no use site and are kept for stored-value compatibility; the other options are the ones
-//   the tray implements. Decoding is tolerant (decodeIfPresent), so a
-//   value stored by an older build keeps working.
+//   the Files tab implements. Decoding is tolerant (decodeIfPresent, and the key name earlier
+//   builds used for filesPosition), so a value stored by an older build keeps working.
 struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
 
     // legacy keys (unused by the UI)
@@ -18,20 +18,20 @@ struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     var autoHideDelay: Double = 3.0
     var iconSize: CGFloat = 32.0
 
-    // show file names under the tray icons
+    // show file names under the Files icons
     var showLabels: Bool = true
 
-    // true: dropped files are copied into the tray folder (FilesStore.addFilesFromURLs copies);
-    //   false: the tray keeps a reference to the original file.
+    // true: dropped files are copied into the Files folder (FilesStore.addFilesFromURLs copies);
+    //   false: the Files tab keeps a reference to the original file.
     var copyFiles: Bool = true
 
-    // keep the tray's files across relaunches (FilesStore.persist/loadPersistedFiles)
+    // keep the Files tab's files across relaunches (FilesStore.persist/loadPersistedFiles)
     var keepFilesAfterQuit: Bool = true
 
-    // remove a file from the tray once it has been dragged out to another app
+    // remove a file from the Files tab once it has been dragged out to another app
     var removeAfterDraggingOut: Bool = false
 
-    // show the "Files" live activity beside the notch while the tray has files
+    // show the "Files" live activity beside the notch while the Files tab has files
     var showLiveActivity: Bool = true
 
     // MARK: - FilesPosition

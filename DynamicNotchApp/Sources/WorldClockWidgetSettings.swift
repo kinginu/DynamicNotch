@@ -85,7 +85,7 @@ struct WorldClockWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, H
     /// Light tile while it is daytime in that city, dark at night (else every tile is dark).
     var tintByDaytime: Bool = true
 
-    /// Most clocks the widget holds (beyond ~6 the Nook row scrolls).
+    /// Most clocks the widget holds (beyond ~6 the widget row scrolls).
     static let maxClocks = 8
 
     /// This Mac + Tokyo, Cupertino, New York, London (zones equal to this Mac's are skipped).
@@ -163,7 +163,7 @@ enum WorldClockWidgetLayout {
     }
 
     /// Grid cells (fractional, like the Mirror widget) for NotchWidgetLayout.cells(of: .worldClocks).
-    /// Reads the settings through the store's Observation tracking, so the Nook row re-lays out
+    /// Reads the settings through the store's Observation tracking, so the widget row re-lays out
     /// when clocks are added or removed.
     static func preferredCells() -> CGFloat {
         let settings = SettingsStore.shared.observedValue(.worldClocksWidgetSettings)

@@ -112,7 +112,7 @@ class WindowsManager {
             removedAny = true
         }
         #if canImport(FanControlKit)
-        // a Nook that was open only on the removed screen must not leave fan polling
+        // a Widgets tab that was open only on the removed screen must not leave fan polling
         // paused / un-paused: re-evaluate from the remaining screens
         if removedAny {
             MainActor.assumeIsolated {
@@ -160,7 +160,7 @@ class WindowsManager {
         var noteWindows: [BetterWindow] = []
         var indicatorWindow: BetterWindow?
         var settingsPane: AppSettings.PaneIdentifier?
-        /// Per-screen notch state (closed / nook / tray…) and window geometry, so only the notch
+        /// Per-screen notch state (closed / Widgets tab / Files tab…) and window geometry, so only the notch
         /// under the pointer opens (DynamicNotchState.perScreen).
         let notchState = DynamicNotchState()
         let notchGeometry = NotchWindowGeometry()

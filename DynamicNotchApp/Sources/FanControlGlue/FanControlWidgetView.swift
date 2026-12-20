@@ -2,7 +2,7 @@
 // Part of DynamicNotch's Fan Control glue (Sources/FanControlGlue/): host-specific
 // glue on top of FanControlUI (`import FanControlUI`).
 //
-// The Fan Control Nook widget. Dispatched from the Nook grid
+// The Fan Control widget. Dispatched from the widget grid
 // for `NotchWidget.fanControl` (fan-control-integration.md (b)).
 //
 // Layouts (DynamicNotch width = gridSizeType × 50 pt, cell height ≈ 202 pt):
@@ -39,7 +39,7 @@ struct FanControlWidgetView: View {
 
     /// Preview / debug rendering only (e.g. the app's DEBUG `preview:` hook):
     /// select this profile in the list and show its details instead of the
-    /// active profile's. `nil` (the Nook grid) = the active profile. Nothing is applied.
+    /// active profile's. `nil` (the widget grid) = the active profile. Nothing is applied.
     var previewProfile: FanProfile? = nil
     /// Preview / debug rendering only: layout size instead of the setting.
     var previewGridSize: FanControlWidgetSettings.GridSizeChoice? = nil
@@ -70,7 +70,7 @@ struct FanControlWidgetView: View {
         return previewProfile ?? FanControlProfiles.active
     }
 
-    // Widget restyle (2026-10-20): typography / spacing / colours follow the other Nook widgets
+    // Widget restyle (2026-10-20): typography / spacing / colours follow the other widgets
     // (DynamicNotchApp NotchWidgetChrome: 8 pt vertical inset, subheadline-semibold secondary
     // header, quaternary RPM track, hierarchical empty state).
     var body: some View {

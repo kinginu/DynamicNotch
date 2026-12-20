@@ -1,4 +1,4 @@
-// Shared Nook widget helpers: stored-setting keys for the Quick Apps / Shortcuts widget contents,
+// Shared widget helpers: stored-setting keys for the Quick Apps / Shortcuts widget contents,
 // the Settings ▸ Widgets navigation state, the small capsule / icon button styles used inside
 // widgets, and the note editor window opened from the Notes widget.
 import AppKit

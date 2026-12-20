@@ -350,7 +350,7 @@ extension AutomationCommand {
         return .success(.timerStart(seconds: seconds, label: label))
     }
 
-    /// A Nook widget by raw value, display name or alias, ignoring case, spaces, `-` and `_`
+    /// A widget by raw value, display name or alias, ignoring case, spaces, `-` and `_`
     /// ("keepAwake", "keep-awake", "Keep Awake", "focus" → Pomodoro, "camera" → mirror).
     static func widget(named raw: String) -> NotchWidget? {
         let key = normalize(raw)

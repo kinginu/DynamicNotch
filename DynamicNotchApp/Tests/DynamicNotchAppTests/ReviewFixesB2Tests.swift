@@ -1,4 +1,4 @@
-// Review fixes (2026-10-21): live-activity selection, tray rename, calendar selection, Downloads
+// Review fixes (2026-10-21): live-activity selection, Files item rename, calendar selection, Downloads
 // polling / Clear Old. Files are created only in a fresh temporary folder.
 import Foundation
 import Testing

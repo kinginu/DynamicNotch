@@ -1,12 +1,12 @@
-// Tray helpers: Quick Look thumbnails for tray icons, the Quick Look panel data source, and the
-// tray files' context menu.
+// Files helpers: Quick Look thumbnails for Files icons, the Quick Look panel data source, and the
+// Files-tab files' context menu.
 import AppKit
 import Quartz
 import QuickLookThumbnailing
 
 // MARK: - Thumbnails
 
-/// QuickLook thumbnails for tray icons, cached by path + modification date + size.
+/// QuickLook thumbnails for Files icons, cached by path + modification date + size.
 @MainActor
 enum FilesThumbnails {
     private static let cache = NSCache<NSString, NSImage>()
@@ -29,7 +29,7 @@ enum FilesThumbnails {
 
 // MARK: - Quick Look
 
-/// Quick Look data source for the tray (Space in the tray, "Quick Look" in the context menu).
+/// Quick Look data source for the Files tab (Space in the Files tab, "Quick Look" in the context menu).
 @MainActor
 final class FilesQuickLookSource: NSObject, QLPreviewPanelDataSource {
     static let shared = FilesQuickLookSource()
@@ -77,7 +77,7 @@ final class FilesClosureMenuItem: NSMenuItem {
 }
 
 extension FilesStore {
-    /// Context menu for one or more tray files.
+    /// Context menu for one or more Files-tab files.
     func contextMenu(for targets: [FilesItem], stackID: UUID? = nil) -> NSMenu {
         let menu = NSMenu()
         menu.addItem(FilesClosureMenuItem(String(localized: "Open"), systemImage: "arrow.up.forward.app") { [weak self] in

@@ -8,7 +8,7 @@
 // concealed / transient / auto-generated (nspasteboard.org conventions) and copies made while an
 // excluded app is frontmost are never recorded.
 //
-// Polling runs only while the Clipboard widget is in the Nook and recording is on
+// Polling runs only while the Clipboard widget is in the Widgets tab and recording is on
 // (ClipboardWidgetSettings.isRecording). It deliberately does not pause while the app is hidden:
 // DynamicNotch is an agent app that is practically never hidden, and pausing would silently lose
 // copies made in other apps — the whole point of the feature.
@@ -53,7 +53,7 @@ final class ClipboardHistoryManager {
     // MARK: - Lifecycle
 
     /// Loads the history and starts following the settings (idempotent). Polling itself runs only
-    /// while the Clipboard widget is in the Nook and recording is on.
+    /// while the Clipboard widget is in the Widgets tab and recording is on.
     func start() {
         guard !started else { return }
         started = true

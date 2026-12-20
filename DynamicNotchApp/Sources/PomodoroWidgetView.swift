@@ -293,7 +293,7 @@ struct PomodoroLiveActivityView: View {
 /// width × 202 pt: idle, running, paused-break, long-break, alert), `pomodoro-settings-<dark|light>.png`
 /// (Settings ▸ Widgets ▸ Focus at 480 pt) and `pomodoro-notch-<compact|paused|break|alert>.png` (the
 /// closed-notch activity in a 200 × 32 pt housing). Ephemeral stores: nothing ticks, rings or is
-/// persisted. Installed by `PomodoroStore.start()` at launch (no need to open the Nook first).
+/// persisted. Installed by `PomodoroStore.start()` at launch (no need to open the Widgets tab first).
 @MainActor
 enum PomodoroGalleryDebug {
     private static var observer: NSObjectProtocol?

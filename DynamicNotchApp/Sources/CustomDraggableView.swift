@@ -34,7 +34,7 @@ class CustomDraggableView<A: View>: NSView, NSDraggingSource {
     // Minimum pointer travel before initiating drag.
     var minimumDragDistance: CGFloat = 3.0
 
-    // The view sits in front of the tray tile, so it also handles the tile's clicks
+    // The view sits in front of the Files tile, so it also handles the tile's clicks
     //   (selection / double-click = open) and its context menu.
     var onClick: ((NSEvent) -> Void)?
     var menuProvider: (() -> NSMenu?)?

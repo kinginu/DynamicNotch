@@ -1,6 +1,6 @@
 // DEBUG-only DebugHooks commands of the live activities and media (registered with
 // DebugCommandRegistry by DebugHooks.install).
-//   la:<activity>       force a live activity on (media, tray, calendar, batteryStatus, timerExpired,
+//   la:<activity>       force a live activity on (media, files, calendar, batteryStatus, timerExpired,
 //                       bluetoothDevice, volume, updateAvailable, fanAlert) — bypasses the producers
 //   la:-<activity>      force it off
 //   la:clear            remove every requested activity

@@ -7,7 +7,7 @@ import EventKit
 
 // Calendar widget with selectable dates
 //
-// A month grid does not fit the ≈200 pt tall nook row, so the widget is a single row
+// A month grid does not fit the ≈200 pt tall widget row, so the widget is a single row
 //   of days above the selected day's events from CalendarManager (EventKit). Without calendar
 //   access it shows a request / System Settings button.
 // restyle (2026-10-20, Apple-native): abbreviated month name ("Oct", title3 bold)

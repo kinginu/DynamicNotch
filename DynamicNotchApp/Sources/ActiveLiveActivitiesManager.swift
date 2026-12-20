@@ -6,7 +6,7 @@ import Observation
 
 /// Set of live activities currently shown in the closed notch.
 ///
-/// Producers (MediaManager, LiveActivitiesStartup's battery/calendar/timer monitors, the tray,
+/// Producers (MediaManager, LiveActivitiesStartup's battery/calendar/timer monitors, the Files tab,
 /// fan-control-integration.md (f)) call `insertSync` / `removeSync` with what they *want* shown. The
 /// observable `activeLiveActivities` is that request set filtered by the user's settings
 /// (Settings ▸ Live Activities), so NotchView's footprint/animation only reacts to activities that

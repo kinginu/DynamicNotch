@@ -69,7 +69,7 @@ struct RemindersWidgetView: View {
             NotchWidgetPlaceholder(systemImage: manager.isLoading ? "ellipsis" : "checkmark.circle",
                                   title: Text(manager.isLoading ? "" : String(localized: "No Reminders")))
         } else {
-            // re-evaluates "overdue" once a minute while the Nook is open
+            // re-evaluates "overdue" once a minute while the Widgets tab is open
             TimelineView(.periodic(from: .now, by: 60)) { context in
                 ScrollView(.vertical, showsIndicators: false) {
                     LazyVStack(spacing: 0) {

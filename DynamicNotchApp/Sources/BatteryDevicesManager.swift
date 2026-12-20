@@ -25,8 +25,8 @@
 // whose addresses CoreBluetooth hides). Ordering is stable: this Mac first, then by name.
 // Refresh: every `refreshInterval` seconds (setting, default 30), on IOPS notifications, on
 // Bluetooth connect / disconnect (IOBluetooth, when allowed) and after wake — while a Batteries
-// view is visible or the widget is in the Nook (WidgetPresence). Otherwise everything is torn down:
-// when the last visible view goes away or the widget is removed from the Nook.
+// view is visible or the widget is in the Widgets tab (WidgetPresence). Otherwise everything is torn down:
+// when the last visible view goes away or the widget is removed from the Widgets tab.
 import Foundation
 import AppKit
 import IOKit
@@ -93,7 +93,7 @@ final class BatteryDevicesManager: NSObject {
     private(set) var bluetoothAuthorization: CBManagerAuthorization = CBManager.authorization
 
     @ObservationIgnored private var started = false
-    /// Monitoring runs while a Batteries view is visible or the widget is in the Nook.
+    /// Monitoring runs while a Batteries view is visible or the widget is in the Widgets tab.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.batteries, label: "Batteries",
                                       onNeeded: { [unowned self] in self.install() },
@@ -121,20 +121,20 @@ final class BatteryDevicesManager: NSObject {
     nonisolated static let batteryLevel = CBUUID(string: "2A19")
 
     /// A Batteries view appeared (true) or disappeared (false). Monitoring runs while a view is
-    /// visible or the widget is in the Nook.
+    /// visible or the widget is in the Widgets tab.
     func setVisible(_ visible: Bool) {
         presence.setVisible(visible)
         if visible { reschedule() }
     }
 
     /// Starts monitoring (idempotent) without a visible view (DEBUG hooks): it stops again at the
-    /// latest one refresh interval later unless a view is visible or the widget is in the Nook.
+    /// latest one refresh interval later unless a view is visible or the widget is in the Widgets tab.
     func start() {
         presence.touch(holdFor: refreshInterval)
         reschedule()
     }
 
-    /// Tears down now (see `tearDown()`); the next view / Nook change starts it again.
+    /// Tears down now (see `tearDown()`); the next view / Widgets tab change starts it again.
     func stop() {
         presence.forceIdle()
     }

@@ -291,7 +291,7 @@ enum NotchWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hasha
         case "downloads": self = .downloads
         case "usage":     self = .usage
         case "displays": self = .displays
-        // the removed SwiftData to-do widget: its slot in the Nook becomes the Reminders widget
+        // the removed SwiftData to-do widget: its slot in the Widgets tab becomes the Reminders widget
         case "todos":     self = .reminders
         default:          return nil
         }

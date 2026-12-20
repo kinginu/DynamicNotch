@@ -1,6 +1,6 @@
-// FilesItem — one file in the tray: its location, display names, icon and stack membership.
+// FilesItem — one file in the Files tab: its location, display names, icon and stack membership.
 // Identity for `==` / hashing is the file's inode, so the same file dropped twice is recognised;
-// Tray uses instance identity (`===`) where by-reference items may share an inode.
+// Files uses instance identity (`===`) where by-reference items may share an inode.
 //
 // The parent folder is watched with a dispatch source (on the main queue); on a change the file's
 // name / inode are re-read. Renaming through `name` / `rename(to:)` moves the file and follows it.

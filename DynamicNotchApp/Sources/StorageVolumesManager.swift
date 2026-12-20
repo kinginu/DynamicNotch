@@ -2,8 +2,8 @@
 // FileManager.mountedVolumeURLs (hidden volumes skipped, so the APFS /System/Volumes/* system,
 // data, VM and preboot volumes are left out; "/" stands for the startup disk) + URLResourceValues.
 // Refreshes every 60 s while started and immediately on NSWorkspace mount / unmount / rename.
-// Runs while a Storage view is visible or the widget is in the Nook (WidgetPresence); otherwise it
-// stops (when the last view disappears or the widget is removed from the Nook).
+// Runs while a Storage view is visible or the widget is in the Widgets tab (WidgetPresence); otherwise it
+// stops (when the last view disappears or the widget is removed from the Widgets tab).
 // Reading runs on a dedicated serial queue, one read at a time: a stalled network volume blocks
 // neither the UI nor Swift concurrency's cooperative pool, and reads do not pile up behind it.
 import Foundation
@@ -59,7 +59,7 @@ final class StorageVolumesManager {
 
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
-    /// Runs while a Storage view is visible or the widget is in the Nook.
+    /// Runs while a Storage view is visible or the widget is in the Widgets tab.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.storage, label: "Storage",
                                       onNeeded: { [unowned self] in self.install() },
@@ -85,7 +85,7 @@ final class StorageVolumesManager {
     }
 
     /// Starts monitoring (idempotent) without a visible view (DEBUG hooks): it stops again at the
-    /// latest one refresh interval later unless a view is visible or the widget is in the Nook.
+    /// latest one refresh interval later unless a view is visible or the widget is in the Widgets tab.
     func start() {
         presence.touch(holdFor: Self.refreshInterval)
     }

@@ -89,7 +89,7 @@ final class MenuBarItemsManager {
     private init() {}
 
     /// Called at launch (AppDelegate): follows the settings (separator only while the widget is in
-    /// the Nook and hiding is on).
+    /// the Widgets tab and hiding is on).
     func start() {
         guard settingsTask == nil else { return }
         settingsTask = Task { @MainActor [weak self] in
