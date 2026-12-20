@@ -2,6 +2,12 @@
 
 All notable changes to the DynamicNotch app are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). Detailed engineering notes (in Japanese) are in [BUILD-LOG.md](BUILD-LOG.md).
 
+## [Unreleased]
+
+### Changed
+
+- Settings ▸ Gestures: **Hover area** and **Open after hovering for** are now stepped sliders instead of pop-up menus. Hover area runs from 33% on the left to Whole notch on the right, the delay from Instant to 1 s; the chosen value shows under each title. Stored settings and defaults are unchanged.
+
 ## [1.2.0] — 2026-12-20
 
 ### Changed
