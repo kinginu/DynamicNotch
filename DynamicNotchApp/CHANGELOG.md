@@ -10,6 +10,8 @@ All notable changes to the DynamicNotch app are documented here. The format foll
 - The widget list sub-tab of Settings ▸ Widgets is now called **Manage** (Settings ▸ Widgets ▸ Manage).
 - Stored settings, the `dynamicnotch://` URL scheme, Shortcuts actions and `dnctl` are unaffected: they keep their existing identifiers.
 - Fan Control: under the **Automatic** profile the emergency override (all fans to maximum at the emergency temperature, 95 °C by default) no longer engages. Automatic leaves the fans to the SMC, whose own thermal management is the safety net there. There is no setting for this; every other profile keeps the override exactly as before. Switching to Automatic while the override is active releases it at once and hands the fans back to the SMC; switching from Automatic to another profile while hot engages the override at once. The high-temperature, fan-stopped and other-fan-app warnings are unchanged. The helper and its XPC protocol (version 2) are unchanged; the usual helper reinstall after an app update still applies. Bundles FanControl at commit db83d58 (untagged).
+- Hovering opens the closed notch only over the middle of the camera housing: 12 pt at each side and 8 pt at the bottom edge no longer count, nor do the live activity wings and quick peeks beside the notch (clicking them still opens it). A hover during which a mouse button is held, such as moving or resizing a window, does not open the notch until the pointer leaves and comes back.
+- New setting **Open after hovering for** in Settings ▸ Gestures: Instant, 100, 150, 200, 300, 500, 750 ms or 1 s (default 150 ms, was a fixed 120 ms). Clicking the closed notch still opens it at once; closing is unchanged.
 
 ### Fixed
 

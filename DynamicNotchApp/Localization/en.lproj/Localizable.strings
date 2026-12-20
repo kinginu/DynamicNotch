@@ -31,6 +31,7 @@
 "%lld min" = "%lld min";
 "%lld min before" = "%lld min before";
 "%lld minutes" = "%lld minutes";
+"%lld ms" = "%lld ms";
 "%lld percent" = "%lld percent";
 "%lld pickups" = "%lld pickups";
 "%lld points" = "%lld points";
@@ -479,6 +480,7 @@
 "Hold ⌥ and drag a widget to move it, or press and hold its header" = "Hold ⌥ and drag a widget to move it, or press and hold its header";
 "Hours" = "Hours";
 "Hover over the notch" = "Hover over the notch";
+"Hovering opens the notch only over the middle of the camera housing, not its edges or the live activities beside it, and not while a mouse button is held. Clicking opens it at once." = "Hovering opens the notch only over the middle of the camera housing, not its edges or the live activities beside it, and not while a mouse button is held. Clicking opens it at once.";
 "Hysteresis" = "Hysteresis";
 "Image" = "Image";
 "Image %@ × %@" = "Image %@ × %@";
@@ -501,6 +503,7 @@
 "Installed manually, pinned to another build" = "Installed manually, pinned to another build";
 "Installer Output" = "Installer Output";
 "Installing the helper…" = "Installing the helper…";
+"Instant" = "Instant";
 "Interface" = "Interface";
 "Invalid number %@" = "Invalid number %@";
 "Invalid time" = "Invalid time";
@@ -701,6 +704,7 @@
 "Open Source Licenses" = "Open Source Licenses";
 "Open System Settings" = "Open System Settings";
 "Open a music app" = "Open a music app";
+"Open after hovering for" = "Open after hovering for";
 "Open camera automatically" = "Open camera automatically";
 "Open in Window" = "Open in Window";
 "Open source under the MIT License." = "Open source under the MIT License.";
