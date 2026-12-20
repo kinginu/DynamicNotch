@@ -46,7 +46,9 @@ matching rule stays the same nothing is written again, so a manual change is not
   return to it when no rule matches, or when Power Profiles are turned off.
 
 The 95 °C **all-fans-maximum safety override** is not part of this list: it works below the profile
-layer and always applies, whatever profile is active.
+layer and applies under every profile except **Automatic**, which leaves the fans to the SMC even
+when hot. Switching to Automatic releases an active override; switching away while hot engages it
+at once.
 
 Fan profiles are switched through `FanControlManager.applyProfile` (like the widget) and only
 while **Fan Control** is enabled (Settings ▸ Fan Control ▸ General). A failed switch (e.g. the

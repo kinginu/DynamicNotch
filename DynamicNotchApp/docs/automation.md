@@ -41,7 +41,7 @@ names ignore case.
   same call as the Fan Control widget's selector. `fan/auto` and `profile/automatic` call
   `FanControlManager.restoreDefaultControl()`, the same call as Settings ▸ Fan Control ▸ Return to
   Automatic. The usual safety rules still apply: the helper's write policy, the emergency override
-  and the restore on quit. The router refuses fan commands while Settings ▸ Fan Control ▸ Enable is
+  (under every profile except Automatic) and the restore on quit. The router refuses fan commands while Settings ▸ Fan Control ▸ Enable is
   off. A profile that is already active (selected, with the write session open) is not applied
   again, as in the widget. Automatic is the exception: it always runs, which also hands a fan still
   in manual mode back to the SMC and closes a write session left open.
