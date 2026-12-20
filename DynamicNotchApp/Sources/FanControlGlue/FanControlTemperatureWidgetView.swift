@@ -3,11 +3,11 @@
 // glue on top of FanControlUI (the chart and its series are `FanControlTemperatureChart` /
 // `FanControlTemperatureSeries`).
 //
-// The Temperature Nook widget (2026-10-20, user decision: temperatures move out of the Fan
-// Control widget). Dispatched from the Nook grid for `NotchWidget.temperature`
+// The Temperature widget (2026-10-20, user decision: temperatures move out of the Fan
+// Control widget). Dispatched from the widget grid for `NotchWidget.temperature`
 // (fan-control-integration.md (a)–(c)); 5 grid cells (250 pt) × the 202 pt row.
 //
-// Layout (Apple-style, like the other Nook widgets — NotchWidgetChrome: 8 pt vertical inset,
+// Layout (Apple-style, like the other widgets — NotchWidgetChrome: 8 pt vertical inset,
 // subheadline-semibold secondary header, system text styles, quaternary grid):
 //   header   thermometer + "Temperature", window chips "1  5 min  15  30" (only the selected
 //            chip shows "min" and sits on the sliding glass pill; click = change the window,
@@ -15,7 +15,7 @@
 //   values   one column per series (CPU (max), GPU (max), SSD `TH0x`): series dot + label,
 //            current value (title3, monospaced), "↑ max ↓ min" of the window
 //   chart    Swift Charts history of `FanControlManager.temperatureHistory` over the window
-//            (one line per series, broken at gaps > 25 s such as sleep or a paused Nook),
+//            (one line per series, broken at gaps > 25 s such as sleep or a paused Widgets tab),
 //            the high-temperature alert threshold as a dashed red rule with its value,
 //            "−5 min" … "Now" under it
 // Colours: series identity = blue / aqua / violet (categorical, never red/orange, which are

@@ -14,7 +14,7 @@
 //                 (not locked / scrubbing /           still hovering, no button held
 //    ┌────────┐    suppressed) ┌───────────┐ ─────────────────────────────▶ ┌──────────────┐
 //    │ closed │ ─────────────▶ │  opening  │                                │ open         │
-//    │        │ ◀───────────── │ (one-shot)│     tap / long press ────────▶ │ (nook, tray) │
+//    │        │ ◀───────────── │ (one-shot)│     tap / long press ────────▶ │ (widgets, files) │
 //    └────────┘   hover-out    └───────────┘     opens at once from closed  └──────────────┘
 //        ▲                                                                   │        ▲
 //        │                                                         hover-out │        │ hover-in
@@ -34,12 +34,12 @@
 //   notch plus a generous band (`bandSide` / `bandBelow`), or while the notch is busy
 //   (`notchIsBusy`): an NSMenu is tracking (SwiftUI `Menu`, popup buttons, context menus),
 //   a popover / sheet / child window is shown, text is being edited, the left mouse button is held
-//   (dragging a tray file out, scrubbing), or a widget declared an interaction
+//   (dragging a Files-tab file out, scrubbing), or a widget declared an interaction
 //   (`NotchInteractionMonitor.begin()/end()`). Spurious hover-outs — the pointer crossing the
 //   transparent rounded corners, the window becoming key on click, a menu window taking the
 //   pointer — therefore do not close the notch.
 // - While a drag is over the notch (`.dragging`) hover only updates the flag; after a drop into
-//   the tray a hover-out is replayed so the guard closes it once the pointer is away.
+//   the Files tab a hover-out is replayed so the guard closes it once the pointer is away.
 import AppKit
 import SwiftUI
 
@@ -95,7 +95,7 @@ extension NotchViewModel {
     var notchIsBusy: Bool {
         if NotchInteractionMonitor.menuTrackingDepth > 0 || NotchInteractionMonitor.explicitInteractions > 0 { return true }
         if NotchWidgetPager.shared.isInteracting { return true } // F9: widget drag / page swipe in the open notch
-        // a button is held: a drag (e.g. a tray file being dragged out to Finder), a press, a
+        // a button is held: a drag (e.g. a Files-tab file being dragged out to Finder), a press, a
         // slider/scrubber — close only after release
         if NSEvent.pressedMouseButtons & 1 != 0 { return true }
         guard let window = notchWindow else { return false }

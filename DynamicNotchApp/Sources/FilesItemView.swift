@@ -4,7 +4,7 @@ import SwiftUI
 import Combine
 import Observation
 
-// One tray file tile: icon (QuickLook thumbnail) + name, selection highlight,
+// One Files tile: icon (QuickLook thumbnail) + name, selection highlight,
 //   hover remove button. The AppKit drag source in front of the tile drags the file (or the whole
 //   selection when the file is selected) to other apps, and handles clicks: click = select
 //   (⌘/⇧ extend, FilesStore.selectFile), double-click = open, right-click = context menu. Rename edits

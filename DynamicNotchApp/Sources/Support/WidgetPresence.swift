@@ -1,17 +1,17 @@
-// Shared lifecycle of the Nook widgets' data managers (2026-10-20, refactor R11).
+// Shared lifecycle of the widgets' data managers (2026-10-20, refactor R11).
 //
 // A manager owns one `WidgetPresence` and hands it two closures: `onNeeded` (install its timers /
 // observers / sampling) and `onIdle` (tear them down). The presence decides when:
 //
 //   needed  = a view of the widget is visible (`setVisible`, counted: widget + settings pane +
-//             several displays) OR — when a `widget` is given — the widget is in the Nook
+//             several displays) OR — when a `widget` is given — the widget is in the Widgets tab
 //             (`SettingsStore[.widgetsSettings].widgets`) OR a `touch(holdFor:)` hold is running.
 //   active  = `onNeeded` ran and `onIdle` has not run since. It follows `needed`; going idle can
 //             be delayed by `idleGrace` (System keeps its history through a quick remove / re-add).
 //
-// The Nook layout is observed by ONE shared `SettingsStore.updates(.widgetsSettings)` stream for all
+// The widget layout is observed by ONE shared `SettingsStore.updates(.widgetsSettings)` stream for all
 // presences, from the first `activate()` / `setVisible` / `touch` on: removing the widget from the
-// Nook tears the manager down right away (not at its next timer tick) and adding it back restarts
+// Widgets tab tears the manager down right away (not at its next timer tick) and adding it back restarts
 // it. `onWake(after:)` registers a "refresh after wake" action: one NSWorkspace observer, installed
 // only while active, that runs the action after the delay if the presence is still active.
 //
@@ -25,7 +25,7 @@ import Foundation
 final class WidgetPresence {
     /// For logs.
     let label: String
-    /// The Nook widget whose presence in the layout keeps the manager running (nil = views only).
+    /// The widget whose presence in the layout keeps the manager running (nil = views only).
     let widget: NotchWidget?
     /// Delay between "no longer needed" and `onIdle` (0 = immediately).
     let idleGrace: TimeInterval
@@ -33,14 +33,14 @@ final class WidgetPresence {
     private let onNeeded: @MainActor () -> Void
     private let onIdle: @MainActor () -> Void
 
-    /// Called after every change of the Nook layout (after the needed / idle decision), while
+    /// Called after every change of the widget layout (after the needed / idle decision), while
     /// observing. For managers that also react to other parts of the layout.
     var onLayoutChange: (@MainActor () -> Void)?
 
     private(set) var visibleCount = 0
     /// `onNeeded` ran and `onIdle` has not run since.
     private(set) var isActive = false
-    /// The shared Nook layout stream reaches this presence.
+    /// The shared widget layout stream reaches this presence.
     private(set) var isObserving = false
 
     private var holdUntil: Date?
@@ -64,7 +64,7 @@ final class WidgetPresence {
 
     var isVisible: Bool { visibleCount > 0 }
 
-    /// The widget is in the Nook layout (always false without a `widget`).
+    /// The widget is in the widget layout (always false without a `widget`).
     var isInWidgets: Bool {
         guard let widget else { return false }
         return SettingsStore[.widgetsSettings].widgets.contains(widget)
@@ -87,7 +87,7 @@ final class WidgetPresence {
         activate()
     }
 
-    /// Starts observing the Nook layout (idempotent) and applies the current state.
+    /// Starts observing the widget layout (idempotent) and applies the current state.
     func activate() {
         if !isObserving {
             isObserving = true
@@ -214,7 +214,7 @@ final class WidgetPresence {
         }
     }
 
-    // MARK: Shared Nook layout stream
+    // MARK: Shared widget layout stream
 
     private final class WeakRef {
         weak var value: WidgetPresence?

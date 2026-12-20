@@ -5,7 +5,7 @@ import SwiftUI
 enum LiveActivitiesStartup {
     @MainActor static func start() {
         LiveActivityCenter.shared.start()
-        NextUpManager.shared.start()   // Next Up widget: "starts in N min" (only while the widget is in the Nook)
+        NextUpManager.shared.start()   // Next Up widget: "starts in N min" (only while the widget is in the Widgets tab)
         KeepAwakeManager.shared.start() // Keep Awake widget: resumes a persisted session
         HUDMonitor.shared.start() // F5: volume / brightness HUD (`.hud`)
     }
@@ -15,8 +15,8 @@ enum LiveActivitiesStartup {
 /// activity currently holding the closed notch, and the monitors that request the battery,
 /// calendar and timer activities.
 ///
-/// Producers request activities through `ActiveLiveActivitiesManager` (media: MediaManager; tray:
-/// the tray; fan alert: fan-control-integration.md (f); battery / calendar / timer: the monitors below;
+/// Producers request activities through `ActiveLiveActivitiesManager` (media: MediaManager; Files:
+/// the Files tab; fan alert: fan-control-integration.md (f); battery / calendar / timer: the monitors below;
 /// Focus, Next Up, Keep Awake: their widgets' stores). The manager filters the requests with
 /// `isAllowed(_:)`, and `currentActivity` picks the one that is drawn.
 @MainActor @Observable

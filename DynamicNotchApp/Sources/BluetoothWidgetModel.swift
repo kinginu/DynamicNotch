@@ -140,7 +140,7 @@ final class BluetoothWidgetModel: NSObject {
     @ObservationIgnored private var disconnectNotifications: [String: IOBluetoothUserNotification] = [:]
     @ObservationIgnored private var powerTimer: Timer?
     /// The power poll runs while a Bluetooth view (widget / settings pane) is visible; being in the
-    /// Nook alone does not count (nothing here feeds a closed-notch view).
+    /// Widgets tab alone does not count (nothing here feeds a closed-notch view).
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(nil, label: "Bluetooth",
                                       onNeeded: { [unowned self] in self.startPowerPoll() },

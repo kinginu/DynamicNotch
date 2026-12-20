@@ -4,8 +4,8 @@ import SwiftUI
 import Combine
 import Observation
 
-// The open tray: header (file count, Quick Look / AirDrop / Show in Finder /
-//   Clear) above a horizontal strip of tiles (files and stacks, in tray order). Clicking the
+// The open Files tab: header (file count, Quick Look / AirDrop / Show in Finder /
+//   Clear) above a horizontal strip of tiles (files and stacks, in Files order). Clicking the
 //   empty area clears the selection.
 //   2026-10-20: FilesView puts this in the left column next to the AirDrop zone, which replaces the
 //   header's AirDrop button (`showsAirDropButton` is false while the zone is shown).

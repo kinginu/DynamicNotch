@@ -1,6 +1,6 @@
 // Capture widget (2026-10-20): Area / Window / Screen screenshots and a screen recording,
 // through CaptureManager (/usr/sbin/screencapture). Layout (4 cells = 200 pt × 202 pt):
-//   header      "Capture" + destination menu (Desktop / Clipboard / Tray)
+//   header      "Capture" + destination menu (Desktop / Clipboard / Files)
 //   tiles       Area · Window · Screen
 //   record row  Record Screen | ● 0:12 … Stop | Saving… | Starting in 3… Cancel
 //   delay chips Off · 3 s · 10 s

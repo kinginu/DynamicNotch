@@ -4,7 +4,7 @@
 // never overlap on a bus. Slider moves are clamped to 0…1 and coalesced per display + control
 // (the latest value wins) with a minimum interval between writes (`CoalescingRateLimiter`): DDC/CI
 // needs ≥ 50 ms between messages, and monitors' firmware struggles with a flood of Set VCP.
-// Runs while a Displays view is visible or the widget is in the Nook (WidgetPresence).
+// Runs while a Displays view is visible or the widget is in the Widgets tab (WidgetPresence).
 // `DisplayControlCommand` is the automation entry point (`perform(_:)`).
 import Foundation
 import AppKit
@@ -279,7 +279,7 @@ final class DisplayControlService {
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var builtInTimer: Timer?
     @ObservationIgnored private var screenObserver: NSObjectProtocol?
-    /// Runs while a Displays view is visible or the widget is in the Nook.
+    /// Runs while a Displays view is visible or the widget is in the Widgets tab.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.displays, label: "Displays",
                                       onNeeded: { [unowned self] in self.install() },
@@ -323,7 +323,7 @@ final class DisplayControlService {
     }
 
     /// Starts reading (idempotent) without a visible view (DEBUG hooks): it stops again at the
-    /// latest one refresh interval later unless a view is visible or the widget is in the Nook.
+    /// latest one refresh interval later unless a view is visible or the widget is in the Widgets tab.
     func start() {
         presence.touch(holdFor: TimeInterval(max(settings.refreshInterval, 5)))
     }

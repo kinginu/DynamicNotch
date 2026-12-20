@@ -1,5 +1,5 @@
 // Widget header (refactor R13, 2026-10-20): the "icon + title" label in secondary
-// subheadline semibold that most Nook widgets put on top, with optional trailing accessories
+// subheadline semibold that most widgets put on top, with optional trailing accessories
 // (a menu, a switch, a status, a Clear button) pushed to the right edge.
 //
 //   NotchWidgetHeader("Storage", systemImage: "internaldrive")

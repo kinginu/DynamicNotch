@@ -6,7 +6,7 @@ import SwiftUI
 import AppKit
 
 enum WidgetsRowColumnsMetrics {
-    /// Height of the Nook row's widget cell (WidgetGalleryDebug.rowHeight / MirrorWidgetLayout.rowHeight).
+    /// Height of the widget row's widget cell (WidgetGalleryDebug.rowHeight / MirrorWidgetLayout.rowHeight).
     static let cellHeight: CGFloat = 202
     static let rowHeight: CGFloat = 36
     static let rowSpacing: CGFloat = 1

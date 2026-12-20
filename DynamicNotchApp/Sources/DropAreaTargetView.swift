@@ -4,8 +4,8 @@ import SwiftUI
 import Combine
 import Observation
 
-// One drop target card of the open notch. Used for the Tray card while files are dragged over the notch and
-//   for the AirDrop zone on the right of the tray (always, at the same place and size — see
+// One drop target card of the open notch. Used for the Files card while files are dragged over the notch and
+//   for the AirDrop zone on the right of the Files tab (always, at the same place and size — see
 //   FilesLayout). Rounded card with an icon, a title and a subtitle; dashed outline at rest, accent
 //   fill + solid outline while a drag is over it (`isHovered`), a slightly stronger fill on pointer
 //   hover. Publishes its frame for NotchViewModel.hoveredDropTargetID.

@@ -2,9 +2,9 @@
 //
 //   throughput  64-bit byte counters of every interface (sysctl NET_RT_IFLIST2 / if_data64, the
 //               same counters `netstat -ib` prints; getifaddrs' if_data is 32-bit and wraps at
-//               4 GB) sampled every `samplingInterval` seconds while the widget is in the Nook
+//               4 GB) sampled every `samplingInterval` seconds while the widget is in the Widgets tab
 //               or a Network view is visible (WidgetPresence), so the sparkline already has
-//               history when the Nook opens. Cheap: one sysctl.
+//               history when the Widgets tab opens. Cheap: one sysctl.
 //   details     interfaces + IPv4/IPv6 addresses (getifaddrs), display names and types
 //               (SCNetworkInterface), the primary interface and router (SCDynamicStore
 //               State:/Network/Global/IPv4), Wi‑Fi (CoreWLAN) and VPN presence. Refreshed only
@@ -125,7 +125,7 @@ final class NetworkMonitor {
     @ObservationIgnored private var started = false
     @ObservationIgnored private var settingsTask: Task<Void, Never>?
     @ObservationIgnored private var samplingTask: Task<Void, Never>?
-    /// Throughput is sampled while the widget is in the Nook or a Network view is visible.
+    /// Throughput is sampled while the widget is in the Widgets tab or a Network view is visible.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.network, label: "Network",
                                       onNeeded: { [unowned self] in self.startSampling() },
@@ -179,7 +179,7 @@ final class NetworkMonitor {
 
     // MARK: - Lifecycle
 
-    /// Follows the settings (idempotent): samples throughput while the widget is in the Nook.
+    /// Follows the settings (idempotent): samples throughput while the widget is in the Widgets tab.
     func start() {
         guard !started else { return }
         started = true
@@ -193,7 +193,7 @@ final class NetworkMonitor {
 
     /// A Network widget appeared (true) or disappeared (false). Details refresh only while visible;
     /// when the last visible view goes away (e.g. the settings pane closed while the widget is not
-    /// in the Nook), sampling stops unless the Nook still holds the widget.
+    /// in the Widgets tab), sampling stops unless the Widgets tab still holds the widget.
     func setVisible(_ visible: Bool) {
         start()
         presence.setVisible(visible)

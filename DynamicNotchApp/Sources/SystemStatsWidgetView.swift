@@ -1,4 +1,4 @@
-// The System Nook widget (NotchWidget.systemStats, 2026-10-20). 5 grid cells (250 pt) × the
+// The System widget (NotchWidget.systemStats, 2026-10-20). 5 grid cells (250 pt) × the
 // 202 pt row.
 //
 // Layout (Apple-style, NotchWidgetChrome conventions; like the Temperature widget):

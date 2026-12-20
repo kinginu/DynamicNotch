@@ -1,14 +1,14 @@
 // FilesStore — the notch's file shelf (Files, formerly Tray): files dropped on (or pasted into)
-// the tray, their selection, renaming, stacks, persistence and the `.files` live activity.
+// the Files tab, their selection, renaming, stacks, persistence and the `.files` live activity.
 //
-// Storage: dropped files are copied (Settings ▸ Tray ▸ Copy files, the default) into
-// `~/Library/Caches/<bundle id>/TrayFiles/<UUID>/<original name>`, or referenced in place. The
-// contents are saved to `TrayFiles/trayState.json` when "Keep files after quit" is on; otherwise
+// Storage: dropped files are copied (Settings ▸ Files ▸ Copy files, the default) into
+// `~/Library/Caches/<bundle id>/Files/<UUID>/<original name>`, or referenced in place. The
+// contents are saved to `Files/filesState.json` when "Keep files after quit" is on; otherwise
 // the previous session's copies are deleted at launch. A folder monitor prunes items whose file
 // disappeared (deleted in Finder, emptied caches, …).
 //
 // Selection follows Finder: click selects one file, ⇧-click extends a range from the anchor,
-// ⌘-click toggles. While the tray is on screen a key monitor handles ⌘A ⌘C ⌘V, Space (Quick
+// ⌘-click toggles. While the Files tab is on screen a key monitor handles ⌘A ⌘C ⌘V, Space (Quick
 // Look), ⌫ (remove), Return (rename) and the arrow keys.
 import AppKit
 import Observation
@@ -23,7 +23,7 @@ private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", 
 final class FilesStore {
     static let shared = FilesStore()
 
-    /// Key codes the tray handles (macOS virtual key codes, kVK_*).
+    /// Key codes the Files tab handles (macOS virtual key codes, kVK_*).
     enum KeyCode: UInt16 {
         case a = 0          // kVK_ANSI_A — select all (⌘A)
         case c = 8          // kVK_ANSI_C — copy (⌘C)
@@ -36,7 +36,7 @@ final class FilesStore {
         case downArrow = 125 // kVK_DownArrow (also →)
     }
 
-    /// A tray entry: a single file, or a stack of files dropped together.
+    /// A Files entry: a single file, or a stack of files dropped together.
     enum FilesEntry: Identifiable {
         case file(FilesItem)
         case stack(id: UUID, files: [FilesItem], name: String)
@@ -51,7 +51,7 @@ final class FilesStore {
 
     // MARK: - State
 
-    /// Tray contents in display order. Setting it persists the tray and syncs the live activity.
+    /// Files contents in display order. Setting it persists the Files tab and syncs the live activity.
     var files: [FilesItem] {
         get { storedFiles }
         set {
@@ -94,7 +94,7 @@ final class FilesStore {
 
     // MARK: - Items and stacks
 
-    /// Files grouped into items in tray order (a stack sits where its first file was added, so
+    /// Files grouped into items in Files order (a stack sits where its first file was added, so
     /// items don't jump around between renders); a "stack" of one file is shown as a file.
     var entries: [FilesEntry] {
         let allFiles = storedFiles
@@ -152,7 +152,7 @@ final class FilesStore {
     }
 
     /// Copies (FilesSettings.copyFiles) or references dropped files; two or more files dropped
-    /// together form a stack. Copies go to `<tray>/<UUID>/<original name>` off the main thread
+    /// together form a stack. Copies go to `<Files folder>/<UUID>/<original name>` off the main thread
     /// (large files would otherwise freeze the notch); `completion` gets the added files.
     func addFilesFromURLs(_ urls: [URL], completion: (([FilesItem]) -> Void)? = nil) {
         let fileURLs = urls.filter(\.isFileURL)
@@ -189,7 +189,7 @@ final class FilesStore {
                         try fileManager.copyItem(at: sourceURL, to: destURL)
                         copied.append(destURL)
                     } catch {
-                        logger.error("could not copy \(sourceURL.lastPathComponent, privacy: .public) into the tray: \(String(describing: error), privacy: .public)")
+                        logger.error("could not copy \(sourceURL.lastPathComponent, privacy: .public) into Files: \(String(describing: error), privacy: .public)")
                         try? fileManager.removeItem(at: itemDir)
                     }
                 }
@@ -198,7 +198,7 @@ final class FilesStore {
         }
     }
 
-    /// Adds files that already live in the tray folder (generated text / images, received file
+    /// Adds files that already live in the Files folder (generated text / images, received file
     /// promises) without copying them again.
     @discardableResult
     func adoptFiles(_ urls: [URL]) -> [FilesItem] {
@@ -209,20 +209,20 @@ final class FilesStore {
         return added
     }
 
-    /// A new, empty `<tray>/<UUID>/` folder for one generated / promised item.
+    /// A new, empty `<Files folder>/<UUID>/` folder for one generated / promised item.
     func newItemDirectory() -> URL {
         let base = tempDirectory ?? FileManager.default.temporaryDirectory.appendingPathComponent("DynamicNotchFiles")
         let dir = base.appendingPathComponent(UUID().uuidString, isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         } catch {
-            logger.error("could not create a tray item folder: \(String(describing: error), privacy: .public)")
+            logger.error("could not create a Files item folder: \(String(describing: error), privacy: .public)")
         }
         return dir
     }
 
     /// Pastes file URLs (copied / referenced like a drop), else PNG / TIFF / text (written into a
-    /// new tray item folder).
+    /// new Files item folder).
     func pasteFromClipboard() {
         let pasteboard = NSPasteboard.general
         if let urls = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL],
@@ -254,7 +254,7 @@ final class FilesStore {
     }
 
     /// Removes one file (by instance: `==` compares inodes, which by-reference items can share),
-    /// drops it from the selection and deletes the tray's own copy.
+    /// drops it from the selection and deletes the Files tab's own copy.
     func removeFile(_ file: FilesItem) {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8, blendDuration: 0)) {
             files = storedFiles.filter { $0 !== file }
@@ -282,25 +282,25 @@ final class FilesStore {
         all.forEach(deleteStoredCopy)
     }
 
-    /// true when `url` is inside the tray's own folder (a copy the tray owns).
+    /// true when `url` is inside the Files tab's own folder (a copy the Files tab owns).
     func isStoredCopy(_ url: URL) -> Bool {
         guard let dir = tempDirectory else { return false }
         return url.standardizedFileURL.path.hasPrefix(dir.standardizedFileURL.path + "/")
     }
 
-    /// Deletes the tray's copy of `file` (its `<tray>/<UUID>/` folder). Referenced originals are
+    /// Deletes the Files tab's copy of `file` (its `<Files folder>/<UUID>/` folder). Referenced originals are
     /// never touched.
     func deleteStoredCopy(_ file: FilesItem) {
         let url = file.url
         guard isStoredCopy(url), let dir = tempDirectory else { return }
         let parent = url.deletingLastPathComponent()
         let target = parent.standardizedFileURL.path == dir.standardizedFileURL.path ? url : parent
-        // keep it if another tray entry still points into the same folder
+        // keep it if another Files entry still points into the same folder
         if target == parent && storedFiles.contains(where: { $0.url.deletingLastPathComponent() == parent }) { return }
         do {
             try FileManager.default.removeItem(at: target)
         } catch {
-            logger.error("could not delete the tray copy \(target.lastPathComponent, privacy: .public): \(String(describing: error), privacy: .public)")
+            logger.error("could not delete the Files copy \(target.lastPathComponent, privacy: .public): \(String(describing: error), privacy: .public)")
         }
     }
 
@@ -434,8 +434,8 @@ final class FilesStore {
         editingFile = (file: file, newName: file.name)
     }
 
-    /// Only the tray's own copies can be renamed: a by-reference item (Copy files off) is the
-    /// user's original file, which the tray must not rename behind their back.
+    /// Only the Files tab's own copies can be renamed: a by-reference item (Copy files off) is the
+    /// user's original file, which the Files tab must not rename behind their back.
     func canRename(_ file: FilesItem) -> Bool {
         guard let tempDirectory else { return false }
         let base = tempDirectory.standardizedFileURL.resolvingSymlinksInPath().path
@@ -470,7 +470,7 @@ final class FilesStore {
 
     // MARK: - Keyboard
 
-    /// Installs the key monitor while the tray is on screen.
+    /// Installs the key monitor while the Files tab is on screen.
     func startKeyboardMonitoring() {
         guard keyDownMonitor == nil else { return }
         keyDownMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
@@ -484,7 +484,7 @@ final class FilesStore {
         keyDownMonitor = nil
     }
 
-    /// ←/→ move like ↑/↓ (the tray is a horizontal strip), forward delete and keypad Enter like
+    /// ←/→ move like ↑/↓ (the Files tab is a horizontal strip), forward delete and keypad Enter like
     /// their main-keyboard counterparts.
     static func normalizedKeyCode(_ keyCode: UInt16) -> UInt16 {
         switch keyCode {
@@ -496,9 +496,9 @@ final class FilesStore {
         }
     }
 
-    /// Returns nil when the tray consumed the event.
+    /// Returns nil when the Files tab consumed the event.
     private func handleKeyDown(_ event: NSEvent) -> NSEvent? {
-        // only while the tray is on screen, without ⌃ / ⌥, and not while a text field edits
+        // only while the Files tab is on screen, without ⌃ / ⌥, and not while a text field edits
         guard DynamicNotchState.shared.mode == .files,
               event.modifierFlags.intersection([.control, .option]).isEmpty else { return event }
         if NSApplication.shared.keyWindow?.firstResponder is NSText { return event }
@@ -575,7 +575,7 @@ final class FilesStore {
         let manager = ActiveLiveActivitiesManager.shared
         let shouldShow = !storedFiles.isEmpty && SettingsStore[.filesSettings].showLiveActivity
         // the request, not the visible set (which the Live Activities settings filter): a request
-        // hidden by a disabled toggle must still be withdrawn when the tray empties
+        // hidden by a disabled toggle must still be withdrawn when the Files tab empties
         let isShown = manager.requestedActivities.contains(.files)
         if shouldShow && !isShown {
             manager.insertSync(.files)
@@ -584,7 +584,7 @@ final class FilesStore {
         }
     }
 
-    /// Folder that holds the tray's copies (Settings ▸ Tray ▸ Show in Finder).
+    /// Folder that holds the Files tab's copies (Settings ▸ Files ▸ Show in Finder).
     var storageDirectory: URL? { tempDirectory }
 
     private func persist() {
@@ -593,7 +593,7 @@ final class FilesStore {
         do {
             try FilesStateRecord.encode(records).write(to: stateFileURL, options: .atomic)
         } catch {
-            logger.error("tray state not saved: \(String(describing: error), privacy: .public)")
+            logger.error("Files state not saved: \(String(describing: error), privacy: .public)")
         }
     }
 
@@ -603,12 +603,12 @@ final class FilesStore {
         do {
             records = try FilesStateRecord.decode(Data(contentsOf: stateFileURL))
         } catch {
-            logger.error("tray state unreadable, starting empty: \(String(describing: error), privacy: .public)")
+            logger.error("Files state unreadable, starting empty: \(String(describing: error), privacy: .public)")
             return []
         }
         return records.compactMap { record in
             guard FileManager.default.fileExists(atPath: record.url.path) else {
-                logger.notice("tray file no longer exists: \(record.url.lastPathComponent, privacy: .public)")
+                logger.notice("Files item no longer exists: \(record.url.lastPathComponent, privacy: .public)")
                 return nil
             }
             let file = FilesItem(url: record.url, stackID: record.stackID)

@@ -14,7 +14,7 @@
 // BluetoothWidgetDebug.swift and WidgetGallery-Debug.swift):
 //   snapshot:<dir>      write <dir>/<n>-<title>.png for every visible window (in-process
 //                       cacheDisplay rendering; materials/blur may render flatter than on screen)
-//   settings:<paneId>   open the settings window at that pane (e.g. general, nook, fanControl)
+//   settings:<paneId>   open the settings window at that pane (e.g. general, widgets, fanControl)
 //   open | open:files | close   open/close one notch (the screen under the pointer, else the main
 //                       screen; notch states are per screen). `open:all` / `open:files,all` /
 //                       `close` (closes every screen) act on all screens.

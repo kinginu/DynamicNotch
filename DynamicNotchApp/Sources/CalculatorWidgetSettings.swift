@@ -10,7 +10,7 @@ struct CalculatorWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, H
     var toCurrency: String = "JPY"
     /// Maximum fraction digits of results (money keeps its own digits, at most this many).
     var decimalDigits: Int = 6
-    /// Put the keyboard focus in the field when the Nook opens. The notch then stays open while
+    /// Put the keyboard focus in the field when the Widgets tab opens. The notch then stays open while
     /// the field has text; an empty field gives the focus back when the pointer leaves the notch.
     var focusOnOpen: Bool = true
 

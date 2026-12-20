@@ -1,5 +1,5 @@
 {
-  "comment": "F9: Nook widget pages and drag-to-reorder (NookWidgetGrid, NookWidgetPagesSettingsList)",
+  "comment": "F9: widget pages and drag-to-reorder (NotchWidgetGrid, NotchWidgetPagesSettingsList)",
   "keys": [
     "Page %lld of %lld",
     "Empty Page",

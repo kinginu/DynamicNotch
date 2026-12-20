@@ -1,4 +1,4 @@
-// Shared look of the Nook widgets (widget restyle pass, 2026-10-20).
+// Shared look of the widgets (widget restyle pass, 2026-10-20).
 //
 // User decision: the widgets should look like first-party macOS UI. Everything here uses system
 // styles so it adapts to the appearance:

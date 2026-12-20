@@ -18,7 +18,7 @@ extension Preferences {
     static var defaultValue: Self { Self() }
 }
 
-/// Settings of a Nook grid widget. `NotchWidget.prefs` returns it and
+/// Settings of a grid widget. `NotchWidget.prefs` returns it and
 /// `WidgetsSettings.widgetsWidthInPoints` reads `prefs.gridSizeType.rawValue`.
 /// Kept free of Self requirements so it can be used as an existential (`var prefs: WidgetPrefs`).
 protocol WidgetPrefs {

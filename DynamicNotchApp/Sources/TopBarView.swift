@@ -7,10 +7,10 @@ import Observation
 // Top bar container with tabs, background, spacer, and source chips
 //
 // NotchView renders TopBarView in the notch-height row above the open notch
-//   (nook and tray modes; frame = open width × notch height). The hardware camera housing
-//   covers the centre `notchSize.width`, so the bar is split around it: mode tabs (Nook / Tray)
+//   (widgets and files modes; frame = open width × notch height). The hardware camera housing
+//   covers the centre `notchSize.width`, so the bar is split around it: mode tabs (Widgets / Files)
 //   on the left, the settings button on the right. It is always shown while the notch is open, so
-//   Nook ↔ Tray can always be switched.
+//   Widgets ↔ Files can always be switched.
 struct TopBarView: View {
 
     // Notch mode from environment

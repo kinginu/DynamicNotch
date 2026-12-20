@@ -8,8 +8,8 @@
 //   - the assertion is released when the session ends, is turned off, and on app quit (the kernel
 //     would release it at process exit anyway). The session (end time) is persisted in UserDefaults
 //     ("keepAwakeSession") and resumed at launch when `resumeAfterRelaunch` is on and it has not
-//     expired and Keep Awake is still in the Nook.
-//   - removing the widget from the Nook ends the session (its switch is the only control besides
+//     expired and Keep Awake is still in the Widgets tab.
+//   - removing the widget from the Widgets tab ends the session (its switch is the only control besides
 //     Settings; the closed-notch activity is display-only).
 //   - if the assertion cannot be created, the session is not started (the switch stays off).
 //   - while active (and `showInClosedNotch`), requests the `.keepAwake` closed-notch live activity.
@@ -88,7 +88,7 @@ final class KeepAwakeManager {
                 KeepAwakeManager.shared.apply(settings: value)
             }
         }
-        // the widget left the Nook: end its session (nothing else would turn the assertion off)
+        // the widget left the Widgets tab: end its session (nothing else would turn the assertion off)
         widgetsSettingsTask = Task { @MainActor in
             for await widgetsSettings in SettingsStore.updates(.widgetsSettings, initial: true) {
                 if !widgetsSettings.widgets.contains(.keepAwake), KeepAwakeManager.shared.isActive {

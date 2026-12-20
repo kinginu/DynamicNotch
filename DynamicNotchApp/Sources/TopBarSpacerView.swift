@@ -13,7 +13,7 @@ struct TopBarSpacerView: View {
     var body: some View {
         Color.clear
             .frame(
-                // GeneralSettings has no nookWidth/nookHeight; use \.notchSize, widgetWidth as fallback
+                // GeneralSettings has no widget row size; use \.notchSize, widgetWidth as fallback
                 width: notchSize.width != 0 ? notchSize.width : settings.widgetWidth,
                 height: notchSize.height
             )

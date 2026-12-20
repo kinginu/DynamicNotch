@@ -5,7 +5,7 @@
 import Foundation
 
 struct ClipboardWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
-    /// Record new clipboard contents (the widget can stay in the Nook while recording is paused).
+    /// Record new clipboard contents (the widget can stay in the Widgets tab while recording is paused).
     var isRecording: Bool = true
     /// Maximum number of history items kept (oldest are dropped).
     var historyLimit: Int = 50

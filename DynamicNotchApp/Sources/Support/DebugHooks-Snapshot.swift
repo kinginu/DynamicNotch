@@ -13,7 +13,7 @@
 //     settle      seconds the run loop runs before capturing (default per command, ~0.5 s)
 // File names stay those of the commands (`<name>-<dark|light>.png`), so earlier scripts keep working.
 //
-// Fixed sizes: a Nook widget cell is `cellHeight` (202 pt) tall at its grid width, rendered inside
+// Fixed sizes: a widget cell is `cellHeight` (202 pt) tall at its grid width, rendered inside
 // a 12 pt inset (`inset`) on black (dark) or the window background (light); settings panes are
 // rendered at 520 pt wide (`settingsWidth`) unless the command says otherwise.
 #if DEBUG
@@ -22,7 +22,7 @@ import SwiftUI
 
 @MainActor
 enum WidgetSnapshotter {
-    /// Height of a widget cell in the open Nook (= WidgetGalleryDebug.rowHeight).
+    /// Height of a widget cell in the open Widgets tab (= WidgetGalleryDebug.rowHeight).
     nonisolated static let cellHeight: CGFloat = 202
     /// Margin around a cell in the PNG.
     nonisolated static let inset: CGFloat = 12

@@ -1,7 +1,7 @@
 // Network widget (2026-10-20): the shown interface (Wi‑Fi network / Ethernet / VPN tunnel),
 // Wi‑Fi signal, channel and rate, IPv4 / IPv6 (and optionally the public address), a VPN badge,
 // and download / upload throughput with a 1–2 minute sparkline (Swift Charts). 4 grid cells
-// (200 pt) × the 202 pt Nook cell. Apple-style per Support/NotchWidgetChrome.swift.
+// (200 pt) × the 202 pt widget cell. Apple-style per Support/NotchWidgetChrome.swift.
 // Data: NetworkMonitor.
 import SwiftUI
 import Charts

@@ -7,7 +7,7 @@
 // ONE EventKit query for [now − 1 day, now + lookahead] on a background queue, at start, every
 // minute, after EKEventStoreChanged (coalesced) and when its settings change. Rows are plain values
 // (no EKEvent reaches the views). All of this — the queries, the timers and the closed-notch
-// activity — runs only while the Next Up widget is in the Nook (WidgetPresence); the
+// activity — runs only while the Next Up widget is in the Widgets tab (WidgetPresence); the
 // activity timer additionally needs `showLiveActivity`. Removing the widget clears the activity.
 import AppKit
 import EventKit
@@ -115,7 +115,7 @@ final class NextUpManager {
     @ObservationIgnored private var storeObserver: NSObjectProtocol?
     @ObservationIgnored private var storeChangeWork: DispatchWorkItem?
     @ObservationIgnored private var settingsTask: Task<Void, Never>?
-    /// The queries / timers run only while the widget is in the Nook (no view counts: the
+    /// The queries / timers run only while the widget is in the Widgets tab (no view counts: the
     /// closed-notch activity needs them with no view on screen).
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.nextUp, label: "NextUp",
@@ -141,12 +141,12 @@ final class NextUpManager {
     private var calendarManager: CalendarManager { .shared }
     var hasAccess: Bool { calendarManager.hasReadAccess }
 
-    /// The Next Up widget is in the Nook.
+    /// The Next Up widget is in the Widgets tab.
     private var isInWidgets: Bool { presence.isInWidgets }
 
     /// Called once at launch (LiveActivitiesStartup) so the activity works with the notch closed.
     /// Only watches the settings and the layout; the presence runs the queries / timers while the
-    /// widget is in the Nook.
+    /// widget is in the Widgets tab.
     func start() {
         guard !started else { return }
         started = true
@@ -165,7 +165,7 @@ final class NextUpManager {
         reconcileActivity()
     }
 
-    /// The widget is in the Nook: the EventKit observer and the minute tick.
+    /// The widget is in the Widgets tab: the EventKit observer and the minute tick.
     private func install() {
         guard refreshTimer == nil else { return }
         storeObserver = NotificationCenter.default.addObserver(
@@ -186,7 +186,7 @@ final class NextUpManager {
         reconcileActivity()
     }
 
-    /// The widget left the Nook: removes everything and clears the items / activity.
+    /// The widget left the Widgets tab: removes everything and clears the items / activity.
     private func tearDown() {
         refreshTimer?.invalidate()
         refreshTimer = nil
@@ -201,7 +201,7 @@ final class NextUpManager {
         reconcileActivity()
     }
 
-    /// Installs or removes the 10 s activity tick: needs the widget in the Nook and `showLiveActivity`.
+    /// Installs or removes the 10 s activity tick: needs the widget in the Widgets tab and `showLiveActivity`.
     private func reconcileActivity() {
         let wantsActivity = presence.isActive && settings.showLiveActivity
         if wantsActivity, activityTimer == nil {

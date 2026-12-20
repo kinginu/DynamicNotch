@@ -12,7 +12,7 @@
 //            "GPU Activity(%)", else "Renderer Utilization %" (first that exists)
 //   other    ProcessInfo.thermalState, getloadavg, kern.boottime
 // Sampling runs every 2 s on a utility queue (timer leeway 250 ms) while the widget is in the
-// Nook or a System view is visible (WidgetPresence; 30 s grace after removal); samples are
+// Widgets tab or a System view is visible (WidgetPresence; 30 s grace after removal); samples are
 // published to the main actor. A sample costs a few syscalls and two small
 // IORegistry lookups (measured in BUILD-LOG). History keeps the last 5 min (150 samples).
 import Foundation
@@ -64,7 +64,7 @@ final class SystemStatsMonitor {
     @ObservationIgnored private var timer: DispatchSourceTimer?
     @ObservationIgnored private let queue = DispatchQueue(label: "SystemStatsMonitor", qos: .utility)
     @ObservationIgnored private let sampler = SystemStatsSampler()
-    /// Samples while the widget is in the Nook or a view is visible; a removed widget keeps
+    /// Samples while the widget is in the Widgets tab or a view is visible; a removed widget keeps
     /// sampling for 30 s (a quick remove / re-add keeps the sparklines' history).
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.systemStats, label: "SystemStats", idleGrace: Self.idleGrace,
@@ -79,8 +79,8 @@ final class SystemStatsMonitor {
     static let idleGrace: TimeInterval = 30
 
     /// Starts sampling (idempotent). Called when the widget appears; sampling then continues while
-    /// the widget stays in the Nook (also with the notch closed, so the sparklines have history).
-    /// Without the widget in the Nook (and no `setVisible(true)`), it stops after `idleGrace`.
+    /// the widget stays in the Widgets tab (also with the notch closed, so the sparklines have history).
+    /// Without the widget in the Widgets tab (and no `setVisible(true)`), it stops after `idleGrace`.
     func start() {
         presence.touch()
     }
@@ -91,7 +91,7 @@ final class SystemStatsMonitor {
         presence.setVisible(visible)
     }
 
-    /// Stops sampling now (the next `start()` / `setVisible(true)` / Nook change applies the state again).
+    /// Stops sampling now (the next `start()` / `setVisible(true)` / Widgets tab change applies the state again).
     func stop() {
         presence.forceIdle()
     }

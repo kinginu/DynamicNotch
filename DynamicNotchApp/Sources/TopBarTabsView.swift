@@ -6,7 +6,7 @@ import Observation
 
 import SwiftUI
 
-// Renders the tab switcher (Nook / Tray) in the top bar.
+// Renders the tab switcher (Widgets / Files) in the top bar.
 // tabs select the mode through DynamicNotchState.select(_:); the labelled tabs
 //   collapse to icon-only tabs when the space left of the camera housing is narrow.
 struct TopBarTabsView: View {

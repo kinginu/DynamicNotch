@@ -85,7 +85,7 @@ struct SettingsRootView: View {
     }
 }
 
-/// Sub-tabs inside one settings tab (Nook, Live Activities). A nested `TabView` cannot be used:
+/// Sub-tabs inside one settings tab (Widgets, Live Activities). A nested `TabView` cannot be used:
 /// inside the `Settings` scene SwiftUI hoists every `TabView`'s items into the window toolbar
 /// (and takes the window title from the inner tab), so sub-tabs are a centred segmented control
 /// above the content instead.

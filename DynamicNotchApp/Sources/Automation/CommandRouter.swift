@@ -1,7 +1,7 @@
 // F4 automation surface (2026-10-20): executes an AutomationCommand. The single entry point
 // for the URL scheme (URLCommandRouter), the App Intents and therefore `dnctl`.
 //
-// The policy (which commands need which widget in the Nook, Fan Control on/off) lives here; the
+// The policy (which commands need which widget in the Widgets tab, Fan Control on/off) lives here; the
 // side effects go through `AutomationActions` so the routing is unit-testable with a fake
 // (Tests/AutomationTests). LiveAutomationActions calls the existing managers only — in particular
 // fan commands use the same path as the Fan Control widget (`FanControlProfiles.apply`), no new
@@ -19,7 +19,7 @@ enum AutomationSource: Equatable, Sendable {
 /// Side effects of the automation commands (LiveAutomationActions in the app, a fake in tests).
 @MainActor
 protocol AutomationActions: AnyObject {
-    /// The widgets currently in the Nook (SettingsStore[.widgetsSettings].widgets).
+    /// The widgets currently in the Widgets tab (SettingsStore[.widgetsSettings].widgets).
     var notchWidgets: [NotchWidget] { get }
 
     /// FanControlKit is linked (false in the SwiftPM harness).
@@ -39,7 +39,7 @@ protocol AutomationActions: AnyObject {
 
     func openNotch()
     func closeNotch()
-    /// Switches the Nook's pager to the page holding `widget`, then opens the notch.
+    /// Switches the Widgets tab's pager to the page holding `widget`, then opens the notch.
     func showWidget(_ widget: NotchWidget)
 
     /// False while a capture / recording is already in progress.
@@ -122,7 +122,7 @@ final class CommandRouter {
             return .success("Capturing \(kind.rawValue)")
 
         case .keepAwake(let action):
-            // the session only lives while its widget is in the Nook (KeepAwakeManager ends it otherwise)
+            // the session only lives while its widget is in the Widgets tab (KeepAwakeManager ends it otherwise)
             guard actions.notchWidgets.contains(.keepAwake) else { return .failure(.widgetNotInWidgets(NotchWidget.keepAwake.name)) }
             let turnOn: Bool
             var duration: KeepAwakeDuration? = nil
@@ -143,7 +143,7 @@ final class CommandRouter {
             return .success("Keep Awake off")
 
         case .pomodoro(let action):
-            // the widget holds the only Stop / Reset controls (PomodoroStore resets when it leaves the Nook)
+            // the widget holds the only Stop / Reset controls (PomodoroStore resets when it leaves the Widgets tab)
             guard actions.notchWidgets.contains(.pomodoro) else { return .failure(.widgetNotInWidgets(NotchWidget.pomodoro.name)) }
             if action == .start, actions.isPomodoroRunning { return .success("Focus session already running") }
             if action == .pause, !actions.isPomodoroRunning { return .success("Focus session is not running") }

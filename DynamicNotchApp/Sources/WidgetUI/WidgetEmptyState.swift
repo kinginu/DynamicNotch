@@ -1,4 +1,4 @@
-// Empty / permission / notice states of the Nook widgets (refactor R13, 2026-10-20).
+// Empty / permission / notice states of the widgets (refactor R13, 2026-10-20).
 // `NotchWidgetEmptyState` (Support/NotchWidgetChrome.swift) stays the full-cell placeholder with an
 // optional bordered action. This file adds the variants the widgets used to build inline:
 //   - `NotchWidgetAccessState`: "allow access" prompt — optional symbol, title, a prominent

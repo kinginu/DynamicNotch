@@ -44,7 +44,7 @@ final class TimerActivityMonitor {
     }
 }
 
-/// Announces the end of a running Nook timer exactly, whether or not the notch is open.
+/// Announces the end of a running timer widget exactly, whether or not the notch is open.
 ///
 /// Reads the persisted snapshot of `WidgetsTimersStore` (`widgets_timers_snap`) and arms one one-shot
 /// Timer for the earliest running timer; re-reads the snapshot when UserDefaults changes (only

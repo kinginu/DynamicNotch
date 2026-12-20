@@ -4,7 +4,7 @@ import SwiftUI
 import Combine
 import Observation
 
-//   transition, semibold system font, nonShockingWhite). Used by the tray header and by the
+//   transition, semibold system font, nonShockingWhite). Used by the Files tab header and by the
 //   `.files` live activity (LiveActivityView calls it without arguments → live count).
 struct FilesCountView: View {
     var count: Int? = nil

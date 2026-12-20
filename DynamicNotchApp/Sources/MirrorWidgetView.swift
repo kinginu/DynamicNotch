@@ -12,14 +12,14 @@ import CoreMedia
 
 // 2026-10-20 (user decision): the mirror is no longer round and never crops the
 //   camera. The video area is a rounded rectangle at the camera's native aspect ratio: its height is
-//   the Nook row height (202 pt) minus the widget padding, and its width follows the aspect ratio
+//   the widget row height (202 pt) minus the widget padding, and its width follows the aspect ratio
 //   (16:9 → 331 × 186 pt, 4:3 → 248 × 186 pt). Before the real capture format is known the aspect
 //   comes from the selected camera's active format, else 16:9 (Mac built-in cameras).
 @Observable
 final class MirrorWidgetLayout {
     static let shared = MirrorWidgetLayout()
 
-    /// Height of a widget cell in the open Nook (same value as WidgetGalleryDebug.rowHeight).
+    /// Height of a widget cell in the open Widgets tab (same value as WidgetGalleryDebug.rowHeight).
     static let rowHeight: CGFloat = 202
     /// Aspect ratio used until a camera reports its format.
     static let fallbackAspect: CGFloat = 16.0 / 9.0
@@ -347,7 +347,7 @@ private struct MirrorPreviewView: NSViewRepresentable {
 // MARK: - DEBUG snapshots
 
 #if DEBUG
-/// DEBUG: `mirrorpreview:<dir>` (DebugHooks notification, after the Nook has been opened once)
+/// DEBUG: `mirrorpreview:<dir>` (DebugHooks notification, after the Widgets tab has been opened once)
 ///   writes <dir>/mirror-<aspect>-<width>.png — the inactive Mirror widget at 16:9 and 4:3, each in
 ///   its preferred cell width (`MirrorWidgetLayout.preferredCellWidth`) and in the current grid
 ///   width (`NotchWidgetLayout.width(of: .mirror)`), black background, 202 pt row. The camera is not

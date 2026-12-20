@@ -1,4 +1,4 @@
-// Nook widget row: NotchWidget → View dispatch.
+// widget row: NotchWidget → View dispatch.
 //
 // Turns the enabled `WidgetsSettings.widgets` into widget views (fan-control-integration.md (b)) and
 // lays them out in one row:
@@ -31,7 +31,7 @@ enum NotchWidgetLayout {
     static let horizontalPadding: CGFloat = 12
     static let topPadding: CGFloat = 4
     static let bottomPadding: CGFloat = 12
-    /// Narrowest open notch (room for the top bar: Nook/Tray tabs + settings button).
+    /// Narrowest open notch (room for the top bar: Widgets / Files tabs + settings button).
     static let minOpenWidth: CGFloat = 320
     /// Height of the widget row below the top bar (the widgets are laid out for it).
     static let rowHeight: CGFloat = 218

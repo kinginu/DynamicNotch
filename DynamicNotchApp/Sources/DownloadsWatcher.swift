@@ -17,10 +17,10 @@
 //     (NSWorkspace.recycle, undoable from the Trash) after a confirmation in the widget; with
 //     `autoClear` (opt-in, confirmed in Settings) at most every `autoClearInterval`. Hidden files and
 //     downloads in progress are never cleared.
-// Lifecycle (WidgetPresence): runs while a Downloads view is visible or the widget is in the Nook
+// Lifecycle (WidgetPresence): runs while a Downloads view is visible or the widget is in the Widgets tab
 // (the closed-notch progress indicator needs it then); otherwise the source, the progress
 // subscription and the timers are torn down at once. `activate()` (AppDelegate, at launch) starts
-// following the Nook layout and the widget's settings.
+// following the widget layout and the widget's settings.
 import Foundation
 import AppKit
 import Observation
@@ -139,7 +139,7 @@ final class DownloadsWatcher {
     /// plan still being prepared is dropped when it arrives.
     @ObservationIgnored private var clearToken = 0
     @ObservationIgnored private var settingsTask: Task<Void, Never>?
-    /// Runs while a Downloads view is visible or the widget is in the Nook.
+    /// Runs while a Downloads view is visible or the widget is in the Widgets tab.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.downloads, label: "Downloads",
                                       onNeeded: { [unowned self] in self.install() },
@@ -158,7 +158,7 @@ final class DownloadsWatcher {
 
     // MARK: lifecycle
 
-    /// Called once at launch: follows the Nook layout (WidgetPresence) and the widget's settings.
+    /// Called once at launch: follows the widget layout (WidgetPresence) and the widget's settings.
     func activate() {
         if settingsTask == nil {
             settingsTask = Task { @MainActor in
@@ -176,7 +176,7 @@ final class DownloadsWatcher {
     }
 
     /// Runs the watcher without a visible view for `seconds` (DEBUG hooks); it stops again
-    /// afterwards unless a view is visible or the widget is in the Nook.
+    /// afterwards unless a view is visible or the widget is in the Widgets tab.
     func start(holdFor seconds: TimeInterval = 10) {
         presence.touch(holdFor: seconds)
     }
@@ -684,10 +684,10 @@ final class DownloadsWatcher {
     }
 
     func quickLook(_ item: DownloadItem) {
-        FilesQuickLookSource.shared.show([item.url]) // Support/Ext-C2.swift (tray's Quick Look source)
+        FilesQuickLookSource.shared.show([item.url]) // Support/Ext-C2.swift (Files tab's Quick Look source)
     }
 
-    /// Copies the item into the Tray (FilesStore.addFilesFromURLs copies when "Copy files" is on).
+    /// Copies the item into the Files tab (FilesStore.addFilesFromURLs copies when "Copy files" is on).
     func addToFiles(_ item: DownloadItem) {
         FilesStore.shared.addFilesFromURLs([item.url])
     }

@@ -13,7 +13,7 @@
 // (Application Support/<bundle id>/Weather/forecast.json): it is shown at launch and while offline,
 // with its age. Refresh: every 15 minutes, on wake, when the location settings change, and from
 // Settings ▸ Refresh Now; a failed fetch is retried after 2 minutes. The periodic / wake / retry
-// refreshes run only while the widget is in the Nook or a Weather view (widget, settings) is shown.
+// refreshes run only while the widget is in the Widgets tab or a Weather view (widget, settings) is shown.
 import Foundation
 import AppKit
 import CoreLocation
@@ -228,7 +228,7 @@ final class WeatherManager {
     /// "Current location" is selected but the fixed city is shown (access not granted / no fix).
     private(set) var usingFallbackCity = false
 
-    /// The periodic / wake / retry refreshes run while the widget is in the Nook or a Weather view
+    /// The periodic / wake / retry refreshes run while the widget is in the Widgets tab or a Weather view
     /// (widget instances, the settings pane) is shown.
     @ObservationIgnored private lazy var presence: WidgetPresence = {
         let presence = WidgetPresence(.weather, label: "Weather",
@@ -241,7 +241,7 @@ final class WeatherManager {
         #endif
         return presence
     }()
-    /// Periodic refresh installed (the widget is in the Nook or a Weather view is shown).
+    /// Periodic refresh installed (the widget is in the Widgets tab or a Weather view is shown).
     private var started: Bool { presence.isActive }
     /// `locationAccess` when the fallback city was last fetched for "Current location" (nil otherwise).
     @ObservationIgnored private var fallbackAccess: LocationAccess?
@@ -275,7 +275,7 @@ final class WeatherManager {
         refresh(force: false)
     }
 
-    /// A Weather view disappeared. Refreshing continues while the widget is in the Nook (so the
+    /// A Weather view disappeared. Refreshing continues while the widget is in the Widgets tab (so the
     /// closed-notch-to-open transition shows a fresh forecast) and stops once it was removed.
     func stop() {
         presence.setVisible(false)

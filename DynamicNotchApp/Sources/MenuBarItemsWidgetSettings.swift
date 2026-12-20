@@ -8,7 +8,7 @@ import Foundation
 
 struct MenuBarItemsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     /// Put the separator in the menu bar and hide the items to its left (while the widget is in
-    /// the Nook). Off: no separator, nothing hidden.
+    /// the Widgets tab). Off: no separator, nothing hidden.
     var hidingEnabled: Bool = true
     /// Show the hidden items in the menu bar (separator shrunk to a chevron).
     var showHiddenItems: Bool = false

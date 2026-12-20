@@ -10,7 +10,7 @@ import Observation
 //   change (TimerHaptics), a close button at the top leading corner and twelve preset buttons
 //   (12h … 10m, applyPreset: spring(response 0.35, damping 0.78)). The "create" path and the
 //   NumberWheel data source were not recoverable, and its 120 pt wheel stack + 3 preset rows did
-//   not fit the ≈200 pt tall Nook row.
+//   not fit the ≈200 pt tall widget row.
 //
 // restyle (2026-10-20, Apple-native) — the compact creator used
 //   by the Timer widget:
