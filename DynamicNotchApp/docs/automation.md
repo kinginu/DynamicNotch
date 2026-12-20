@@ -11,7 +11,7 @@ DynamicNotch can be driven from outside the notch in three ways. All three build
 
 Parsing: `Sources/Automation/AutomationCommand.swift`. Policy: `Sources/Automation/CommandRouter.swift`.
 Side effects: `Sources/Automation/LiveAutomationActions.swift`. These call the existing managers
-(`FanControlProfiles.apply`, `NookTimersStore`, `DynamicNotchState`, `CaptureManager`,
+(`FanControlProfiles.apply`, `WidgetsTimersStore`, `DynamicNotchState`, `CaptureManager`,
 `KeepAwakeManager`, `PomodoroStore`). They add no new state and no new SMC write path.
 
 ## Commands
@@ -29,7 +29,7 @@ names ignore case.
 | `dynamicnotch://timer/start?minutes=25&label=Tea` | Starts a timer. Takes `hours=`, `minutes=` and `seconds=` (they add up; fractions allowed) or `timer/start/<minutes>`. 1 s to 23:59:59 after rounding to whole seconds; the range is checked before the value becomes an `Int`, so huge values such as `minutes=1e300` are an error, not a crash. Label: at most 100 characters | — |
 | `dynamicnotch://timer/stop[?label=Tea]` | Cancels every timer, or only the ones with this label. Also silences their alerts | — |
 | `dynamicnotch://notch/open`, `notch/close` | Opens the Widgets tab on the notch under the pointer (else the main screen's), or closes every notch | — |
-| `dynamicnotch://widget/<id>/show` | Switches the Widgets tab to the page that holds the widget (`NookWidgetPager.show(page:)`, not animated) and opens it. `<id>` is a `NookWidget` raw value or name: `keepAwake` / `keep-awake` / `Keep%20Awake`, `pomodoro` / `focus`, `mirror` / `camera`, `fan`, and so on | The widget is in the Widgets tab |
+| `dynamicnotch://widget/<id>/show` | Switches the Widgets tab to the page that holds the widget (`NotchWidgetPager.show(page:)`, not animated) and opens it. `<id>` is a `NotchWidget` raw value or name: `keepAwake` / `keep-awake` / `Keep%20Awake`, `pomodoro` / `focus`, `mirror` / `camera`, `fan`, and so on | The widget is in the Widgets tab |
 | `dynamicnotch://capture/area`, `window`, `screen` | Takes a screenshot, same as the Capture widget's buttons. Uses its destination and delay settings | Settings ▸ Widgets ▸ Manage ▸ Capture ▸ Allow automation to take screenshots (off by default); no capture already running |
 | `dynamicnotch://keepawake/on[?duration=15m\|1h\|2h\|indefinite]` | Starts Keep Awake. Without `duration` it uses the last duration; if Keep Awake is already on, the session keeps running | The Keep Awake widget is in the Widgets tab |
 | `dynamicnotch://keepawake/off`, `keepawake/toggle` | Stops or toggles Keep Awake | The Keep Awake widget is in the Widgets tab |

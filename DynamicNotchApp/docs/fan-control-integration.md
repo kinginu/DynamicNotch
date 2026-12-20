@@ -31,7 +31,7 @@ excluded from the harness target.
 | `FanControlTemperatureWidgetView.swift` | The Temperature widget (CPU / GPU / SSD history, `FanControlTemperatureChart`) |
 | `FanControlTemperatureWidgetSettingsView.swift` | Its options in Settings ▸ Widgets ▸ Manage |
 | `FanControlLiveActivity.swift` | `FanControlAlertView`, the closed-notch fan alert |
-| `FanControlNookHooks.swift` | `FanControlNookVisibility` (pause polling while the Nook is hidden) and `FanControlWidgetPresence` |
+| `FanControlWidgetsHooks.swift` | `FanControlWidgetsVisibility` (pause polling while the Nook is hidden) and `FanControlWidgetPresence` |
 | `FanControlHelperInstallerAction.swift` | Sets `FanControlHostActions.installHelper` / `.uninstallHelper` to run the bundled `install.sh` / `uninstall.sh` as root (§6 "Helper installer") |
 
 `Sources/Support/FanControl-Patches.swift` holds the module-level type aliases for files that do
@@ -44,13 +44,13 @@ keys as `FanControlSettingKey`, so both stores see every write), the settings pa
 Each hook is marked in the code with a comment naming its letter, e.g.
 `// fan-control-integration.md (a)`.
 
-- **(a) `NookWidget.swift`**: the widget cases `fanControl` (tag 8) and `temperature` (tag 11),
+- **(a) `NotchWidget.swift`**: the widget cases `fanControl` (tag 8) and `temperature` (tag 11),
   appended so stored values stay valid, with their icon, name, grid size (`2x1` = 100 pt or
   double-wide = 250 pt; Temperature is always 250 pt) and `prefs`. `FanControlWidgetSettings` and
   `FanControlTemperatureWidgetSettings` conform to `Preferences` / `WidgetPrefs`.
-- **(b) `Support/NookWidgetGrid.swift`**: the widget → view switch returns
+- **(b) `Support/NotchWidgetGrid.swift`**: the widget → view switch returns
   `FanControlWidgetView()` / `FanControlTemperatureWidgetView()`, and the grid widths.
-  **(b-2) `NotchView.swift`**: calls `FanControlNookVisibility.nookVisibilityChanged(isVisible:)`
+  **(b-2) `NotchView.swift`**: calls `FanControlWidgetsVisibility.widgetsVisibilityChanged(isVisible:)`
   when the Widgets tab opens or closes, which pauses polling while it is hidden (if the user enabled
   that). The widgets' own appear / disappear is only a fallback.
 - **(c) `WidgetsSettingsTabView.swift`**: the per-widget settings views.

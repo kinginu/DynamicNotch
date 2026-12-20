@@ -6,7 +6,8 @@ DynamicNotch のアプリ本体（XcodeGen プロジェクト + Command Line Too
 このアプリは独自実装です。
 
 UI 上の名前はノッチのウィジェットページが **Widgets**、ファイル置き場が **Files**（2026-12 に Nook / Tray から改名）。
-型名・ファイル名・保存キー・URL・`dnctl`・DebugHooks のコマンドは互換のため `Nook` / `Tray`（`nook` / `tray`）のまま。
+型名・ファイル名も Widgets / Files に合わせた（`NookWidget` → `NotchWidget`、他の `Nook*` → `Widgets*`、`Tray` → `FilesStore`、`TrayFile` → `FilesItem`、他の `Tray*` → `Files*`）。
+保存キー（`nookSettings`、`traySettings` など）・保存される raw value・`TrayFiles/trayState.json`・`Nook.store`・ログ category・URL・`dnctl`・DebugHooks のコマンドは互換のため `nook` / `tray` のまま。
 
 > **License**: MIT ([`../LICENSE`](../LICENSE); dependencies in [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)).
 
@@ -23,12 +24,12 @@ UI 上の名前はノッチのウィジェットページが **Widgets**、フ�
 | `Sources/Support/Ext-*.swift` | ファイル群ごとの補助拡張（並行修正時の所有単位: A/A1/A2/B/C/C2/D/E。空になった Ext-F は 2026-10-21 に削除） |
 | `App/DynamicNotchApp.swift` | `@main`。Xcode ターゲットのみがコンパイルする |
 | `Sources/WindowsManager.swift` 末尾 | ノッチウィンドウ（`updateWindows` → `setupDisplayKitForScreen` → `DisplayKit.dynamicnotchWindow: BetterWindow`） |
-| `Sources/NookModelContainer.swift`, `Sources/SettingsWindowOpener.swift`, `Sources/NSScreen+Notch.swift` | 起動配線（2026-10-21 に分割）: SwiftData コンテナ `NookModelContainer`（`Application Support/<bundle id>/Nook.store`）、設定ウィンドウを開く `SettingsWindowOpener`（ペイン一覧と固定サイズは `SettingsRootView`）、`NSScreen.hardwareNotchSize` |
-| `Sources/Support/NookWidgetGrid.swift` | Widgets タブのウィジェット行（`NookWidget` → View の振り分け。50 pt グリッド、区切り線、横スクロール。FanControl の `fanControl` / `temperature`（2026-10-20）を含む）。F9: ページ（`NookSettings.pages`、2 本指スワイプ・←/→・ドット）と長押しドラッグでの並べ替え・ページ間移動（`NookWidgetPager.swift`、純モデル `NookWidgetPagesModel.swift`、DEBUG `DebugHooks-WidgetPages.swift`） |
-| `Sources/Batter{yDevicesManager,iesWidget*}.swift` | Batteries ウィジェット（`NookWidget.batteries`、tag 12。この Mac・Magic アクセサリ・AirPods・BLE 機器の電池。公開 API のみ: IOPS / IOKit レジストリ / `system_profiler` / CoreBluetooth 電池サービス。BUILD-LOG 2026-10-20） |
-| `Sources/Usage{Accounting,Store,Tracker,Widget*}.swift` | Usage ウィジェット（`NookWidget.usage`、tag 28。自前収集のスクリーンタイム風統計: 前面アプリの時間・無操作の除外・スリープ/ロック・ピックアップ。既定 OFF、SwiftData `Usage.store`、90 日保持。集計は純粋型 `UsageAccountant`、テスト `Tests/DynamicNotchAppTests/UsageAccountingTests.swift`。BUILD-LOG 2026-10-20） |
+| `Sources/WidgetsModelContainer.swift`, `Sources/SettingsWindowOpener.swift`, `Sources/NSScreen+Notch.swift` | 起動配線（2026-10-21 に分割）: SwiftData コンテナ `WidgetsModelContainer`（`Application Support/<bundle id>/Nook.store`）、設定ウィンドウを開く `SettingsWindowOpener`（ペイン一覧と固定サイズは `SettingsRootView`）、`NSScreen.hardwareNotchSize` |
+| `Sources/Support/NotchWidgetGrid.swift` | Widgets タブのウィジェット行（`NotchWidget` → View の振り分け。50 pt グリッド、区切り線、横スクロール。FanControl の `fanControl` / `temperature`（2026-10-20）を含む）。F9: ページ（`WidgetsSettings.pages`、2 本指スワイプ・←/→・ドット）と長押しドラッグでの並べ替え・ページ間移動（`NotchWidgetPager.swift`、純モデル `WidgetPagesModel.swift`、DEBUG `DebugHooks-WidgetPages.swift`） |
+| `Sources/Batter{yDevicesManager,iesWidget*}.swift` | Batteries ウィジェット（`NotchWidget.batteries`、tag 12。この Mac・Magic アクセサリ・AirPods・BLE 機器の電池。公開 API のみ: IOPS / IOKit レジストリ / `system_profiler` / CoreBluetooth 電池サービス。BUILD-LOG 2026-10-20） |
+| `Sources/Usage{Accounting,Store,Tracker,Widget*}.swift` | Usage ウィジェット（`NotchWidget.usage`、tag 28。自前収集のスクリーンタイム風統計: 前面アプリの時間・無操作の除外・スリープ/ロック・ピックアップ。既定 OFF、SwiftData `Usage.store`、90 日保持。集計は純粋型 `UsageAccountant`、テスト `Tests/DynamicNotchAppTests/UsageAccountingTests.swift`。BUILD-LOG 2026-10-20） |
 | `Sources/LiveActivities/` | 閉じたノッチのライブアクティビティ（2026-10-21 に 1 ファイルから分割）: `LiveActivity` と `LiveActivityDescriptor`（id・優先度・幅・設定ゲートを 1 か所に）、`LiveActivityCenter`、`ClosedNotchActivitiesView`（カメラ左右の行）、電池/カレンダー/タイマーの各 Activity |
-| `Sources/{DDCPacket,DDCTransport,DisplayHardware,DisplayControlService,DisplaysWidget*}.swift` | Displays ウィジェット（`NookWidget.displays`、tag 29。内蔵の輝度（DisplayServices、IORegistry は概算フォールバック）と外部モニターの輝度・コントラスト・音量（DDC/CI over IOAVService）、入力は表示のみ。[`docs/displays.md`](docs/displays.md)） |
+| `Sources/{DDCPacket,DDCTransport,DisplayHardware,DisplayControlService,DisplaysWidget*}.swift` | Displays ウィジェット（`NotchWidget.displays`、tag 29。内蔵の輝度（DisplayServices、IORegistry は概算フォールバック）と外部モニターの輝度・コントラスト・音量（DDC/CI over IOAVService）、入力は表示のみ。[`docs/displays.md`](docs/displays.md)） |
 | `Sources/Support/NotchDrop.swift` | ノッチへのファイルドロップ（`NotchDropModifier` / `NotchDropController`） |
 | `Sources/Support/Ext-A.swift`, `Ext-C2.swift` | ウィジェット側・トレイ側の補助（ノート編集窓、設定タブ遷移、サムネイル、トレイのメニュー） |
 | `Sources/Support/FanControl-Patches.swift` | [`docs/fan-control-integration.md`](docs/fan-control-integration.md) の (d)(e)。`#if canImport(FanControlKit)` で Xcode ターゲットのみ |
@@ -134,7 +135,7 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
   - スキーム `DynamicNotch` のテストアクションに入っている:
     `xcodebuild -project DynamicNotch.xcodeproj -scheme DynamicNotch -derivedDataPath .derivedData test -only-testing:DynamicNotchAppTests`
 - **CLT ハーネス**: `Package.swift` のテストターゲット `DynamicNotchAppTests`（パス `Tests`、`SettingsStorageTests/Fixtures` を除外）。`swift test`。
-  ハーネスは `FanControlKit` を持たないので `#if canImport(FanControlKit)` の部分（`NookWidget.fanControl` など）はテストされない。
+  ハーネスは `FanControlKit` を持たないので `#if canImport(FanControlKit)` の部分（`NotchWidget.fanControl` など）はテストされない。
 - テストファイルはどちらでも `@testable import DynamicNotchApp` で書く。`Tests/` の下に置けば両方に自動で入る（`project.yml` / `Package.swift` の編集不要）。
   フィクスチャは `Fixtures/` ディレクトリに置き、`#filePath` からの相対パスで読む（バンドルにはコピーしない）。
 - 現在のスイート（2026-10-21、Xcode・ハーネスとも 101 tests / 9 suites）: `Tests/DynamicNotchAppTests/` の `Smoke`（ウィジェット ID の一意性、
@@ -187,7 +188,7 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
 - `AppDelegate.applicationDidFinishLaunching` → `WindowsManager.updateWindows()`（画面ごとに `DisplayKit` を作り、`DisplayKit.dynamicnotchWindow` に
   `BetterWindow` を作る。幅は開いたノッチ（ウィジェット行の幅ちょうど、画面幅の 80 % まで）+ 80 pt、高さ 360 pt。ウィジェット構成が変わったときだけ
   リサイズし、開閉中はリサイズしない。開閉状態は画面ごと（`DisplayKit.notchState`）。2026-10-20 の N1 パスで独自 `NotchPanel` を廃止。BUILD-LOG「ノッチウィンドウ」「N2」）、
-  `LiveActivitiesStartup.start()`、`NookTimersStore.shared`、
+  `LiveActivitiesStartup.start()`、`WidgetsTimersStore.shared`、
   設定ウィンドウ（ノッチ窓の高さ 360 pt・幅は可変、レベル `mainMenu + 3`）。
 - **設定ウィンドウ**（2026-10-20 に sindresorhus/Settings から SwiftUI 標準へ移行）: `App/DynamicNotchApp.swift` の `Settings { SettingsRootView() }` シーン。
   `Sources/SettingsRootView.swift` の `TabView`（`.tabItem { Label(…, systemImage:) }` でツールバー型タブ）、タブ順 General / Widgets（General・Manage・Drop Area の
@@ -199,8 +200,8 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
   無ければ SwiftUI がアプリメニューに作る「Settings…」（⌘,）項目を `performActionForItem` で実行（macOS 14 以降は
   `showSettingsWindow:` セレクタが無効のため。モジュール内に同名の `EnvironmentValues.openSettings` があり SwiftUI の `OpenSettingsAction` を取れないことも理由）。
 - ノッチサイズは `NSScreen.safeAreaInsets` / `auxiliaryTopLeft/RightArea` から（ノッチ無し画面は幅 200 pt・メニューバー高）。
-- その他: `IntroView` はクリックで閉じる、`NookView` はウィジェット行、
-  ノッチの開いた幅は `NookWidgetLayout.rowWidth`（保存済み `nookSettings` から）を [320, 820] pt に収める、ホバーは
+- その他: `IntroView` はクリックで閉じる、`WidgetsView` はウィジェット行、
+  ノッチの開いた幅は `NotchWidgetLayout.rowWidth`（保存済み `nookSettings` から）を [320, 820] pt に収める、ホバーは
   `.onContinuousHover` → `NotchViewModel.setPointerOver`、開閉は固定キャンバス + animatable `NotchShape` のマスク（BUILD-LOG「ノッチウィンドウ」）、
   `RootView` に SwiftData コンテナ（`NSAttributedStringTransformer` を先に登録しないと `@Query` がトラップする）。
 - **検証の制約**: このシェルには画面収録・アクセシビリティ権限が無く `screencapture` / UI スクリプトが使えない。代わりに DEBUG ビルドの
@@ -227,7 +228,7 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
 
 ## ウィジェットの見た目（2026-10-20、Apple ネイティブ化）
 
-全ウィジェットを macOS 純正 UI に寄せて作り直した（BUILD-LOG「ウィジェットの Apple ネイティブ化」）。共通部品は `Sources/Support/NookWidgetChrome.swift`
+全ウィジェットを macOS 純正 UI に寄せて作り直した（BUILD-LOG「ウィジェットの Apple ネイティブ化」）。共通部品は `Sources/Support/NotchWidgetChrome.swift`
 （余白 8/12 pt、macOS 26 は Liquid Glass、14/15 はマテリアル、意味色 `.primary/.secondary` と `.quinary/.quaternary`）。Notes はその場で編集
 （`NoteInlineEditor`、A/B/I/U バー）、Timer は h:m:s ホイール + プリセット + 再生ボタン（`TimerCreatorView`）、Calendar は月名 + 5 日の 1 行。
 DEBUG の `widgetgallery:<dir>`（`Support/WidgetGallery-Debug.swift`、先に `open`）で全ウィジェットをダーク/ライトで PNG 化できる（ガラスは
@@ -241,8 +242,8 @@ DEBUG の `widgetgallery:<dir>`（`Support/WidgetGallery-Debug.swift`、先に `
   （2026-10-21 に FanControl リポジトリから移動。以前は `../FanControl/DynamicNotchIntegration` をその場で参照していた）。
   パッケージ参照には `group: Packages` を付ける（付けないとパッケージ参照とソースのグループが衝突する）。
 - フック (a)〜(f)（`docs/fan-control-integration.md`）は本ディレクトリのソースに入れ、すべて `#if canImport(FanControlKit)` で囲んだ（CLT ハーネスは FanControl に
-  依存しないので従来どおりエラー 0）。(a) `NookWidget.swift`（+ `FanControlWidgetSettings` に `init()` を追加: `Preferences` が要求）、
-  (b) `NookWidgetGrid.swift`、(c) `WidgetsSettingsTabView.swift`、(d)(e) `Support/FanControl-Patches.swift`（`AppSettings.*` 表記）、
+  依存しないので従来どおりエラー 0）。(a) `NotchWidget.swift`（+ `FanControlWidgetSettings` に `init()` を追加: `Preferences` が要求）、
+  (b) `NotchWidgetGrid.swift`、(c) `WidgetsSettingsTabView.swift`、(d)(e) `Support/FanControl-Patches.swift`（`AppSettings.*` 表記）、
   (f) `LiveActivity.swift` / `LiveActivityView.swift`。
 - **文字列**（2026-10-20 夕方〜、英語のみ）: `Support/merge-strings.py` が `Localization/en.lproj`（`Support/strings/*.json`。Fan Control 分は
   `fan-control.json`。キー＝値）だけを生成する。他の `.lproj` は同梱しない。ja は廃止（ユーザー決定）。
