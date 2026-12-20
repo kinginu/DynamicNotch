@@ -58,11 +58,11 @@ struct NotchHoverOpenGateTests {
     @Test("Opens once the delay has passed, not before")
     func firesAfterDelay() {
         var gate = NotchHoverOpenGate()
-        #expect(gate.enter(at: 10, delay: 0.25, buttonsHeld: false) == 10.25)
-        #expect(!gate.shouldOpen(at: 10.1, inside: true, buttonsHeld: false))
-        #expect(gate.shouldOpen(at: 10.25, inside: true, buttonsHeld: false))
+        do { let ok = gate.enter(at: 10, delay: 0.25, buttonsHeld: false) == 10.25; #expect(ok) }
+        do { let ok = !gate.shouldOpen(at: 10.1, inside: true, buttonsHeld: false); #expect(ok) }
+        do { let ok = gate.shouldOpen(at: 10.25, inside: true, buttonsHeld: false); #expect(ok) }
         // consumed: a second fire does nothing
-        #expect(!gate.shouldOpen(at: 10.3, inside: true, buttonsHeld: false))
+        do { let ok = !gate.shouldOpen(at: 10.3, inside: true, buttonsHeld: false); #expect(ok) }
     }
 
     @Test("Leaving before the delay cancels the open")
@@ -71,36 +71,36 @@ struct NotchHoverOpenGateTests {
         _ = gate.enter(at: 0, delay: 0.2, buttonsHeld: false)
         gate.exit()
         #expect(gate.deadline == nil)
-        #expect(!gate.shouldOpen(at: 0.2, inside: true, buttonsHeld: false))
+        do { let ok = !gate.shouldOpen(at: 0.2, inside: true, buttonsHeld: false); #expect(ok) }
         // a pointer that is no longer inside at fire time does not open either
         _ = gate.enter(at: 1, delay: 0.2, buttonsHeld: false)
-        #expect(!gate.shouldOpen(at: 1.2, inside: false, buttonsHeld: false))
+        do { let ok = !gate.shouldOpen(at: 1.2, inside: false, buttonsHeld: false); #expect(ok) }
     }
 
     @Test("Delay 0 opens at once")
     func instant() {
         var gate = NotchHoverOpenGate()
-        #expect(gate.enter(at: 5, delay: 0, buttonsHeld: false) == 5)
-        #expect(gate.shouldOpen(at: 5, inside: true, buttonsHeld: false))
+        do { let ok = gate.enter(at: 5, delay: 0, buttonsHeld: false) == 5; #expect(ok) }
+        do { let ok = gate.shouldOpen(at: 5, inside: true, buttonsHeld: false); #expect(ok) }
     }
 
     @Test("A held mouse button blocks the open until the pointer leaves and comes back")
     func buttonHeld() {
         var gate = NotchHoverOpenGate()
         // held on entry (dragging a window up to the menu bar)
-        #expect(gate.enter(at: 0, delay: 0.15, buttonsHeld: true) == nil)
-        #expect(!gate.shouldOpen(at: 1, inside: true, buttonsHeld: false))
+        do { let ok = gate.enter(at: 0, delay: 0.15, buttonsHeld: true) == nil; #expect(ok) }
+        do { let ok = !gate.shouldOpen(at: 1, inside: true, buttonsHeld: false); #expect(ok) }
         // released while still inside: a new hover-in report alone does not re-arm
-        #expect(gate.enter(at: 1, delay: 0.15, buttonsHeld: false) == nil)
+        do { let ok = gate.enter(at: 1, delay: 0.15, buttonsHeld: false) == nil; #expect(ok) }
         gate.exit()
-        #expect(gate.enter(at: 2, delay: 0.25, buttonsHeld: false) == 2.25)
-        #expect(gate.shouldOpen(at: 2.25, inside: true, buttonsHeld: false))
+        do { let ok = gate.enter(at: 2, delay: 0.25, buttonsHeld: false) == 2.25; #expect(ok) }
+        do { let ok = gate.shouldOpen(at: 2.25, inside: true, buttonsHeld: false); #expect(ok) }
 
         // pressed during the dwell
         _ = gate.enter(at: 3, delay: 0.15, buttonsHeld: false)
-        #expect(!gate.shouldOpen(at: 3.15, inside: true, buttonsHeld: true))
+        do { let ok = !gate.shouldOpen(at: 3.15, inside: true, buttonsHeld: true); #expect(ok) }
         #expect(gate.disarmed)
-        #expect(!gate.shouldOpen(at: 4, inside: true, buttonsHeld: false))
+        do { let ok = !gate.shouldOpen(at: 4, inside: true, buttonsHeld: false); #expect(ok) }
     }
 
     @Test("Hover-open settings decode tolerantly and the choices cover instant to one second")
