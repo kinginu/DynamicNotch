@@ -122,7 +122,7 @@ enum NotchWidgetPagesDebug {
         case "settingsshot":
             // Settings ▸ Widgets ▸ Manage, moved off screen at once (development instance), in dark then light
             WidgetsSettingsNavigation.shared.tab = .widgets
-            WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
+            WindowsManager.shared.showSettings(pane: .widgets)
             let dir = URL(fileURLWithPath: arg)
             func offscreen() {
                 for w in NSApp.windows where w.isVisible && !w.title.isEmpty { w.setFrameOrigin(NSPoint(x: -20_000, y: 200)) }

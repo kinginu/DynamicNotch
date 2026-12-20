@@ -255,15 +255,14 @@ class DynamicNotchState {
     // The last tab opened (.nook or .tray), persisted in UserDefaults; other modes are not stored.
     static var preferredOpenMode: NotchMode {
         get {
-            guard let raw = UserDefaults.standard.string(forKey: "preferredOpenMode") else {
+            guard let raw = UserDefaults.standard.string(forKey: SettingKey.preferredOpenMode) else {
                 return .closed
             }
-            return NotchMode(rawValue: raw) ?? .closed
+            return NotchMode(rawValue: LegacyNameMigration.currentValue(raw)) ?? .closed
         }
         set {
             guard newValue == .widgets || newValue == .files else { return }
-            let raw: String = (newValue == .files) ? "tray" : "nook"
-            UserDefaults.standard.set(raw, forKey: "preferredOpenMode")
+            UserDefaults.standard.set(newValue.rawValue, forKey: SettingKey.preferredOpenMode)
         }
     }
 
@@ -336,8 +335,8 @@ class DynamicNotchState {
 extension DynamicNotchState {
     enum NotchMode: String, Equatable, Hashable, CaseIterable {
         case closed = "closed"
-        case widgets = "nook"
-        case files = "tray"
+        case widgets = "widgets"
+        case files = "files"
         case dragging = "dragging"
     }
 }

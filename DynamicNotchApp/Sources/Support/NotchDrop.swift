@@ -41,7 +41,7 @@ struct NotchDropModifier: ViewModifier {
 
 /// Identifiers of the drop targets shown while dragging (keys of NotchViewModel.targetsCoords).
 enum NotchDropTarget: String, CaseIterable {
-    case files = "tray" // also the DebugHooks `traydrag:` argument
+    case files // also the DebugHooks `filesdrag:` argument
     case airDrop = "airdrop"
 }
 

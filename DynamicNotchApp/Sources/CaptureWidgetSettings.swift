@@ -6,9 +6,19 @@ import Foundation
 enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
     case desktop
     case clipboard
-    case files = "tray"
+    case files
 
     var id: String { rawValue }
+
+    /// Also reads the raw value earlier builds stored for `.files`.
+    init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        guard let value = Self(rawValue: LegacyNameMigration.currentValue(raw)) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
+                                                    debugDescription: "unknown capture destination \(raw)"))
+        }
+        self = value
+    }
 
     var title: String {
         switch self {
