@@ -5,9 +5,8 @@ import Combine
 import Observation
 // closed-notch media artwork (leading side of the `.media` live activity). The row is
 //   not hit-testable, so the original Button/hover handlers are dropped.
-// Hierarchy: Color.clear (sized by MediaArtworkLayout.displayAspect) > overlay(image | placeholder)
-//   > clipShape > scaleEffect(quickPeekScaling) > animation(bouncySmooth, value: concatenatedTrackId).
-// The image is only an overlay, so a fill-cropped wide image cannot change the layout size.
+// Hierarchy: Color.clear (square box) > overlay(image fit | placeholder) > scaleEffect(quickPeekScaling)
+//   > animation(bouncySmooth, value: concatenatedTrackId). The image never sizes the box, so the side width is fixed.
 
 struct MiniAlbumCoverView: Equatable, View {
 
@@ -23,12 +22,13 @@ struct MiniAlbumCoverView: Equatable, View {
         let radius = min(max(settings.albumCornerRadius, 0), 10)
         let art = mediaManager.track.albumArtImage
         Color.clear
-            .aspectRatio(MediaArtworkLayout.displayAspect(imageSize: art?.size), contentMode: .fit)
+            .aspectRatio(1, contentMode: .fit)
             .overlay {
                 if let art {
                     Image(nsImage: art)
                         .resizable()
-                        .aspectRatio(contentMode: .fill)
+                        .aspectRatio(contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                         .transition(.scaleAndBlur)
                 } else {
                     ZStack {
@@ -38,9 +38,9 @@ struct MiniAlbumCoverView: Equatable, View {
                             .font(.system(size: 10, weight: .semibold))
                             .foregroundStyle(.nonShockingWhite)
                     }
+                    .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
             .scaleEffect(quickPeekScaling)  // quickPeekScaling from DynamicNotchState.quickPeeks
             .animation(.bouncySmooth, value: concatenatedTrackId)
     }

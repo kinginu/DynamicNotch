@@ -603,7 +603,6 @@ extension NotchView {
                 .animation(.notchHover, value: hovering)
                 .animation(.indicatorResize, value: state.indicator)
                 .animation(.smooth, value: ActiveLiveActivitiesManager.shared.activeLiveActivities.count)
-                .animation(.smooth, value: MediaArtworkLayout.displayAspect(imageSize: MediaManager.shared.track.albumArtImage?.size))
         }
     }
 }
