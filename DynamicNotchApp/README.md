@@ -7,7 +7,8 @@ DynamicNotch のアプリ本体（XcodeGen プロジェクト + Command Line Too
 
 UI 上の名前はノッチのウィジェットページが **Widgets**、ファイル置き場が **Files**（2026-12 に Nook / Tray から改名）。
 型名・ファイル名も Widgets / Files に合わせた（`NookWidget` → `NotchWidget`、他の `Nook*` → `Widgets*`、`Tray` → `FilesStore`、`TrayFile` → `FilesItem`、他の `Tray*` → `Files*`）。
-保存キー（`nookSettings`、`traySettings` など）・保存される raw value・`TrayFiles/trayState.json`・`Nook.store`・ログ category・URL・`dnctl`・DebugHooks のコマンドは互換のため `nook` / `tray` のまま。
+保存名も新しい綴り: 設定キー `widgetsSettings` / `filesSettings` ほか、raw value `"widgets"` / `"files"`、`Caches/<bundle id>/Files/filesState.json`、`Application Support/<bundle id>/Notes.store`、ログ category `files`、DebugHooks の `widgets*` / `files*`。
+旧バージョンの保存名は起動時に `LegacyNameMigration`（`Sources/Support/LegacyNameMigration.swift`）が一度だけ新しい名前へ移す（移動に失敗したらその回は旧い場所を使う）。旧い綴りが残るのはこの対応表・そのテスト・Fan Control 側の設定名「Pause When Nook Is Hidden」（`pauseWhenNookHidden`）だけ。
 
 > **License**: MIT ([`../LICENSE`](../LICENSE); dependencies in [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)).
 
@@ -24,7 +25,7 @@ UI 上の名前はノッチのウィジェットページが **Widgets**、フ�
 | `Sources/Support/Ext-*.swift` | ファイル群ごとの補助拡張（並行修正時の所有単位: A/A1/A2/B/C/C2/D/E。空になった Ext-F は 2026-10-21 に削除） |
 | `App/DynamicNotchApp.swift` | `@main`。Xcode ターゲットのみがコンパイルする |
 | `Sources/WindowsManager.swift` 末尾 | ノッチウィンドウ（`updateWindows` → `setupDisplayKitForScreen` → `DisplayKit.dynamicnotchWindow: BetterWindow`） |
-| `Sources/WidgetsModelContainer.swift`, `Sources/SettingsWindowOpener.swift`, `Sources/NSScreen+Notch.swift` | 起動配線（2026-10-21 に分割）: SwiftData コンテナ `WidgetsModelContainer`（`Application Support/<bundle id>/Nook.store`）、設定ウィンドウを開く `SettingsWindowOpener`（ペイン一覧と固定サイズは `SettingsRootView`）、`NSScreen.hardwareNotchSize` |
+| `Sources/WidgetsModelContainer.swift`, `Sources/SettingsWindowOpener.swift`, `Sources/NSScreen+Notch.swift` | 起動配線（2026-10-21 に分割）: SwiftData コンテナ `WidgetsModelContainer`（`Application Support/<bundle id>/Notes.store`）、設定ウィンドウを開く `SettingsWindowOpener`（ペイン一覧と固定サイズは `SettingsRootView`）、`NSScreen.hardwareNotchSize` |
 | `Sources/Support/NotchWidgetGrid.swift` | Widgets タブのウィジェット行（`NotchWidget` → View の振り分け。50 pt グリッド、区切り線、横スクロール。FanControl の `fanControl` / `temperature`（2026-10-20）を含む）。F9: ページ（`WidgetsSettings.pages`、2 本指スワイプ・←/→・ドット）と長押しドラッグでの並べ替え・ページ間移動（`NotchWidgetPager.swift`、純モデル `WidgetPagesModel.swift`、DEBUG `DebugHooks-WidgetPages.swift`） |
 | `Sources/Batter{yDevicesManager,iesWidget*}.swift` | Batteries ウィジェット（`NotchWidget.batteries`、tag 12。この Mac・Magic アクセサリ・AirPods・BLE 機器の電池。公開 API のみ: IOPS / IOKit レジストリ / `system_profiler` / CoreBluetooth 電池サービス。BUILD-LOG 2026-10-20） |
 | `Sources/Usage{Accounting,Store,Tracker,Widget*}.swift` | Usage ウィジェット（`NotchWidget.usage`、tag 28。自前収集のスクリーンタイム風統計: 前面アプリの時間・無操作の除外・スリープ/ロック・ピックアップ。既定 OFF、SwiftData `Usage.store`、90 日保持。集計は純粋型 `UsageAccountant`、テスト `Tests/DynamicNotchAppTests/UsageAccountingTests.swift`。BUILD-LOG 2026-10-20） |
@@ -201,7 +202,7 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
   `showSettingsWindow:` セレクタが無効のため。モジュール内に同名の `EnvironmentValues.openSettings` があり SwiftUI の `OpenSettingsAction` を取れないことも理由）。
 - ノッチサイズは `NSScreen.safeAreaInsets` / `auxiliaryTopLeft/RightArea` から（ノッチ無し画面は幅 200 pt・メニューバー高）。
 - その他: `IntroView` はクリックで閉じる、`WidgetsView` はウィジェット行、
-  ノッチの開いた幅は `NotchWidgetLayout.rowWidth`（保存済み `nookSettings` から）を [320, 820] pt に収める、ホバーは
+  ノッチの開いた幅は `NotchWidgetLayout.rowWidth`（保存済み `widgetsSettings` から）を [320, 820] pt に収める、ホバーは
   `.onContinuousHover` → `NotchViewModel.setPointerOver`、開閉は固定キャンバス + animatable `NotchShape` のマスク（BUILD-LOG「ノッチウィンドウ」）、
   `RootView` に SwiftData コンテナ（`NSAttributedStringTransformer` を先に登録しないと `@Query` がトラップする）。
 - **検証の制約**: このシェルには画面収録・アクセシビリティ権限が無く `screencapture` / UI スクリプトが使えない。代わりに DEBUG ビルドの

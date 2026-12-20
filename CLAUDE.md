@@ -30,11 +30,12 @@ or launches the app. FanControl must stay at **zero warnings**.
   `Localization/en.lproj/Localizable.strings` is generated — never edit it by hand. Add keys to
   `Support/strings/<feature>.json` (Fan Control's labels: `fan-control.json`), then run `python3 -I Support/merge-strings.py` and `python3 -I Support/lint-strings.py` from
   `DynamicNotchApp/`.
-- **Names:** the open notch's sections are **Widgets** and **Files** in the UI and in code
-  (`NotchWidget`, `Widgets*`, `FilesStore`, `FilesItem`, `Files*`). Persisted and external names keep
-  the old spelling and must never be renamed: settings keys (`nookSettings`, `traySettings`, …), stored
-  raw values and CodingKeys (`"nook"`, `"tray"`, `"trayPosition"`), `TrayFiles/trayState.json`,
-  `Nook.store`, os_log categories and DebugHooks commands (`nooktab`, `trayadd`, …).
+- **Names:** the open notch's sections are **Widgets** and **Files** in the UI, in code and in
+  stored names (`widgetsSettings`, `filesSettings`, raw values `"widgets"` / `"files"`,
+  `Caches/<bundle id>/Files/`, `Notes.store`). The old Nook / Tray spellings live only in
+  `Sources/Support/LegacyNameMigration.swift` (run once at launch) and its tests, plus Fan
+  Control's `pauseWhenNookHidden`. Renaming any stored key, value or file needs an entry in that
+  migration table and a test that loads the old form.
 - **Widgets:** a new widget gets the next free tag in `NotchWidget` and must be registered in
   every registry: `NotchWidget`, the grid / pager (`Sources/Support/NotchWidgetGrid.swift`),
   `WidgetsSettingsTabView` and `DebugHooks`. Keep tags stable (they are persisted). Use system
