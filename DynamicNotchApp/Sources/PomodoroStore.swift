@@ -4,7 +4,7 @@
 // `longBreakEvery` completed focus sessions (PomodoroWidgetSettings; 25 / 5 / 15 min, every 4 by
 // default). Start / pause / skip / reset, a session counter (focus sessions completed in the current
 // cycle), today's completed count and an optional task label — all persisted in UserDefaults
-// ("nook_pomodoro_state"), so a running session survives the notch closing and a relaunch.
+// ("widgets_pomodoro_state"), so a running session survives the notch closing and a relaunch.
 //
 // When a phase ends the store rings like the Timer widget (WidgetsTimersStore): the Timer's "When Timer
 // Ends" sound (or Stop Playing / None) repeats every 2.5 s until the alert is stopped, the next
@@ -75,7 +75,7 @@ final class PomodoroStore {
     @ObservationIgnored private var settingsTask: Task<Void, Never>? = nil
     @ObservationIgnored private var widgetsSettingsTask: Task<Void, Never>? = nil
 
-    private let key = "nook_pomodoro_state"
+    private let key = SettingKey.pomodoroState
     static let ringInterval: TimeInterval = 2.5
 
     init(persistent: Bool = true) {

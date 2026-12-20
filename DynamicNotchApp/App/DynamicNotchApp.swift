@@ -13,6 +13,11 @@ import SwiftUI
 struct DynamicNotchApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
+    init() {
+        // before any setting is read (AppDelegate.init runs it too, whichever comes first)
+        LegacyNameMigration.runAtLaunch()
+    }
+
     var body: some Scene {
         Settings {
             SettingsRootView()

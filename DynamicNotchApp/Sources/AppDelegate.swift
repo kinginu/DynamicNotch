@@ -17,6 +17,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Standard init, registers as application delegate
     override init() {
+        // stored names of earlier builds, before any setting is read (Support/LegacyNameMigration.swift)
+        LegacyNameMigration.runAtLaunch()
         super.init()
         // Register self as delegate on NSApp.shared
         // dropped: the app entry point installs this via @NSApplicationDelegateAdaptor

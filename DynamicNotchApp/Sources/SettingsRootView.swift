@@ -37,7 +37,7 @@ extension AppSettings.PaneIdentifier {
 final class SettingsNavigation {
     static let shared = SettingsNavigation()
 
-    private static let defaultsKey = "settingsSelectedPane"
+    private static let defaultsKey = SettingKey.settingsSelectedPane
 
     var pane: AppSettings.PaneIdentifier {
         didSet { UserDefaults.standard.set(pane.rawValue, forKey: Self.defaultsKey) }

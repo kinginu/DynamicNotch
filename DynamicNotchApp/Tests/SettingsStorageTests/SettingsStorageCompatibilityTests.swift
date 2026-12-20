@@ -13,24 +13,46 @@ import Observation
 import Testing
 @testable import DynamicNotchApp
 
-private func loadFixture() throws -> [String: Any] {
+/// The export as an earlier build wrote it (old key names).
+private func loadStoredFixture() throws -> [String: Any] {
     let path = ProcessInfo.processInfo.environment["DN_SETTINGS_PLIST"]
         ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/settings-2026-10-20.plist").path
     let data = try Data(contentsOf: URL(fileURLWithPath: path))
-    var plist = try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+    return try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+}
+
+/// The export after the launch migration.
+private func loadFixture() throws -> [String: Any] {
+    var plist = migrated(try loadStoredFixture())
     #if !canImport(FanControlKit)
     // The harness compiles NotchWidget without `case fanControl` (`#if canImport(FanControlKit)`), so
     // a stored "fanControl" widget would not decode here — with Defaults or SettingsStore alike.
     // Drop it from the copy; the Xcode target (which has the case) decodes the original.
-    if let string = plist["nookSettings"] as? String, string.contains(#""fanControl""#) {
-        plist["nookSettings"] = string.replacingOccurrences(of: #""fanControl","#, with: "")
+    let key = SettingKey.widgetsSettings
+    if let string = plist[key] as? String, string.contains(#""fanControl""#) {
+        plist[key] = string.replacingOccurrences(of: #""fanControl","#, with: "")
             .replacingOccurrences(of: #","fanControl""#, with: "")
             .replacingOccurrences(of: #""fanControl""#, with: "")
-        print("note: harness without FanControlKit — removed \"fanControl\" from nookSettings.widgets")
+        print("note: harness without FanControlKit — removed \"fanControl\" from \(key).widgets")
     }
     #endif
     return plist
+}
+
+/// `stored` (an export written by an earlier build) after `LegacyNameMigration.migrateDefaults`,
+/// as the app sees it at launch.
+private func migrated(_ stored: [String: Any]) -> [String: Any] {
+    let (_, suite, suiteName) = makeStore(stored)
+    defer { UserDefaults().removePersistentDomain(forName: suiteName) }
+    LegacyNameMigration.migrateDefaults(suite)
+    let renamed = Dictionary(uniqueKeysWithValues: LegacyNameMigration.renamedKeys.map { ($0.old, $0.new) })
+    var result: [String: Any] = [:]
+    for key in stored.keys {
+        let name = renamed[key] ?? key
+        result[name] = suite.object(forKey: name)
+    }
+    return result
 }
 
 /// A store on a throw-away suite pre-filled with `contents`.
@@ -81,7 +103,7 @@ private let allKeys: [KeyCheck] = [
 /// Value migrations done by the decoders on purpose (not storage differences).
 private let knownValueMigrations: [String: String] = [
     // NotchWidget.init(rawValue:) maps the removed to-do widget to Reminders.
-    "nookSettings": #"widgets: "todos" → "reminders""#,
+    SettingKey.widgetsSettings: #"widgets: "todos" → "reminders""#,
 ]
 
 @Suite("SettingsStore compatibility with Defaults 8.2 data")
@@ -92,6 +114,23 @@ struct SettingsStorageCompatibilityTests {
         let names = allKeys.map(\.name)
         #expect(Set(names).count == names.count)
         #expect(names.contains(SettingKey.widgetsSettings))
+    }
+
+    @Test("the export's old key names migrate to the current ones with the values unchanged")
+    func fixtureMigrates() throws {
+        let stored = try loadStoredFixture()
+        let current = migrated(stored)
+        if ProcessInfo.processInfo.environment["DN_SETTINGS_PLIST"] == nil {
+            #expect(stored[SettingKey.widgetsSettings] == nil) // the fixture predates the rename
+        }
+        var moved = 0
+        for (old, new) in LegacyNameMigration.renamedKeys {
+            #expect(current[old] == nil, "\(old)")
+            guard let value = stored[old] else { continue }
+            #expect((current[new] as? NSObject) == (value as? NSObject), "\(old) → \(new)")
+            moved += 1
+        }
+        if ProcessInfo.processInfo.environment["DN_SETTINGS_PLIST"] == nil { #expect(moved > 0) }
     }
 
     @Test("stored user settings decode (no fallback to defaults) and re-encode to the same JSON")
@@ -142,7 +181,7 @@ struct SettingsStorageCompatibilityTests {
         widgetsSettings.separatorSpacing = 24
         widgetsSettings.widgets = [.timer, .calendar]
         store[.widgetsSettings] = widgetsSettings
-        #expect(suite.object(forKey: "nookSettings") as? String
+        #expect(suite.object(forKey: "widgetsSettings") as? String
                 == #"{"separatorSpacing":24,"widgets":["timer","calendar"]}"#)
 
         store[.intro] = false
@@ -159,7 +198,7 @@ struct SettingsStorageCompatibilityTests {
     @Test("undecodable or wrongly typed objects read as the default (Defaults behaviour)")
     func fallback() {
         let (store, _, suiteName) = makeStore([
-            "nookSettings": "{not json", "generalSettings": Data([1, 2]), "intro": "yes",
+            "widgetsSettings": "{not json", "generalSettings": Data([1, 2]), "intro": "yes",
         ])
         defer { UserDefaults().removePersistentDomain(forName: suiteName) }
         #expect(store[.widgetsSettings] == WidgetsSettings())
