@@ -2,6 +2,12 @@
 
 All notable changes to the DynamicNotch app are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). Detailed engineering notes (in Japanese) are in [BUILD-LOG.md](BUILD-LOG.md).
 
+## [Unreleased]
+
+### Fixed
+
+- Closed notch: wide (e.g. 16:9) media artwork is shown whole beside the notch instead of sliding under it.
+
 ## [1.0.1] — 2026-10-21
 
 First release with a downloadable build (`DynamicNotch-1.0.1.zip` on GitHub Releases, ad-hoc signed with Hardened Runtime, not notarized). Bundles **FanControl 1.0.1** (helper XPC protocol version 2, unchanged).

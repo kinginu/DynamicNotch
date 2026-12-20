@@ -20,6 +20,10 @@ enum ClosedNotchActivityLayout {
 
     /// Inset of the content from the footprint's outer (rounded) edge.
     static let outerInset: CGFloat = 10
+    /// Gap between the content and the camera housing.
+    static let innerInset: CGFloat = 4
+    /// Gap above and below the content inside the notch height.
+    static let verticalInset: CGFloat = 4
 }
 
 /// The closed notch's top row: the current activity's two sides around the camera housing (the
@@ -37,14 +41,14 @@ struct ClosedNotchActivitiesView: View {
                 HStack(spacing: 0) {
                     LiveActivityView(side: .leading)
                         .padding(.leading, ClosedNotchActivityLayout.outerInset)
-                        .padding(.trailing, 4)
+                        .padding(.trailing, ClosedNotchActivityLayout.innerInset)
                         .frame(width: side, height: notchSize.height, alignment: .leading)
                     Color.clear
                         .frame(width: notchSize.width, height: notchSize.height)
                         .allowsHitTesting(false)
                     LiveActivityView(side: .trailing)
                         .padding(.trailing, ClosedNotchActivityLayout.outerInset)
-                        .padding(.leading, 4)
+                        .padding(.leading, ClosedNotchActivityLayout.innerInset)
                         .frame(width: side, height: notchSize.height, alignment: .trailing)
                     // Dynamic Island "minimal": the timer's ring beside another activity
                     if center.timerIsMinimal {
@@ -54,7 +58,7 @@ struct ClosedNotchActivitiesView: View {
                     }
                 }
                 .padding(.leading, center.timerIsMinimal ? TimerInsets.minimalExtraWidth : 0)
-                .padding(.vertical, 4)
+                .padding(.vertical, ClosedNotchActivityLayout.verticalInset)
                 .frame(height: notchSize.height)
                 .environment(\.liveActivity, activity)
                 .environment(\.powerMonitor, center.power)
