@@ -1,4 +1,4 @@
-// Settings of the Keep Awake widget (Settings ▸ Nook ▸ Widgets ▸ Keep Awake).
+// Settings of the Keep Awake widget (Settings ▸ Widgets ▸ Manage ▸ Keep Awake).
 import SwiftUI
 
 struct KeepAwakeWidgetSettingsView: View {

@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Bluetooth (2026-10-20): show only favourites, hide unnamed
+// Settings ▸ Widgets ▸ Manage ▸ Bluetooth (2026-10-20): show only favourites, hide unnamed
 // devices, Bluetooth state / access, and the paired devices with a favourite star each.
 import SwiftUI
 

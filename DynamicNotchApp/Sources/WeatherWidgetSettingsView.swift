@@ -1,4 +1,4 @@
-// Settings of the Weather widget (Settings ▸ Nook ▸ Widgets ▸ Weather): location mode (fixed
+// Settings of the Weather widget (Settings ▸ Widgets ▸ Manage ▸ Weather): location mode (fixed
 // city / current location), city search (Open-Meteo geocoding), °C / °F, hourly strip on/off,
 // refresh status, and the Open-Meteo attribution (required by its terms: free for non-commercial
 // use, data under CC BY 4.0).

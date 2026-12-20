@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Mirror: the camera (CameraManager.selectedDevice,
+// Settings ▸ Widgets ▸ Manage ▸ Mirror: the camera (CameraManager.selectedDevice,
 // persisted as `defaultMirrorDevice`), mirroring, frame and auto-open (MirrorWidgetSettings).
 import SwiftUI
 import AVFoundation

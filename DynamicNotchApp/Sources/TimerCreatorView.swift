@@ -29,7 +29,7 @@ import Observation
 //   - an optional label field (iOS "Label"; the timer shows "Timer" without one);
 //   - a round green start button (iOS Start) and a grey × when there is a timer to return to.
 // timer presets (2026-10-20, user request): the chips are the five preset slots of
-//   Settings ▸ Nook ▸ Widgets ▸ Timer (TimerWidgetSettings.presets, read live; a 0 s slot is hidden);
+//   Settings ▸ Widgets ▸ Manage ▸ Timer (TimerWidgetSettings.presets, read live; a 0 s slot is hidden);
 //   a chip sets the wheels and, when the preset has one, the label. The "…" menu now only lists the
 //   Recents (start directly) and is hidden when "Show Recents" is off or there are none.
 struct TimerCreatorView: View {

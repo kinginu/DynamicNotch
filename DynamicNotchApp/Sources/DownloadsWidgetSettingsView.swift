@@ -1,4 +1,4 @@
-// F8: Settings ▸ Nook ▸ Widgets ▸ Downloads (2026-10-20): watched folder, number of items,
+// F8: Settings ▸ Widgets ▸ Manage ▸ Downloads (2026-10-20): watched folder, number of items,
 // hidden files, the closed-notch progress indicator, and cleanup (age of "old" items, opt-in
 // automatic move to the Trash — confirmed when turned on).
 import SwiftUI

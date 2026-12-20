@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Usage (2026-10-20): recording on/off (off by default, with a
+// Settings ▸ Widgets ▸ Manage ▸ Usage (2026-10-20): recording on/off (off by default, with a
 // privacy note), idle threshold, excluded apps, CSV export (NSSavePanel) and clearing the data.
 // Built from SettingsUI (SettingsForm, settingsFootnote, SettingsChoicePicker, SettingsApps /
 // SettingsAppIcon / SettingsRemoveButton, SettingsHistoryRow).

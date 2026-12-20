@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Calendar: calendar access, the calendars the widget
+// Settings ▸ Widgets ▸ Manage ▸ Calendar: calendar access, the calendars the widget
 // shows (CalendarManager's selection, persisted as `UserDefaults.calendarWidgetSettings`) and the
 // all-day toggle.
 import SwiftUI

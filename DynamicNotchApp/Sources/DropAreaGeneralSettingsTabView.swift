@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Drop Area. Wording is our own (2026-10-20); the
+// Settings ▸ Widgets ▸ Drop Area. Wording is our own (2026-10-20); the
 //   "pipelines" placeholder section was removed (not implemented).
 import SwiftUI
 

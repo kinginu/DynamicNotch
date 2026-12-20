@@ -1,4 +1,4 @@
-// Settings of the System widget (Settings ▸ Nook ▸ Widgets ▸ System).
+// Settings of the System widget (Settings ▸ Widgets ▸ Manage ▸ System).
 import SwiftUI
 
 struct SystemStatsWidgetSettingsView: View {

@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Quick Apps: the pinned
+// Settings ▸ Widgets ▸ Manage ▸ Quick Apps: the pinned
 // apps (`quickAppsPaths`) — add (open panel, or drag .app files onto the pane), reorder (drag),
 // remove — and the app-name toggle.
 import SwiftUI

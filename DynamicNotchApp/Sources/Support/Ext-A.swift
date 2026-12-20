@@ -1,5 +1,5 @@
 // Shared Nook widget helpers: stored-setting keys for the Quick Apps / Shortcuts widget contents,
-// the Settings ▸ Nook navigation state, the small capsule / icon button styles used inside
+// the Settings ▸ Widgets navigation state, the small capsule / icon button styles used inside
 // widgets, and the note editor window opened from the Notes widget.
 import AppKit
 import Observation
@@ -20,7 +20,7 @@ extension StoredKeys {
 
 // MARK: - Settings navigation
 
-/// Which tab of Settings ▸ Nook is shown, and which widget is selected in the Widgets tab.
+/// Which tab of Settings ▸ Widgets is shown, and which widget is selected in the Widgets tab.
 /// Lets the notch ("Open Settings" buttons) and DebugHooks jump to a specific place.
 @MainActor
 @Observable
@@ -34,7 +34,7 @@ final class NookSettingsNavigation {
     var tab: Tab = .general
     var widget: NookWidget? = nil
 
-    /// Opens Settings ▸ Nook ▸ Widgets with `widget` selected.
+    /// Opens Settings ▸ Widgets ▸ Manage with `widget` selected.
     static func showWidgetSettings(_ widget: NookWidget? = nil) {
         shared.tab = .widgets
         if let widget { shared.widget = widget }

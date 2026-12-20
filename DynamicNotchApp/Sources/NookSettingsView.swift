@@ -1,4 +1,4 @@
-// Settings ▸ Nook: General / Widgets / Drop Area sub-tabs.
+// Settings ▸ Widgets: General / Widgets / Drop Area sub-tabs.
 import SwiftUI
 
 struct NookSettingsView: View {

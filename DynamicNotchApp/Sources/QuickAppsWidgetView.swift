@@ -5,7 +5,7 @@ import Combine
 import Observation
 import UniformTypeIdentifiers
 
-// Pinned applications (SettingsStore[.quickAppsPaths], edited in Settings ▸ Nook ▸ Widgets ▸ Quick
+// Pinned applications (SettingsStore[.quickAppsPaths], edited in Settings ▸ Widgets ▸ Manage ▸ Quick
 //   Apps or with the + button) are listed; click launches / activates the app.
 // rows-and-columns layout (2026-10-20, user feedback: names under the icons were
 //   truncated — "Bitwar…"). Each app is a ROW: its 30 pt icon with the full name to the right in one

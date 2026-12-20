@@ -16,7 +16,7 @@
 //   widgetwheel:<dx>          one mouse-wheel tick with a horizontal delta
 //   widgetkey:<left|right|esc>
 //   appearance:<dark|light|system>  NSApp.appearance (settings snapshots)
-//   settingsshot:<dir>        open Settings ▸ Nook ▸ Widgets, move it off screen, snapshot <dir>/dark, <dir>/light
+//   settingsshot:<dir>        open Settings ▸ Widgets ▸ Manage, move it off screen, snapshot <dir>/dark, <dir>/light
 #if DEBUG
 import AppKit
 import SwiftUI
@@ -37,7 +37,7 @@ enum NookWidgetPagesDebug {
         ("widgetwheel", "widgetwheel:<dx>", "one mouse-wheel tick with a horizontal delta over the grid"),
         ("widgetkey", "widgetkey:<left|right|esc>", "page / cancel-drag key in the open notch"),
         ("appearance", "appearance:<dark|light|system>", "set NSApp.appearance"),
-        ("settingsshot", "settingsshot:<dir>", "Settings ▸ Nook ▸ Widgets off screen, PNGs in <dir>/dark and <dir>/light"),
+        ("settingsshot", "settingsshot:<dir>", "Settings ▸ Widgets ▸ Manage off screen, PNGs in <dir>/dark and <dir>/light"),
     ]
 
     @MainActor static func install() {
@@ -120,7 +120,7 @@ enum NookWidgetPagesDebug {
         case "appearance":
             NSApp.appearance = arg == "dark" ? NSAppearance(named: .darkAqua) : arg == "light" ? NSAppearance(named: .aqua) : nil
         case "settingsshot":
-            // Settings ▸ Nook ▸ Widgets, moved off screen at once (development instance), in dark then light
+            // Settings ▸ Widgets ▸ Manage, moved off screen at once (development instance), in dark then light
             NookSettingsNavigation.shared.tab = .widgets
             WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
             let dir = URL(fileURLWithPath: arg)

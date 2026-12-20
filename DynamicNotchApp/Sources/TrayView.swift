@@ -9,7 +9,7 @@ import Observation
 //   - left (flexible): .tray → TrayFilesScrollView (or TrayEmptyView when empty);
 //                      .dragging → the Tray drop target (DropAreaTrayTargetView);
 //   - right (TrayLayout.airDropZoneWidth): the AirDrop zone (TrayAirDropZone), in both modes at
-//     the same place and size, shown when Settings ▸ Nook ▸ Drop Area ▸ AirDrop is on.
+//     the same place and size, shown when Settings ▸ Widgets ▸ Drop Area ▸ AirDrop is on.
 //   The drop targets' frames (DropAreaCoordPreferenceKey) go to NotchViewModel.targetsCoords.
 //   Keyboard shortcuts (Tray.setupKeyDownMonitor) are active while this view is on screen.
 struct TrayView: View {

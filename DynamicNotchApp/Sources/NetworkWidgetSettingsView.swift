@@ -1,4 +1,4 @@
-// Settings of the Network widget (Settings ▸ Nook ▸ Widgets ▸ Network).
+// Settings of the Network widget (Settings ▸ Widgets ▸ Manage ▸ Network).
 import SwiftUI
 
 struct NetworkWidgetSettingsView: View {

@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Batteries (2026-10-20): this Mac on/off, hide accessories
+// Settings ▸ Widgets ▸ Manage ▸ Batteries (2026-10-20): this Mac on/off, hide accessories
 // below a level, refresh interval, Bluetooth access (for Bluetooth LE accessories), and the list
 // of devices currently found.
 import SwiftUI

@@ -4,7 +4,7 @@ import SwiftUI
 import Combine
 import Observation
 
-// Drop Area settings (Settings ▸ Nook ▸ Drop Area). The legacy CodingKeys (enabled / autoImport /
+// Drop Area settings (Settings ▸ Widgets ▸ Drop Area). The legacy CodingKeys (enabled / autoImport /
 //   monitoredFolder / fileTypes / maxFileSize) have no use site and are kept for compatibility
 //   with stored values, next to the options the drop area implements. Decoding is tolerant (decodeIfPresent).
 struct DropAreaSettings: Preferences, Decodable, Encodable, Equatable, Hashable {

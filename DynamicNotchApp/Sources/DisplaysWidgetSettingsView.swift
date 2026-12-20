@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Displays (2026-10-20): turn each connected display on / off
+// Settings ▸ Widgets ▸ Manage ▸ Displays (2026-10-20): turn each connected display on / off
 // in the widget, DDC/CI for external monitors on / off, which DDC controls to show, how often to
 // read them, and the backend each display uses.
 import SwiftUI

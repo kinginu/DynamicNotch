@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Audio (2026-10-20): inputs on/off, volume on/off, input level
+// Settings ▸ Widgets ▸ Manage ▸ Audio (2026-10-20): inputs on/off, volume on/off, input level
 // on/off with the microphone access state, and the devices currently found.
 import SwiftUI
 import CoreAudio

@@ -3,7 +3,7 @@
 // (FanControl/docs/helper.md "Charge limit (CHWA)"). Two entry points:
 // - `ChargeLimitBadge`: a small "80%" capsule on this Mac's row of the Batteries widget
 //   (BatteriesWidgetView.swift, BatteryDeviceRow). Hidden while unknown / unsupported.
-// - `ChargeLimitSettingsSection`: Settings ▸ Nook ▸ Widgets ▸ Batteries (BatteriesWidgetSettingsView).
+// - `ChargeLimitSettingsSection`: Settings ▸ Widgets ▸ Manage ▸ Batteries (BatteriesWidgetSettingsView).
 // State comes from `FanControlManager.shared.chargeLimit` (FanControlKit `ChargeLimitController`):
 // read unprivileged from the SMC; a change is an explicit user action only, never automatic.
 import SwiftUI
