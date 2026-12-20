@@ -44,7 +44,8 @@ struct TraySettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // MARK: - CodingKeys
 
     enum CodingKeys: String, CodingKey {
-        case trayPosition, autoHide, autoHideDelay, iconSize, showLabels
+        case trayPosition = "trayPosition" // stored key, keep when renaming the property
+        case autoHide, autoHideDelay, iconSize, showLabels
         case copyFiles, keepFilesAfterQuit, removeAfterDraggingOut, showLiveActivity
     }
 
