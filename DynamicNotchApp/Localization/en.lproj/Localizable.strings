@@ -39,6 +39,7 @@
 "%lld results in history" = "%lld results in history";
 "%lld s" = "%lld s";
 "%lld sessions" = "%lld sessions";
+"%lld%% of the notch" = "%lld%% of the notch";
 "%lld%% used" = "%lld%% used";
 "%lld-point curve" = "%lld-point curve";
 "%lldd ago" = "%lldd ago";
@@ -479,8 +480,9 @@
 "Hold ⌘ and drag menu bar items to the left of the ‹ separator to hide them here." = "Hold ⌘ and drag menu bar items to the left of the ‹ separator to hide them here.";
 "Hold ⌥ and drag a widget to move it, or press and hold its header" = "Hold ⌥ and drag a widget to move it, or press and hold its header";
 "Hours" = "Hours";
+"Hover area" = "Hover area";
 "Hover over the notch" = "Hover over the notch";
-"Hovering opens the notch only over the middle of the camera housing, not its edges or the live activities beside it, and not while a mouse button is held. Clicking opens it at once." = "Hovering opens the notch only over the middle of the camera housing, not its edges or the live activities beside it, and not while a mouse button is held. Clicking opens it at once.";
+"Hovering opens the notch only over the chosen centred part of the camera housing, never over the live activities beside it or while a mouse button is held, and only after the pointer stays for the chosen time. Clicking opens it at once." = "Hovering opens the notch only over the chosen centred part of the camera housing, never over the live activities beside it or while a mouse button is held, and only after the pointer stays for the chosen time. Clicking opens it at once.";
 "Hysteresis" = "Hysteresis";
 "Image" = "Image";
 "Image %@ × %@" = "Image %@ × %@";
@@ -1123,6 +1125,7 @@
 "Where captures are saved" = "Where captures are saved";
 "While Frontmost" = "While Frontmost";
 "While Running" = "While Running";
+"Whole notch" = "Whole notch";
 "Widgets" = "Widgets";
 "Width" = "Width";
 "Window" = "Window";
