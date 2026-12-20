@@ -6,7 +6,7 @@ import Observation
 
 import Foundation
 
-// Settings for the Files Tray. The legacy keys (filesPosition / autoHide / autoHideDelay / iconSize)
+// Settings for Files. The legacy keys (trayPosition / autoHide / autoHideDelay / iconSize)
 //   have no use site and are kept for stored-value compatibility; the other options are the ones
 //   the tray implements. Decoding is tolerant (decodeIfPresent), so a
 //   value stored by an older build keeps working.
@@ -44,7 +44,7 @@ struct FilesSettings: Preferences, Decodable, Encodable, Equatable, Hashable {
     // MARK: - CodingKeys
 
     enum CodingKeys: String, CodingKey {
-        case filesPosition = "trayPosition" // stored key, keep when renaming the property
+        case filesPosition = "trayPosition" // stored key
         case autoHide, autoHideDelay, iconSize, showLabels
         case copyFiles, keepFilesAfterQuit, removeAfterDraggingOut, showLiveActivity
     }

@@ -1,5 +1,5 @@
-// Tray — the notch's file shelf: files dropped on (or pasted into) the tray, their selection,
-// renaming, stacks, persistence and the `.files` live activity.
+// FilesStore — the notch's file shelf (Files, formerly Tray): files dropped on (or pasted into)
+// the tray, their selection, renaming, stacks, persistence and the `.files` live activity.
 //
 // Storage: dropped files are copied (Settings ▸ Tray ▸ Copy files, the default) into
 // `~/Library/Caches/<bundle id>/TrayFiles/<UUID>/<original name>`, or referenced in place. The
