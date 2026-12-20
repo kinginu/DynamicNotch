@@ -31,7 +31,7 @@ excluded from the harness target.
 | `FanControlTemperatureWidgetView.swift` | The Temperature widget (CPU / GPU / SSD history, `FanControlTemperatureChart`) |
 | `FanControlTemperatureWidgetSettingsView.swift` | Its options in Settings ▸ Widgets ▸ Manage |
 | `FanControlLiveActivity.swift` | `FanControlAlertView`, the closed-notch fan alert |
-| `FanControlWidgetsHooks.swift` | `FanControlWidgetsVisibility` (pause polling while the Nook is hidden) and `FanControlWidgetPresence` |
+| `FanControlWidgetsHooks.swift` | `FanControlWidgetsVisibility` (pause polling while the Widgets tab is hidden) and `FanControlWidgetPresence` |
 | `FanControlHelperInstallerAction.swift` | Sets `FanControlHostActions.installHelper` / `.uninstallHelper` to run the bundled `install.sh` / `uninstall.sh` as root (§6 "Helper installer") |
 
 `Sources/Support/FanControl-Patches.swift` holds the module-level type aliases for files that do
