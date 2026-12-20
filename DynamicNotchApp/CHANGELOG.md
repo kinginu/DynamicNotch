@@ -2,7 +2,7 @@
 
 All notable changes to the DynamicNotch app are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). Detailed engineering notes (in Japanese) are in [BUILD-LOG.md](BUILD-LOG.md).
 
-## [Unreleased]
+## [1.1.0] — 2026-12-20
 
 ### Changed
 
