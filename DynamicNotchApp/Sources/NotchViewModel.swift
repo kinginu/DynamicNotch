@@ -67,6 +67,8 @@ final class NotchViewModel {
     @ObservationIgnored var openFootprintSize: CGSize = .zero
     /// Pending hover-open (the dwell before the notch opens).
     @ObservationIgnored var hoverOpenTask: Task<Void, Never>? = nil
+    /// Dwell and mouse-button state of the hover-open (NotchHoverTrigger.swift).
+    @ObservationIgnored var hoverOpenGate = NotchHoverOpenGate()
     /// Close guard (polls while a hover-out close is pending).
     @ObservationIgnored var hoverGuardTimer: Timer? = nil
     @ObservationIgnored var hoverGuardOutsideSince: TimeInterval? = nil
@@ -225,6 +227,7 @@ final class NotchViewModel {
                 self.hoveringWillSet(hovering)
                 self.hovering = hovering
             }
+            if !hovering { self.hoverOpenGate.exit() }
             self.hoverReconcileScheduled = false
         }
     }

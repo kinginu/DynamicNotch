@@ -459,7 +459,11 @@ extension NotchView {
                             .frame(width: footprint.width, height: footprint.height)
                             .onContinuousHover(coordinateSpace: .local) { phase in
                                 switch phase {
-                                case .active: viewModel.setPointerOver(notch: true, band: nil)
+                                case .active(let location):
+                                    // closed: the edges and wings do not count (NotchHoverTrigger)
+                                    let closed = state.mode == .closed && viewModel.scrubExpansion == nil && !viewModel.showIntro
+                                    let inside = !closed || NotchHoverTrigger.contains(location, footprint: footprint, notch: screenNotchSize)
+                                    viewModel.setPointerOver(notch: inside, band: nil)
                                 case .ended: viewModel.setPointerOver(notch: false, band: nil)
                                 }
                             }
