@@ -3,11 +3,11 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-// View hierarchy : VStack(center, spacing:0) > Button(AlbumCoverView.padding.matchedGeometryEffect(id:), ShrinkOnClick)
-//   > scaleEffect(quickPeekScaling) > animation(bouncySmooth, value: concatenatedTrackId) > onHover > onChange(of: trackId)
-//   > onAppear { } > flexFrame(bottomLeading)
 // closed-notch media artwork (leading side of the `.media` live activity). The row is
 //   not hit-testable, so the original Button/hover handlers are dropped.
+// Hierarchy: Color.clear (sized by MediaArtworkLayout.displayAspect) > overlay(image | placeholder)
+//   > clipShape > scaleEffect(quickPeekScaling) > animation(bouncySmooth, value: concatenatedTrackId).
+// The image is only an overlay, so a fill-cropped wide image cannot change the layout size.
 
 struct MiniAlbumCoverView: Equatable, View {
 
@@ -21,24 +21,28 @@ struct MiniAlbumCoverView: Equatable, View {
 
     var body: some View {
         let radius = min(max(settings.albumCornerRadius, 0), 10)
-        ZStack {
-            if let art = mediaManager.track.albumArtImage {
-                Image(nsImage: art)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .transition(.scaleAndBlur)
-            } else {
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(Color.white.opacity(0.12))
-                Image(systemName: "music.note")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.nonShockingWhite)
+        let art = mediaManager.track.albumArtImage
+        Color.clear
+            .aspectRatio(MediaArtworkLayout.displayAspect(imageSize: art?.size), contentMode: .fit)
+            .overlay {
+                if let art {
+                    Image(nsImage: art)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .transition(.scaleAndBlur)
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: radius, style: .continuous)
+                            .fill(Color.white.opacity(0.12))
+                        Image(systemName: "music.note")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(.nonShockingWhite)
+                    }
+                }
             }
-        }
-        .aspectRatio(1, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-        .scaleEffect(quickPeekScaling)  // quickPeekScaling from DynamicNotchState.quickPeeks
-        .animation(.bouncySmooth, value: concatenatedTrackId)
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .scaleEffect(quickPeekScaling)  // quickPeekScaling from DynamicNotchState.quickPeeks
+            .animation(.bouncySmooth, value: concatenatedTrackId)
     }
 
     // views hold only singletons/namespace; treat all instances as equal
