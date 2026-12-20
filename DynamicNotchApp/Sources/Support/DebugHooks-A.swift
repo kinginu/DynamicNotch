@@ -1,7 +1,7 @@
 // DEBUG-only DebugHooks commands of the Nook settings / sample data (registered with
 // DebugCommandRegistry by DebugHooks.install).
-//   nooktab:<general|widgets|dropArea>   select a tab of Settings ▸ Nook
-//   nookwidget:<NookWidget rawValue>      select a widget in Settings ▸ Nook ▸ Widgets (and show that tab)
+//   nooktab:<general|widgets|dropArea>   select a tab of Settings ▸ Widgets
+//   nookwidget:<NookWidget rawValue>      select a widget in Settings ▸ Widgets ▸ Manage (and show that tab)
 //   nookwidgets:<a,b,c>                   set NookSettings.widgets (comma-separated raw values; empty = none)
 //   samplenote:<text>                     insert a note (SwiftData)
 //   sampletimer:<seconds>                 start a timer in NookTimersStore.shared
@@ -16,10 +16,10 @@ import SwiftData
 extension DebugHooks {
     @MainActor static func registerCommandsA() {
         let r = DebugCommandRegistry.self
-        r.register("nooktab", usage: "nooktab:<general|widgets|dropArea>", "select a tab of Settings ▸ Nook") { arg in
+        r.register("nooktab", usage: "nooktab:<general|widgets|dropArea>", "select a tab of Settings ▸ Widgets") { arg in
             if let tab = NookSettingsNavigation.Tab(rawValue: arg) { NookSettingsNavigation.shared.tab = tab }
         }
-        r.register("nookwidget", usage: "nookwidget:<NookWidget rawValue>", "select a widget in Settings ▸ Nook ▸ Widgets") { arg in
+        r.register("nookwidget", usage: "nookwidget:<NookWidget rawValue>", "select a widget in Settings ▸ Widgets ▸ Manage") { arg in
             if let widget = NookWidget(rawValue: arg) {
                 NookSettingsNavigation.shared.tab = .widgets
                 NookSettingsNavigation.shared.widget = widget

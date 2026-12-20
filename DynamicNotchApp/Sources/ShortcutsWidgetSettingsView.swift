@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Shortcuts: the user's shortcuts (`shortcuts list`)
+// Settings ▸ Widgets ▸ Manage ▸ Shortcuts: the user's shortcuts (`shortcuts list`)
 // with a checkbox each; the checked ones appear in the widget, in the order they were checked
 // (`shortcutsWidgetSelection`).
 import SwiftUI

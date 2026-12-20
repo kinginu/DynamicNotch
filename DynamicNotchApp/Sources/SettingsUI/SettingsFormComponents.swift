@@ -1,4 +1,4 @@
-// Shared building blocks of the settings panes (Settings ▸ every tab, Settings ▸ Nook ▸ Widgets ▸ …),
+// Shared building blocks of the settings panes (Settings ▸ every tab, Settings ▸ Widgets ▸ Manage ▸ …),
 // so every pane has the same Apple-native look: a grouped `Form` that scrolls inside the fixed
 // 760 × 640 tab (`SettingsRootView.contentSize`), caption footnotes, section headers with trailing
 // buttons, choice pickers that keep a hand-edited stored value selectable, app and item rows.

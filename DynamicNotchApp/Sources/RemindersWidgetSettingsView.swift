@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Reminders (2026-10-20). Replaces
+// Settings ▸ Widgets ▸ Manage ▸ Reminders (2026-10-20). Replaces
 // TodoListWidgetSettingsView. Access state, the Reminders lists to show (none chosen = the
 // default list), the list new reminders go to, and the due date toggle.
 import SwiftUI

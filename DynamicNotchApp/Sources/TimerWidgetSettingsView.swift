@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Timer: the five preset chips (duration + optional
+// Settings ▸ Widgets ▸ Manage ▸ Timer: the five preset chips (duration + optional
 // label, "Restore Defaults"), Recents in the "…" menu, seconds, the closed-notch display, and the
 // iOS Clock "When Timer Ends" sound with the alert duration (TimerWidgetSettings).
 import SwiftUI

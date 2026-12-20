@@ -6,7 +6,7 @@
 import SwiftUI
 
 extension StoredKeys {
-    /// Settings ▸ Nook ▸ Widgets ▸ Capture ▸ "Allow automation to take screenshots".
+    /// Settings ▸ Widgets ▸ Manage ▸ Capture ▸ "Allow automation to take screenshots".
     static let automationAllowsCaptures = Key<Bool>("automationAllowsCaptures", default: false)
 }
 

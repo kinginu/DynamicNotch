@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Notes (NotesWidgetSettings).
+// Settings ▸ Widgets ▸ Manage ▸ Notes (NotesWidgetSettings).
 import SwiftUI
 
 struct NotesWidgetSettingsView: View {

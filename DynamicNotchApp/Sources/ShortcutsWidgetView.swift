@@ -8,7 +8,7 @@ import Observation
 //   Branch 1 (no shortcuts): Image + Text("No Shortcuts") > Button("Add Shortcut")
 //   Branch 2: Group > ShortcutsRowView
 //
-// The chosen shortcuts (Settings ▸ Nook ▸ Widgets ▸ Shortcuts, stored in
+// The chosen shortcuts (Settings ▸ Widgets ▸ Manage ▸ Shortcuts, stored in
 //   SettingsStore[.shortcutsWidgetSelection]) are listed as buttons; clicking one runs it with
 //   `/usr/bin/shortcuts run <name>` and shows a spinner / checkmark / error mark.
 

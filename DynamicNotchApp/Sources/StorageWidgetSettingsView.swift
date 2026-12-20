@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Storage (2026-10-20): GB or percent, disk images on/off, and
+// Settings ▸ Widgets ▸ Manage ▸ Storage (2026-10-20): GB or percent, disk images on/off, and
 // which of the mounted volumes the widget shows.
 import SwiftUI
 

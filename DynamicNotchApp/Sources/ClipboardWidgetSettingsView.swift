@@ -1,4 +1,4 @@
-// Settings of the Clipboard history widget (Settings ▸ Nook ▸ Widgets ▸ Clipboard).
+// Settings of the Clipboard history widget (Settings ▸ Widgets ▸ Manage ▸ Clipboard).
 import SwiftUI
 
 struct ClipboardWidgetSettingsView: View {

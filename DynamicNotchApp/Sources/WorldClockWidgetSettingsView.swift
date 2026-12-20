@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ World Clock (2026-10-20): the clocks (label override, reorder,
+// Settings ▸ Widgets ▸ Manage ▸ World Clock (2026-10-20): the clocks (label override, reorder,
 // remove), adding a time zone (search over TimeZone.knownTimeZoneIdentifiers), and display options
 // (seconds, 12/24-hour, analog dial, day/night tint).
 import SwiftUI

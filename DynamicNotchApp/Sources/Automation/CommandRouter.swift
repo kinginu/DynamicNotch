@@ -44,7 +44,7 @@ protocol AutomationActions: AnyObject {
 
     /// False while a capture / recording is already in progress.
     var isCaptureIdle: Bool { get }
-    /// Settings ▸ Nook ▸ Widgets ▸ Capture ▸ "Allow automation to take screenshots" (default off).
+    /// Settings ▸ Widgets ▸ Manage ▸ Capture ▸ "Allow automation to take screenshots" (default off).
     var allowsAutomationCaptures: Bool { get }
     func capture(_ kind: CaptureKind)
 

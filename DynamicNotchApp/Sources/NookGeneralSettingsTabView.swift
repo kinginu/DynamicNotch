@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ General: the
+// Settings ▸ Widgets ▸ General: the
 //   widgets in the Nook and the layout options of NookSettings (widget order lives in the Widgets tab).
 import SwiftUI
 struct NookGeneralSettingsTabView: View {

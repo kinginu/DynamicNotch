@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets ▸ Next Up (2026-10-20): lookahead window, number of events,
+// Settings ▸ Widgets ▸ Manage ▸ Next Up (2026-10-20): lookahead window, number of events,
 // all-day events, calendars to include, and the closed-notch reminder with its lead time.
 import SwiftUI
 import EventKit

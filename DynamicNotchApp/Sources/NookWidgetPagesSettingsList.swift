@@ -1,4 +1,4 @@
-// F9 (widget pages): the widget list of Settings ▸ Nook ▸ Widgets, with pages.
+// F9 (widget pages): the widget list of Settings ▸ Widgets ▸ Manage, with pages.
 //
 // Replaces WidgetsSettingsTabView's former `widgetList` (same rows, selection and add / remove).
 // One page: exactly the previous list (drag to reorder). Several pages: one List section whose

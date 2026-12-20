@@ -1,4 +1,4 @@
-// Settings of the Menu Bar widget (Settings ▸ Nook ▸ Widgets ▸ Menu Bar).
+// Settings of the Menu Bar widget (Settings ▸ Widgets ▸ Manage ▸ Menu Bar).
 import SwiftUI
 
 struct MenuBarItemsWidgetSettingsView: View {

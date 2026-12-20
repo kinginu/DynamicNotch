@@ -1,4 +1,4 @@
-// Settings of the Calculator widget (Settings ▸ Nook ▸ Widgets ▸ Calculator).
+// Settings of the Calculator widget (Settings ▸ Widgets ▸ Manage ▸ Calculator).
 import SwiftUI
 
 struct CalculatorWidgetSettingsView: View {

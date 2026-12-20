@@ -2,7 +2,7 @@
 // pattern: SettingsUI/SettingsDecoding.swift).
 //
 // Tracking is off by default (privacy): nothing is recorded until the user turns it on in
-// Settings ▸ Nook ▸ Widgets ▸ Usage. When on, UsageTracker runs from launch whether or not the
+// Settings ▸ Widgets ▸ Manage ▸ Usage. When on, UsageTracker runs from launch whether or not the
 // widget is in the Nook.
 import Foundation
 

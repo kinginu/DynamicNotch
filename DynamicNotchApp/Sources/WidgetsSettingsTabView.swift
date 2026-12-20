@@ -1,4 +1,4 @@
-// Settings ▸ Nook ▸ Widgets: the widgets in the Nook in notch order (drag to reorder, remove), the
+// Settings ▸ Widgets ▸ Manage: the widgets in the Nook in notch order (drag to reorder, remove), the
 // widgets that can be added, and the selected widget's settings pane (a SettingsForm that fills the
 // detail column and scrolls by itself).
 import SwiftUI

@@ -1,4 +1,4 @@
-// Settings of the Color Picker widget (Settings ▸ Nook ▸ Widgets ▸ Color Picker).
+// Settings of the Color Picker widget (Settings ▸ Widgets ▸ Manage ▸ Color Picker).
 import SwiftUI
 
 struct ColorPickerWidgetSettingsView: View {

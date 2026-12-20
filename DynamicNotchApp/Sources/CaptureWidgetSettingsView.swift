@@ -1,4 +1,4 @@
-// Settings of the Capture widget (Settings ▸ Nook ▸ Widgets ▸ Capture).
+// Settings of the Capture widget (Settings ▸ Widgets ▸ Manage ▸ Capture).
 import SwiftUI
 
 struct CaptureWidgetSettingsView: View {
