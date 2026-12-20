@@ -2,11 +2,11 @@
 // (declared at the end of this file; pattern: SettingsUI/SettingsDecoding.swift).
 import Foundation
 
-/// Where a screenshot / recording goes.
+/// Where a screenshot / recording goes. Raw values are stored (`captureWidgetSettings`).
 enum CaptureDestination: String, Codable, CaseIterable, Hashable, Identifiable {
     case desktop
     case clipboard
-    case tray
+    case tray = "tray"
 
     var id: String { rawValue }
 
