@@ -18,7 +18,7 @@ struct GestureControlSettings: Preferences, Codable, Equatable, Hashable {
     /// Share of the notch's width and height, centred, that opens it on hover; 100 is the whole notch.
     var hoverTriggerPercent: Int = 50
 
-    static let hoverTriggerPercentChoices = [100, 75, 50, 33]
+    static let hoverTriggerPercentChoices = [33, 50, 75, 100]
     var hoverTriggerScale: CGFloat { CGFloat(min(100, max(0, hoverTriggerPercent))) / 100 }
 
     // Preferences requires init(); defaults are the property initialisers

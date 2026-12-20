@@ -136,11 +136,40 @@ struct NotchHoverOpenGateTests {
         #expect(GestureControlSettings.hoverOpenDelayChoices.last == 1000)
         #expect(old.hoverTriggerPercent == 50)
         #expect(old.hoverTriggerScale == 0.5)
-        #expect(GestureControlSettings.hoverTriggerPercentChoices == [100, 75, 50, 33])
+        #expect(GestureControlSettings.hoverTriggerPercentChoices == [33, 50, 75, 100])
         var s = GestureControlSettings()
         s.hoverOpenDelayMilliseconds = 500
         s.hoverTriggerPercent = 75
         let roundTrip = try JSONDecoder().decode(GestureControlSettings.self, from: JSONEncoder().encode(s))
         #expect(roundTrip == s)
+    }
+}
+
+@Suite("Settings stepped slider")
+struct SettingsStepSliderIndexTests {
+    @Test("A stored choice maps to its own index")
+    func exactChoices() {
+        let choices = GestureControlSettings.hoverTriggerPercentChoices
+        for (index, value) in choices.enumerated() {
+            #expect(choices.settingsNearestIndex(to: value) == index)
+        }
+    }
+
+    @Test("A value outside the choices maps to the nearest one, the first on a tie")
+    func nearest() {
+        let delays = GestureControlSettings.hoverOpenDelayChoices
+        #expect(delays.settingsNearestIndex(to: 120) == 1)
+        #expect(delays.settingsNearestIndex(to: 125) == 1)
+        #expect(delays.settingsNearestIndex(to: -50) == 0)
+        #expect(delays.settingsNearestIndex(to: 5000) == delays.count - 1)
+        #expect(GestureControlSettings.hoverTriggerPercentChoices.settingsNearestIndex(to: 40) == 0)
+        #expect(GestureControlSettings.hoverTriggerPercentChoices.settingsNearestIndex(to: 90) == 3)
+        #expect([Int]().settingsNearestIndex(to: 10) == 0)
+    }
+
+    @Test("Both hover sliders run from the smallest choice to the largest")
+    func order() {
+        #expect(GestureControlSettings.hoverTriggerPercentChoices == GestureControlSettings.hoverTriggerPercentChoices.sorted())
+        #expect(GestureControlSettings.hoverOpenDelayChoices == GestureControlSettings.hoverOpenDelayChoices.sorted())
     }
 }

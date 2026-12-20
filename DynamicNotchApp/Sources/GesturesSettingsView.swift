@@ -13,12 +13,12 @@ struct GesturesSettingsView: View {
                 Toggle("Invert media gestures", isOn: $settings.invertMediaGestures)
             }
             Section {
-                SettingsChoicePicker("Open after hovering for", selection: $settings.hoverOpenDelayMilliseconds,
-                                     choices: GestureControlSettings.hoverOpenDelayChoices) { ms in
+                SettingsStepSlider("Open after hovering for", selection: $settings.hoverOpenDelayMilliseconds,
+                                   choices: GestureControlSettings.hoverOpenDelayChoices) { ms in
                     ms == 0 ? Text("Instant") : Text("\(ms) ms")
                 }
-                SettingsChoicePicker("Hover area", selection: $settings.hoverTriggerPercent,
-                                     choices: GestureControlSettings.hoverTriggerPercentChoices) { pct in
+                SettingsStepSlider("Hover area", selection: $settings.hoverTriggerPercent,
+                                   choices: GestureControlSettings.hoverTriggerPercentChoices) { pct in
                     pct >= 100 ? Text("Whole notch") : Text("\(pct)% of the notch")
                 }
             } footer: {

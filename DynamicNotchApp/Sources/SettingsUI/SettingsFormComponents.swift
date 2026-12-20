@@ -1,7 +1,7 @@
 // Shared building blocks of the settings panes (Settings ▸ every tab, Settings ▸ Widgets ▸ Manage ▸ …),
 // so every pane has the same Apple-native look: a grouped `Form` that scrolls inside the fixed
 // 760 × 640 tab (`SettingsRootView.contentSize`), caption footnotes, section headers with trailing
-// buttons, choice pickers that keep a hand-edited stored value selectable, app and item rows.
+// buttons, choice pickers that keep a hand-edited stored value selectable, stepped sliders, app and item rows.
 //
 // Permission rows are in PermissionStatusRow.swift, the data attribution section in
 // SettingsAttributionSection.swift.
@@ -85,6 +85,51 @@ struct SettingsChoicePicker<Value: Hashable & Comparable>: View {
         Picker(title, selection: $selection) {
             ForEach(choices.settingsChoices(including: selection), id: \.self) { value in
                 label(value).tag(value)
+            }
+        }
+    }
+}
+
+extension Array where Element == Int {
+    /// Index of the choice closest to `value` (the first on a tie), so a stored value outside the
+    /// choices still places a stepped slider; 0 when there are no choices.
+    func settingsNearestIndex(to value: Int) -> Int {
+        indices.min { Swift.abs(Double(self[$0]) - Double(value)) < Swift.abs(Double(self[$1]) - Double(value)) } ?? 0
+    }
+}
+
+/// A stepped slider over fixed `choices` (in slider order, left to right): it snaps to each choice
+/// and shows the stored value under the title. `label` gives the text of one choice.
+struct SettingsStepSlider: View {
+    private let title: LocalizedStringKey
+    @Binding private var selection: Int
+    private let choices: [Int]
+    private let label: (Int) -> Text
+
+    init(_ title: LocalizedStringKey, selection: Binding<Int>, choices: [Int],
+         label: @escaping (Int) -> Text) {
+        self.title = title
+        self._selection = selection
+        self.choices = choices
+        self.label = label
+    }
+
+    private var index: Binding<Double> {
+        Binding(
+            get: { Double(choices.settingsNearestIndex(to: selection)) },
+            set: { newValue in
+                guard !choices.isEmpty else { return }
+                let value = choices[Swift.min(Swift.max(Int(newValue.rounded()), 0), choices.count - 1)]
+                if value != selection { selection = value }
+            }
+        )
+    }
+
+    var body: some View {
+        Slider(value: index, in: 0...Double(Swift.max(choices.count - 1, 0)), step: 1) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                label(selection).settingsFootnote()
             }
         }
     }
