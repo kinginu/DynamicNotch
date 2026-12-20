@@ -26,10 +26,10 @@ excluded from the harness target.
 
 | File | What it is |
 |---|---|
-| `FanControlWidgetView.swift` | The Fan Control Nook widget: fans, the profile list, the selected profile's curve |
-| `FanControlWidgetSettingsView.swift` | Its options in Settings ▸ Widgets |
-| `FanControlTemperatureWidgetView.swift` | The Temperature Nook widget (CPU / GPU / SSD history, `FanControlTemperatureChart`) |
-| `FanControlTemperatureWidgetSettingsView.swift` | Its options in Settings ▸ Widgets |
+| `FanControlWidgetView.swift` | The Fan Control widget: fans, the profile list, the selected profile's curve |
+| `FanControlWidgetSettingsView.swift` | Its options in Settings ▸ Widgets ▸ Manage |
+| `FanControlTemperatureWidgetView.swift` | The Temperature widget (CPU / GPU / SSD history, `FanControlTemperatureChart`) |
+| `FanControlTemperatureWidgetSettingsView.swift` | Its options in Settings ▸ Widgets ▸ Manage |
 | `FanControlLiveActivity.swift` | `FanControlAlertView`, the closed-notch fan alert |
 | `FanControlNookHooks.swift` | `FanControlNookVisibility` (pause polling while the Nook is hidden) and `FanControlWidgetPresence` |
 | `FanControlHelperInstallerAction.swift` | Sets `FanControlHostActions.installHelper` / `.uninstallHelper` to run the bundled `install.sh` / `uninstall.sh` as root (§6 "Helper installer") |
@@ -51,7 +51,7 @@ Each hook is marked in the code with a comment naming its letter, e.g.
 - **(b) `Support/NookWidgetGrid.swift`**: the widget → view switch returns
   `FanControlWidgetView()` / `FanControlTemperatureWidgetView()`, and the grid widths.
   **(b-2) `NotchView.swift`**: calls `FanControlNookVisibility.nookVisibilityChanged(isVisible:)`
-  when the Nook opens or closes, which pauses polling while it is hidden (if the user enabled
+  when the Widgets tab opens or closes, which pauses polling while it is hidden (if the user enabled
   that). The widgets' own appear / disappear is only a fallback.
 - **(c) `WidgetsSettingsTabView.swift`**: the per-widget settings views.
 - **(d) `SettingsRootView.swift`**: a "Fan Control" tab (`FanControlSettingsView`, 760×640 like

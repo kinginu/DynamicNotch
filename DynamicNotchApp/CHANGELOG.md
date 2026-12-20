@@ -4,6 +4,12 @@ All notable changes to the DynamicNotch app are documented here. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The Nook is now called **Widgets** and the Tray is now called **Files**, in the notch's top bar, Settings, the Live Activity, the drop target, the Capture destination and help texts. New SF Symbols: `square.grid.2x2.fill` for Widgets, `folder.fill` for Files (Settings panes `square.grid.2x2` and `folder`; drop and add actions `folder.badge.plus`).
+- The widget list sub-tab of Settings ▸ Widgets is now called **Manage** (Settings ▸ Widgets ▸ Manage).
+- Stored settings, the `dynamicnotch://` URL scheme, Shortcuts actions and `dnctl` are unaffected: they keep their existing identifiers.
+
 ### Fixed
 
 - Closed notch: wide (e.g. 16:9) media artwork is shown whole beside the notch instead of sliding under it.

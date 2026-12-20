@@ -5,6 +5,9 @@ DynamicNotch のアプリ本体（XcodeGen プロジェクト + Command Line Too
 （[`docs/fan-control-integration.md`](docs/fan-control-integration.md)）。経過は [`BUILD-LOG.md`](BUILD-LOG.md)。
 このアプリは独自実装です。
 
+UI 上の名前はノッチのウィジェットページが **Widgets**、ファイル置き場が **Files**（2026-12 に Nook / Tray から改名）。
+型名・ファイル名・保存キー・URL・`dnctl`・DebugHooks のコマンドは互換のため `Nook` / `Tray`（`nook` / `tray`）のまま。
+
 > **License**: MIT ([`../LICENSE`](../LICENSE); dependencies in [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)).
 
 ## 構成
@@ -21,7 +24,7 @@ DynamicNotch のアプリ本体（XcodeGen プロジェクト + Command Line Too
 | `App/DynamicNotchApp.swift` | `@main`。Xcode ターゲットのみがコンパイルする |
 | `Sources/WindowsManager.swift` 末尾 | ノッチウィンドウ（`updateWindows` → `setupDisplayKitForScreen` → `DisplayKit.dynamicnotchWindow: BetterWindow`） |
 | `Sources/NookModelContainer.swift`, `Sources/SettingsWindowOpener.swift`, `Sources/NSScreen+Notch.swift` | 起動配線（2026-10-21 に分割）: SwiftData コンテナ `NookModelContainer`（`Application Support/<bundle id>/Nook.store`）、設定ウィンドウを開く `SettingsWindowOpener`（ペイン一覧と固定サイズは `SettingsRootView`）、`NSScreen.hardwareNotchSize` |
-| `Sources/Support/NookWidgetGrid.swift` | Nook のウィジェット行（`NookWidget` → View の振り分け。50 pt グリッド、区切り線、横スクロール。FanControl の `fanControl` / `temperature`（2026-10-20）を含む）。F9: ページ（`NookSettings.pages`、2 本指スワイプ・←/→・ドット）と長押しドラッグでの並べ替え・ページ間移動（`NookWidgetPager.swift`、純モデル `NookWidgetPagesModel.swift`、DEBUG `DebugHooks-WidgetPages.swift`） |
+| `Sources/Support/NookWidgetGrid.swift` | Widgets タブのウィジェット行（`NookWidget` → View の振り分け。50 pt グリッド、区切り線、横スクロール。FanControl の `fanControl` / `temperature`（2026-10-20）を含む）。F9: ページ（`NookSettings.pages`、2 本指スワイプ・←/→・ドット）と長押しドラッグでの並べ替え・ページ間移動（`NookWidgetPager.swift`、純モデル `NookWidgetPagesModel.swift`、DEBUG `DebugHooks-WidgetPages.swift`） |
 | `Sources/Batter{yDevicesManager,iesWidget*}.swift` | Batteries ウィジェット（`NookWidget.batteries`、tag 12。この Mac・Magic アクセサリ・AirPods・BLE 機器の電池。公開 API のみ: IOPS / IOKit レジストリ / `system_profiler` / CoreBluetooth 電池サービス。BUILD-LOG 2026-10-20） |
 | `Sources/Usage{Accounting,Store,Tracker,Widget*}.swift` | Usage ウィジェット（`NookWidget.usage`、tag 28。自前収集のスクリーンタイム風統計: 前面アプリの時間・無操作の除外・スリープ/ロック・ピックアップ。既定 OFF、SwiftData `Usage.store`、90 日保持。集計は純粋型 `UsageAccountant`、テスト `Tests/DynamicNotchAppTests/UsageAccountingTests.swift`。BUILD-LOG 2026-10-20） |
 | `Sources/LiveActivities/` | 閉じたノッチのライブアクティビティ（2026-10-21 に 1 ファイルから分割）: `LiveActivity` と `LiveActivityDescriptor`（id・優先度・幅・設定ゲートを 1 か所に）、`LiveActivityCenter`、`ClosedNotchActivitiesView`（カメラ左右の行）、電池/カレンダー/タイマーの各 Activity |
@@ -187,8 +190,8 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
   `LiveActivitiesStartup.start()`、`NookTimersStore.shared`、
   設定ウィンドウ（ノッチ窓の高さ 360 pt・幅は可変、レベル `mainMenu + 3`）。
 - **設定ウィンドウ**（2026-10-20 に sindresorhus/Settings から SwiftUI 標準へ移行）: `App/DynamicNotchApp.swift` の `Settings { SettingsRootView() }` シーン。
-  `Sources/SettingsRootView.swift` の `TabView`（`.tabItem { Label(…, systemImage:) }` でツールバー型タブ）、タブ順 General / Nook（General・Widgets・Drop Area の
-  サブタブ）/ Live Activities / Tray / Liquid Glass / Gestures / Fan Control / About（License ペインは削除）。全タブを同じ固定サイズ 760×640 pt
+  `Sources/SettingsRootView.swift` の `TabView`（`.tabItem { Label(…, systemImage:) }` でツールバー型タブ）、タブ順 General / Widgets（General・Manage・Drop Area の
+  サブタブ）/ Live Activities / Files / Liquid Glass / Gestures / Fan Control / About（License ペインは削除）。全タブを同じ固定サイズ 760×640 pt
   （`SettingsRootView.contentSize`、`.frame(alignment: .top)`）で包むのでタブ切替で窓サイズが変わらない。各ペインは `Form` + `.formStyle(.grouped)`。
   選択中のタブは `SettingsNavigation.shared.pane`（`AppSettings.PaneIdentifier`、UserDefaults `settingsSelectedPane` に保存）。
   AppKit 側（ステータスメニュー「Open Settings」、ノッチの「Open Settings」ボタン、DebugHooks `settings:<paneId>`）は
@@ -250,8 +253,8 @@ DEBUG の `widgetgallery:<dir>`（`Support/WidgetGallery-Debug.swift`、先に `
 
 - **CLT ハーネスでは `swift build` がエラー 0**、**Xcode ビルドも成功**し、アドホック署名の Debug ビルドが起動する。
 - **機能（2026-10-20、N1 パス）**: 全ウィジェット（Calendar / Media Player / Shortcuts / Mirror / Notes / Quick Apps / To-dos /
-  Timer / Fan Control）の選択（設定 ▸ Nook ▸ Widgets）と表示、上段のタブ（Nook / Tray）と設定ボタン、閉じたノッチのライブアクティビティ（メディア、
-  電池、カレンダー、タイマー終了、トレイ、ファン警告）、MediaRemoteAdapter による再生中情報と操作、ファイルトレイとノッチへのドロップ（AirDrop 含む）。
+  Timer / Fan Control）の選択（設定 ▸ Widgets ▸ Manage）と表示、上段のタブ（Widgets / Files）と設定ボタン、閉じたノッチのライブアクティビティ（メディア、
+  電池、カレンダー、タイマー終了、Files、ファン警告）、MediaRemoteAdapter による再生中情報と操作、Files とノッチへのドロップ（AirDrop 含む）。
   詳細は BUILD-LOG「ノッチウィンドウ」。
 - 未実装: アップデート通知のライブアクティビティ（アイコンのみ）、オーディオのスペクトログラム（棒で代用）、パイプライン。
   `X.defaultValue` は `X()` で、`RootView` が環境に配る設定値はユーザー設定を反映しない（ウィジェット・FanControl は

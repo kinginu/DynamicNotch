@@ -28,12 +28,12 @@ names ignore case.
 | `dynamicnotch://fan/auto` | Hands the fans back to the SMC: `FanControlManager.restoreDefaultControl()`, the same call as Settings ▸ Fan Control ▸ Return to Automatic. Always runs, also when Automatic is already selected | Fan Control turned on |
 | `dynamicnotch://timer/start?minutes=25&label=Tea` | Starts a timer. Takes `hours=`, `minutes=` and `seconds=` (they add up; fractions allowed) or `timer/start/<minutes>`. 1 s to 23:59:59 after rounding to whole seconds; the range is checked before the value becomes an `Int`, so huge values such as `minutes=1e300` are an error, not a crash. Label: at most 100 characters | — |
 | `dynamicnotch://timer/stop[?label=Tea]` | Cancels every timer, or only the ones with this label. Also silences their alerts | — |
-| `dynamicnotch://notch/open`, `notch/close` | Opens the Nook on the notch under the pointer (else the main screen's), or closes every notch | — |
-| `dynamicnotch://widget/<id>/show` | Switches the Nook to the page that holds the widget (`NookWidgetPager.show(page:)`, not animated) and opens it. `<id>` is a `NookWidget` raw value or name: `keepAwake` / `keep-awake` / `Keep%20Awake`, `pomodoro` / `focus`, `mirror` / `camera`, `fan`, and so on | The widget is in the Nook |
-| `dynamicnotch://capture/area`, `window`, `screen` | Takes a screenshot, same as the Capture widget's buttons. Uses its destination and delay settings | Settings ▸ Nook ▸ Widgets ▸ Capture ▸ Allow automation to take screenshots (off by default); no capture already running |
-| `dynamicnotch://keepawake/on[?duration=15m\|1h\|2h\|indefinite]` | Starts Keep Awake. Without `duration` it uses the last duration; if Keep Awake is already on, the session keeps running | The Keep Awake widget is in the Nook |
-| `dynamicnotch://keepawake/off`, `keepawake/toggle` | Stops or toggles Keep Awake | The Keep Awake widget is in the Nook |
-| `dynamicnotch://pomodoro/start`, `pause`, `skip` | Starts or resumes, pauses, or skips to the next phase. Alias: `focus/…`; `resume` means `start` | The Focus widget is in the Nook |
+| `dynamicnotch://notch/open`, `notch/close` | Opens the Widgets tab on the notch under the pointer (else the main screen's), or closes every notch | — |
+| `dynamicnotch://widget/<id>/show` | Switches the Widgets tab to the page that holds the widget (`NookWidgetPager.show(page:)`, not animated) and opens it. `<id>` is a `NookWidget` raw value or name: `keepAwake` / `keep-awake` / `Keep%20Awake`, `pomodoro` / `focus`, `mirror` / `camera`, `fan`, and so on | The widget is in the Widgets tab |
+| `dynamicnotch://capture/area`, `window`, `screen` | Takes a screenshot, same as the Capture widget's buttons. Uses its destination and delay settings | Settings ▸ Widgets ▸ Manage ▸ Capture ▸ Allow automation to take screenshots (off by default); no capture already running |
+| `dynamicnotch://keepawake/on[?duration=15m\|1h\|2h\|indefinite]` | Starts Keep Awake. Without `duration` it uses the last duration; if Keep Awake is already on, the session keeps running | The Keep Awake widget is in the Widgets tab |
+| `dynamicnotch://keepawake/off`, `keepawake/toggle` | Stops or toggles Keep Awake | The Keep Awake widget is in the Widgets tab |
+| `dynamicnotch://pomodoro/start`, `pause`, `skip` | Starts or resumes, pauses, or skips to the next phase. Alias: `focus/…`; `resume` means `start` | The Focus widget is in the Widgets tab |
 
 ### Rules
 
@@ -56,11 +56,11 @@ names ignore case.
   `quiet` still means Constant Quiet (`FanProfileReference.aliasFallback`).
 - **URL captures need the user's opt-in.** Any process can open a `dynamicnotch://` URL, so
   `capture/…` from a URL (and therefore from `dnctl`) is refused with "Screenshots from URLs are
-  off" unless Settings ▸ Nook ▸ Widgets ▸ Capture ▸ Allow automation to take screenshots is on
+  off" unless Settings ▸ Widgets ▸ Manage ▸ Capture ▸ Allow automation to take screenshots is on
   (`automationAllowsCaptures`, default off). The router applies this to `AutomationSource.url`
   only. App Intents run with `.intent`: they are the user's own Shortcuts, and an intent that
   captures must ask first with `requestConfirmation` (no capture intent exists yet).
-- **Keep Awake and Focus need their widget in the Nook.** Their managers end a session when the
+- **Keep Awake and Focus need their widget in the Widgets tab.** Their managers end a session when the
   widget is removed, because the widget is the only place with all their controls. The router
   keeps that rule.
 - **`widget/<id>/show` shows the widget's page.** With widget pages, the pager is switched to the
