@@ -2,7 +2,7 @@
 
 The Audio widget shows a listening-mode control (Off / Transparency / Adaptive / Noise Cancellation)
 below the output list when AirPods with listening modes are the current output. Settings ▸ Widgets ▸
-Audio has the on/off toggle, the Accessibility permission row and a "Read Current Mode" button.
+Manage ▸ Audio has the on/off toggle, the Accessibility permission row and a "Read Current Mode" button.
 
 Code: `Sources/AirPodsNoiseControl.swift` (modes, model detection, Sound-menu parser, service),
 `Sources/AirPodsControlCenterDriver.swift` (Accessibility side), `Sources/AirPodsListeningModeViews.swift`
@@ -110,7 +110,7 @@ From the open-source tools above (not inspected on this Mac, see below):
 1. The UID format of the AirPods output (`AudioDevice.uid`) — needed for the product-id lookup.
 2. The Sound menu tree with the AirPods as output: identifiers, labels, whether the listening modes are
    inline or behind the disclosure triangle, which `AXWindows` entry is the menu.
-3. "Read Current Mode", then each segment, watching that the menu closes every time and the Nook stays open
+3. "Read Current Mode", then each segment, watching that the menu closes every time and the Widgets tab stays open
    (the menu takes key status for a moment).
 4. With Sound set to "Show When Active": whether the item is present while AirPods are the output.
 5. macOS 27: the menu-bar items reportedly move to `com.apple.MenuBarAgent`; the driver looks there too,

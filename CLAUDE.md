@@ -30,6 +30,8 @@ or launches the app. FanControl must stay at **zero warnings**.
   `Localization/en.lproj/Localizable.strings` is generated — never edit it by hand. Add keys to
   `Support/strings/<feature>.json` (Fan Control's labels: `fan-control.json`), then run `python3 -I Support/merge-strings.py` and `python3 -I Support/lint-strings.py` from
   `DynamicNotchApp/`.
+- **Names:** the UI calls the open notch's sections **Widgets** and **Files**; code, stored keys,
+  the URL scheme, App Intents, `dnctl` and DebugHooks keep `Nook` / `Tray` (`nook` / `tray`).
 - **Widgets:** a new widget gets the next free tag in `NookWidget` and must be registered in
   every registry: `NookWidget`, the grid / pager (`Sources/Support/NookWidgetGrid.swift`),
   `WidgetsSettingsTabView` and `DebugHooks`. Keep tags stable (they are persisted). Use system

@@ -3,7 +3,7 @@
 [![CI](https://github.com/kinginu/DynamicNotch/actions/workflows/ci.yml/badge.svg)](https://github.com/kinginu/DynamicNotch/actions/workflows/ci.yml)
 
 A notch companion app for Apple Silicon MacBooks: widgets and Live Activities in the notch, a
-file tray with AirDrop, media controls, a timer in the style of the iOS Dynamic Island, and fan
+Files shelf with AirDrop, media controls, a timer in the style of the iOS Dynamic Island, and fan
 control through the [FanControl](https://github.com/kinginu/FanControl) package. The app is an
 original implementation. Releases are ad-hoc signed (there is no Developer ID, so they are not
 notarized). Changes: [DynamicNotchApp/CHANGELOG.md](DynamicNotchApp/CHANGELOG.md).

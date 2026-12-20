@@ -109,8 +109,8 @@ Capabilities（両機同一、14 フラグメント）:
 - スライダー: 値は 0…1 にクランプ、`CoalescingRateLimiter` でディスプレイ × コントロールごとに「最新値のみ」・最小間隔
   DDC 100 ms／内蔵 30 ms。書込直後 1.5 秒はその項目を読取結果で上書きしない（モニターがしばらく旧値を返すため）。
 - 読取: DDC は設定の間隔（既定 30 秒）と画面構成変更・スリープ復帰 3 秒後。capabilities はディスプレイごと（`DisplayInfo.key`
-  = vendor-model-serial）に 1 回だけ読みキャッシュ。ウィジェットが Nook に無く表示中のビューも無ければ停止（Storage と同じ）。
-- ライフサイクル: `WidgetPresence`（`.displays`）。必要なとき（表示中のビューがある／Nook にある）だけ DDC タイマー・内蔵 2 秒タイマー・画面構成の監視を入れ、スリープ復帰 3 秒後に再読取（`onWake(after: 3)`）。
+  = vendor-model-serial）に 1 回だけ読みキャッシュ。ウィジェットが Widgets タブに無く表示中のビューも無ければ停止（Storage と同じ）。
+- ライフサイクル: `WidgetPresence`（`.displays`）。必要なとき（表示中のビューがある／Widgets タブにある）だけ DDC タイマー・内蔵 2 秒タイマー・画面構成の監視を入れ、スリープ復帰 3 秒後に再読取（`onWake(after: 3)`）。
 - 自動化: `DisplayControlCommand`（Codable、`init?(parsing:)`）。例 `brightness 60%`、`brightness +10% builtin`、
   `contrast 0.5 main`、`volume -5 external`、`brightness 40 id:3`、`brightness 70 name:DELL`。`perform(_:)` で実行。
   入力切替は受け付けない。現時点で URL スキーム／Shortcuts への配線は無い（型のみ）。
