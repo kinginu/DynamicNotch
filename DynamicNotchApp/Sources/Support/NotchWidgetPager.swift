@@ -1,15 +1,15 @@
 // F9 (widget pages): page state, drag-to-reorder state and the open notch's pointer / trackpad /
-// keyboard handling for the Nook widget grid (NookWidgetGrid.swift).
+// keyboard handling for the Nook widget grid (NotchWidgetGrid.swift).
 //
-// - `NookSettings.pages` binds the pure model (NookWidgetPagesModel.swift) to the stored settings:
+// - `WidgetsSettings.pages` binds the pure model (WidgetPagesModel.swift) to the stored settings:
 //   `widgets` stays the flat list of every widget, `widgetPages` the optional page split.
-// - `NookWidgetPager.shared` (one for all screens): the page shown in the open notch, the swipe
+// - `NotchWidgetPager.shared` (one for all screens): the page shown in the open notch, the swipe
 //   translation, and while a widget is dragged the working copy of the pages (`draftPages`, the
 //   live reflow; committed to the settings on drop). NotchView sizes the open notch from
 //   `visibleWidgets(_:)` (the current page, or the draft of it while dragging) and the window from
-//   `NookWidgetLayout.windowOpenWidth` (the widest page, so paging never shrinks the window under
+//   `NotchWidgetLayout.windowOpenWidth` (the widest page, so paging never shrinks the window under
 //   an animating notch). NotchViewModel keeps the notch open while `isInteracting`.
-// - `NookGridInteraction` (one per grid, i.e. per open notch window) owns an AppKit local event
+// - `WidgetsGridInteraction` (one per grid, i.e. per open notch window) owns an AppKit local event
 //   monitor for that window:
 //     * lift a widget, then drag to reorder (others reflow live), towards the notch's left / right
 //       edge to move it to the previous / next page (after `edgeDwell`), release to drop (a page
@@ -17,13 +17,13 @@
 //       Two ways to lift, neither of which touches presses on the widgets' controls:
 //         - ⌥-press anywhere on a widget lifts it at once (the widget never sees that press);
 //         - press and hold (`liftDelay`, moving less than `liftSlop`) on a lift handle: the
-//           widget's header label (`NookWidgetHeaderLabel` marks itself with
-//           `.nookWidgetLiftHandle()`; other non-interactive chrome can opt in the same way).
+//           widget's header label (`NotchWidgetHeaderLabel` marks itself with
+//           `.notchWidgetLiftHandle()`; other non-interactive chrome can opt in the same way).
 //           Only a press on a handle is held back; released or moved first, it is replayed and the
 //           widget gets a normal click / drag.
 //       Every other press reaches the widget immediately, exactly as without pages.
 //     * two-finger horizontal swipe on the trackpad pages (content follows the fingers, rubber band
-//       past the ends; an overflowing page scrolls first — by hand, `NookGridScroll`, since the
+//       past the ends; an overflowing page scrolls first — by hand, `WidgetsGridScroll`, since the
 //       grid lays the cells out itself — and pages only from its edge); a mouse's horizontal wheel
 //       (Shift-scroll) scrolls an overflowing page, else steps pages. A gesture's end is always
 //       handled (also mid-drag, or after the pointer left the window); a claimed swipe with no
@@ -36,34 +36,34 @@ import SwiftUI
 
 // MARK: - Settings binding
 
-extension NookSettings {
+extension WidgetsSettings {
     /// The widget pages (always at least one). Setting it updates `widgets` (flat, page order) and
     /// `widgetPages` (nil when there is a single page, i.e. stored exactly as before pages existed).
-    var pages: [[NookWidget]] {
-        get { NookPagesModel.pages(stored: widgetPages, flat: widgets) }
+    var pages: [[NotchWidget]] {
+        get { WidgetPagesModel.pages(stored: widgetPages, flat: widgets) }
         set {
-            let stored = NookPagesModel.storage(for: newValue)
+            let stored = WidgetPagesModel.storage(for: newValue)
             widgets = stored.flat
             widgetPages = stored.pages
         }
     }
 
     /// Settings "Add to Widgets": the widget goes to the end of the last page.
-    mutating func addWidget(_ widget: NookWidget) {
-        pages = NookPagesModel.adding(widget, to: pages)
+    mutating func addWidget(_ widget: NotchWidget) {
+        pages = WidgetPagesModel.adding(widget, to: pages)
     }
 
     /// Settings "Remove from Widgets": removed from its page too (re-adding puts it on the last page).
-    mutating func removeWidget(_ widget: NookWidget) {
-        pages = NookPagesModel.removing(widget, from: pages)
+    mutating func removeWidget(_ widget: NotchWidget) {
+        pages = WidgetPagesModel.removing(widget, from: pages)
     }
 }
 
-extension NookWidgetLayout {
+extension NotchWidgetLayout {
     /// Open width of the widest page: the notch window is fitted to this so that paging (which
     /// animates the notch between page widths) never shrinks the window under the notch.
-    static func windowOpenWidth(_ settings: NookSettings, maxWidth: CGFloat) -> CGFloat {
-        let pages = NookWidgetPager.shared.pages(settings)
+    static func windowOpenWidth(_ settings: WidgetsSettings, maxWidth: CGFloat) -> CGFloat {
+        let pages = NotchWidgetPager.shared.pages(settings)
         return pages.map { openWidth($0, separatorSpacing: settings.separatorSpacing, maxWidth: maxWidth) }.max()
             ?? openWidth([], separatorSpacing: settings.separatorSpacing, maxWidth: maxWidth)
     }
@@ -72,24 +72,24 @@ extension NookWidgetLayout {
 // MARK: - Shared page / drag state
 
 @Observable
-final class NookWidgetPager {
-    static let shared = NookWidgetPager()
+final class NotchWidgetPager {
+    static let shared = NotchWidgetPager()
 
     /// Page shown in the open notch (clamped to the pages on use).
     var currentPage = 0
     /// Interactive swipe translation of the page strip (content follows the fingers).
     var swipeOffset: CGFloat = 0
     /// While a widget is lifted: the pages with the live reorder applied (committed on drop).
-    var draftPages: [[NookWidget]]?
+    var draftPages: [[NotchWidget]]?
     /// The lifted widget.
-    var dragged: NookWidget?
+    var dragged: NotchWidget?
     /// Pointer in the owning grid's coordinate space, and where in the widget it was grabbed.
     var dragPoint: CGPoint = .zero
     var grabOffset: CGSize = .zero
     /// The grid (window) that owns the drag; other screens' grids show the reflow without the lift.
     @ObservationIgnored var dragOwner: ObjectIdentifier?
     /// The pages when the widget was lifted (pages the drag empties are removed on drop).
-    @ObservationIgnored private var liftPages: [[NookWidget]] = []
+    @ObservationIgnored private var liftPages: [[NotchWidget]] = []
     @ObservationIgnored var isSwiping = false
     /// Time of the last sample of the claimed swipe (a swipe whose end never arrives stops
     /// counting as interaction after `swipeTimeout`).
@@ -126,23 +126,23 @@ final class NookWidgetPager {
     }
 
     /// Pages to show: the drag's working copy, else the stored pages.
-    func pages(_ settings: NookSettings) -> [[NookWidget]] {
+    func pages(_ settings: WidgetsSettings) -> [[NotchWidget]] {
         draftPages ?? settings.pages
     }
 
     func pageIndex(count: Int) -> Int {
-        NookPagesModel.clampPage(currentPage, count: count)
+        WidgetPagesModel.clampPage(currentPage, count: count)
     }
 
     /// Widgets of the page the open notch shows (NotchView sizes the open notch from these).
-    func visibleWidgets(_ settings: NookSettings) -> [NookWidget] {
+    func visibleWidgets(_ settings: WidgetsSettings) -> [NotchWidget] {
         let pages = pages(settings)
         return pages[pageIndex(count: pages.count)]
     }
 
     /// Show page `page` (animated like iOS: the strip slides, the notch resizes to the page).
     func show(page: Int, count: Int, animated: Bool = true) {
-        let target = NookPagesModel.clampPage(page, count: count)
+        let target = WidgetPagesModel.clampPage(page, count: count)
         let from = pageIndex(count: count)
         settle()
         if animated {
@@ -192,7 +192,7 @@ final class NookWidgetPager {
 
     // MARK: Drag
 
-    func beginDrag(_ widget: NookWidget, pages: [[NookWidget]], point: CGPoint, grab: CGSize, owner: ObjectIdentifier) {
+    func beginDrag(_ widget: NotchWidget, pages: [[NotchWidget]], point: CGPoint, grab: CGSize, owner: ObjectIdentifier) {
         dragOwner = owner
         grabOffset = grab
         dragPoint = point
@@ -209,12 +209,12 @@ final class NookWidgetPager {
         withAnimation(Self.reflowAnimation) {
             if commit, let draft {
                 // a page the drag emptied goes away (pages that were already empty stay)
-                let pruned = NookPagesModel.pruningPagesEmptied(from: liftPages, to: draft, current: currentPage)
+                let pruned = WidgetPagesModel.pruningPagesEmptied(from: liftPages, to: draft, current: currentPage)
                 currentPage = pruned.current
-                var settings = SettingsStore[.nookSettings]
+                var settings = SettingsStore[.widgetsSettings]
                 if settings.pages != pruned.pages {
                     settings.pages = pruned.pages
-                    SettingsStore[.nookSettings] = settings
+                    SettingsStore[.widgetsSettings] = settings
                 }
             }
             draftPages = nil
@@ -229,8 +229,8 @@ final class NookWidgetPager {
 /// Where the pages and widget cells of the Nook grid are, computed from the model (the same numbers
 /// the grid lays out with), so hit testing and the drag's slot search never depend on measuring
 /// views mid-animation.
-struct NookGridGeometry {
-    var pages: [[NookWidget]]
+struct WidgetsGridGeometry {
+    var pages: [[NotchWidget]]
     var current: Int
     /// Width of the grid (the open notch's width = the current page's open width).
     var containerWidth: CGFloat
@@ -241,12 +241,12 @@ struct NookGridGeometry {
     var swipeOffset: CGFloat = 0
 
     var isPaged: Bool { pages.count > 1 }
-    var gap: CGFloat { NookWidgetLayout.separatorWidth(separatorSpacing) }
+    var gap: CGFloat { NotchWidgetLayout.separatorWidth(separatorSpacing) }
 
     func pageWidth(_ p: Int) -> CGFloat {
         guard isPaged else { return containerWidth }
         if p == current { return containerWidth }
-        return NookWidgetLayout.openWidth(pages[p], separatorSpacing: separatorSpacing, maxWidth: maxOpenWidth)
+        return NotchWidgetLayout.openWidth(pages[p], separatorSpacing: separatorSpacing, maxWidth: maxOpenWidth)
     }
 
     var pageWidths: [CGFloat] { pages.indices.map(pageWidth) }
@@ -255,11 +255,11 @@ struct NookGridGeometry {
     func pageX(_ p: Int) -> CGFloat {
         guard isPaged else { return 0 }
         let w = pageWidths
-        return NookPagesModel.pageOffset(widths: w, current: p) - NookPagesModel.pageOffset(widths: w, current: current) + swipeOffset
+        return WidgetPagesModel.pageOffset(widths: w, current: p) - WidgetPagesModel.pageOffset(widths: w, current: current) + swipeOffset
     }
 
     func rowWidth(_ p: Int) -> CGFloat {
-        NookWidgetLayout.rowWidth(pages[p], separatorSpacing: separatorSpacing)
+        NotchWidgetLayout.rowWidth(pages[p], separatorSpacing: separatorSpacing)
     }
 
     func overflows(_ p: Int) -> Bool {
@@ -285,23 +285,23 @@ struct NookGridGeometry {
 
     /// Leading x of page `p`'s first cell, relative to the page.
     func rowStart(_ p: Int) -> CGFloat {
-        if overflows(p) { return NookWidgetLayout.horizontalPadding - scroll(p) }
-        return (pageWidth(p) - rowWidth(p)) / 2 + NookWidgetLayout.horizontalPadding
+        if overflows(p) { return NotchWidgetLayout.horizontalPadding - scroll(p) }
+        return (pageWidth(p) - rowWidth(p)) / 2 + NotchWidgetLayout.horizontalPadding
     }
 
     func cellFrame(page p: Int, index i: Int) -> CGRect {
-        let widths = pages[p].map(NookWidgetLayout.width(of:))
-        let x = NookPagesModel.cellOrigins(widths: widths, gap: gap)[i]
-        return CGRect(x: pageX(p) + rowStart(p) + x, y: NookWidgetLayout.topPadding,
-                      width: widths[i], height: NookWidgetLayout.cellHeight)
+        let widths = pages[p].map(NotchWidgetLayout.width(of:))
+        let x = WidgetPagesModel.cellOrigins(widths: widths, gap: gap)[i]
+        return CGRect(x: pageX(p) + rowStart(p) + x, y: NotchWidgetLayout.topPadding,
+                      width: widths[i], height: NotchWidgetLayout.cellHeight)
     }
 
-    func frame(of widget: NookWidget) -> CGRect? {
-        NookPagesModel.location(of: widget, in: pages).map { cellFrame(page: $0.page, index: $0.index) }
+    func frame(of widget: NotchWidget) -> CGRect? {
+        WidgetPagesModel.location(of: widget, in: pages).map { cellFrame(page: $0.page, index: $0.index) }
     }
 
     /// The widget cell of the current page under `point` (only what is visible in the grid).
-    func hit(_ point: CGPoint) -> (widget: NookWidget, frame: CGRect)? {
+    func hit(_ point: CGPoint) -> (widget: NotchWidget, frame: CGRect)? {
         guard point.x >= 0, point.x <= containerWidth, pages.indices.contains(current) else { return nil }
         for i in pages[current].indices {
             let f = cellFrame(page: current, index: i)
@@ -311,29 +311,29 @@ struct NookGridGeometry {
     }
 
     /// Slot on page `p` for the dragged widget whose leading edge is at `leadingX` (grid space).
-    func insertionIndex(page p: Int, dragged: NookWidget, leadingX: CGFloat) -> Int {
-        let others = pages[p].filter { $0 != dragged }.map(NookWidgetLayout.width(of:))
-        let w = NookWidgetLayout.width(of: dragged)
+    func insertionIndex(page p: Int, dragged: NotchWidget, leadingX: CGFloat) -> Int {
+        let others = pages[p].filter { $0 != dragged }.map(NotchWidgetLayout.width(of:))
+        let w = NotchWidgetLayout.width(of: dragged)
         // the row with the dragged widget included (its width does not depend on the slot)
         var withDragged = pages[p].filter { $0 != dragged }
         withDragged.append(dragged)
         var probe = self
         probe.pages[p] = withDragged
         let start = probe.pageX(p) + probe.rowStart(p)
-        return NookPagesModel.insertionIndex(centerX: leadingX + w / 2 - start, draggedWidth: w, others: others, gap: gap)
+        return WidgetPagesModel.insertionIndex(centerX: leadingX + w / 2 - start, draggedWidth: w, others: others, gap: gap)
     }
 }
 
 // MARK: - Per-window interaction (event monitor)
 
 /// Scroll offsets of the overflowing pages of one grid (observed by the grid view; the pages are
-/// laid out by hand, so they scroll by hand too: `NookGridInteraction.scrollWheel`).
+/// laid out by hand, so they scroll by hand too: `WidgetsGridInteraction.scrollWheel`).
 @Observable
-final class NookGridScroll {
+final class WidgetsGridScroll {
     var offsets: [Int: CGFloat] = [:]
 }
 
-final class NookGridInteraction {
+final class WidgetsGridInteraction {
     static let liftDelay: TimeInterval = 0.45
     static let liftSlop: CGFloat = 4
     static let edgeZone: CGFloat = 28
@@ -344,12 +344,12 @@ final class NookGridInteraction {
     var gridFrame: CGRect = .zero
     var containerWidth: CGFloat = 0
     var maxOpenWidth: CGFloat = 820
-    let scroll = NookGridScroll()
+    let scroll = WidgetsGridScroll()
     var scrollOffsets: [Int: CGFloat] { scroll.offsets }
-    /// Lift handles of each widget, in the widget cell's coordinates (`.nookWidgetLiftHandle()`).
-    var liftHandles: [NookWidget: [CGRect]] = [:]
+    /// Lift handles of each widget, in the widget cell's coordinates (`.notchWidgetLiftHandle()`).
+    var liftHandles: [NotchWidget: [CGRect]] = [:]
 
-    private var pager: NookWidgetPager { .shared }
+    private var pager: NotchWidgetPager { .shared }
     private var monitor: Any?
 
     // hold → lift
@@ -404,12 +404,12 @@ final class NookGridInteraction {
 
     // MARK: Model
 
-    private var settings: NookSettings { SettingsStore[.nookSettings] }
+    private var settings: WidgetsSettings { SettingsStore[.widgetsSettings] }
 
-    func geometry() -> NookGridGeometry {
+    func geometry() -> WidgetsGridGeometry {
         let s = settings
         let pages = pager.pages(s)
-        return NookGridGeometry(pages: pages, current: pager.pageIndex(count: pages.count), containerWidth: containerWidth,
+        return WidgetsGridGeometry(pages: pages, current: pager.pageIndex(count: pages.count), containerWidth: containerWidth,
                                 maxOpenWidth: maxOpenWidth, separatorSpacing: s.separatorSpacing,
                                 scrollOffsets: scrollOffsets, swipeOffset: pager.swipeOffset)
     }
@@ -543,18 +543,18 @@ final class NookGridInteraction {
         guard let widget = pager.dragged, pager.dragOwner == id else { return }
         pager.dragPoint = point
         let g = geometry()
-        guard let from = NookPagesModel.location(of: widget, in: g.pages) else { return }
+        guard let from = WidgetPagesModel.location(of: widget, in: g.pages) else { return }
         let slot = g.insertionIndex(page: g.current, dragged: widget, leadingX: point.x - pager.grabOffset.width)
         if from.page != g.current || from.index != slot {
-            withAnimation(NookWidgetPager.reflowAnimation) {
-                pager.draftPages = NookPagesModel.move(widget, toPage: g.current, index: slot, in: g.pages)
+            withAnimation(NotchWidgetPager.reflowAnimation) {
+                pager.draftPages = WidgetPagesModel.move(widget, toPage: g.current, index: slot, in: g.pages)
             }
         }
         updateEdgeDwell(point, geometry: g)
     }
 
     /// Dwelling near the left / right edge while dragging flips to the previous / next page.
-    private func updateEdgeDwell(_ point: CGPoint, geometry g: NookGridGeometry) {
+    private func updateEdgeDwell(_ point: CGPoint, geometry g: WidgetsGridGeometry) {
         var side = 0
         if g.isPaged {
             if point.x < Self.edgeZone, g.current > 0 { side = -1 }
@@ -580,14 +580,14 @@ final class NookGridInteraction {
     private func flipPage() {
         guard let widget = pager.dragged, pager.dragOwner == id, edgeSide != 0 else { return }
         let g = geometry()
-        let target = NookPagesModel.clampPage(g.current + edgeSide, count: g.pages.count)
+        let target = WidgetPagesModel.clampPage(g.current + edgeSide, count: g.pages.count)
         guard target != g.current else { stopEdgeDwell(); return }
         // arrive at the near end of the new page (its end when moving back, its start when moving on)
         let others = g.pages[target].filter { $0 != widget }
         let index = edgeSide < 0 ? others.count : 0
-        withAnimation(NookWidgetPager.pageAnimation) {
+        withAnimation(NotchWidgetPager.pageAnimation) {
             pager.beginTransition(from: g.current, to: target, count: g.pages.count)
-            pager.draftPages = NookPagesModel.move(widget, toPage: target, index: index, in: g.pages)
+            pager.draftPages = WidgetPagesModel.move(widget, toPage: target, index: index, in: g.pages)
             pager.currentPage = target
             pager.swipeOffset = 0
         }
@@ -693,7 +693,7 @@ final class NookGridInteraction {
                 swipeVelocity = 0
                 lastSwipeTime = ProcessInfo.processInfo.systemUptime
                 pager.lastSwipeSample = lastSwipeTime
-                pager.swipeOffset = NookPagesModel.rubberBand(swipeTranslation, current: g.current, count: g.pages.count)
+                pager.swipeOffset = WidgetPagesModel.rubberBand(swipeTranslation, current: g.current, count: g.pages.count)
                 startSwipeWatchdog()
                 return true
             case .claimed:
@@ -703,7 +703,7 @@ final class NookGridInteraction {
                 lastSwipeTime = now
                 pager.lastSwipeSample = now
                 swipeTranslation += s.dx
-                pager.swipeOffset = NookPagesModel.rubberBand(swipeTranslation, current: g.current, count: g.pages.count)
+                pager.swipeOffset = WidgetPagesModel.rubberBand(swipeTranslation, current: g.current, count: g.pages.count)
                 return true
             case .scrolling:
                 scrollPage(g.current, by: -s.dx, geometry: g)
@@ -718,13 +718,13 @@ final class NookGridInteraction {
     /// Points a mouse wheel's line step scrolls an overflowing page.
     static let wheelLineWidth: CGFloat = 12
 
-    private func canScroll(_ p: Int, by delta: CGFloat, geometry g: NookGridGeometry) -> Bool {
+    private func canScroll(_ p: Int, by delta: CGFloat, geometry g: WidgetsGridGeometry) -> Bool {
         let hidden = g.hiddenContent(p)
         return delta > 0 ? hidden.trailing >= 1 : hidden.leading >= 1
     }
 
     /// Scrolls page `p` by `delta` points (clamped to its content).
-    private func scrollPage(_ p: Int, by delta: CGFloat, geometry g: NookGridGeometry) {
+    private func scrollPage(_ p: Int, by delta: CGFloat, geometry g: WidgetsGridGeometry) {
         guard g.pages.indices.contains(p) else { return }
         let next = min(max(g.scroll(p) + delta, 0), g.maxScroll(p))
         if next != scroll.offsets[p] { scroll.offsets[p] = next }
@@ -736,19 +736,19 @@ final class NookGridInteraction {
         guard case .claimed = swipe else { return }
         let g = geometry()
         let target = cancelled ? g.current
-            : NookPagesModel.swipeTarget(current: g.current, count: g.pages.count, translation: swipeTranslation,
+            : WidgetPagesModel.swipeTarget(current: g.current, count: g.pages.count, translation: swipeTranslation,
                                          velocity: swipeVelocity, pageWidth: containerWidth)
         pager.show(page: target, count: g.pages.count)
     }
 
     /// Backstop for a claimed swipe whose end another monitor consumed: once no sample arrived for
-    /// `NookWidgetPager.swipeTimeout`, it is cancelled (the strip settles back, the notch may close).
+    /// `NotchWidgetPager.swipeTimeout`, it is cancelled (the strip settles back, the notch may close).
     private func startSwipeWatchdog() {
         swipeWatchdog?.invalidate()
         let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
             guard let self else { return }
             guard case .claimed = self.swipe else { self.swipeWatchdog?.invalidate(); self.swipeWatchdog = nil; return }
-            if ProcessInfo.processInfo.systemUptime - self.lastSwipeTime >= NookWidgetPager.swipeTimeout {
+            if ProcessInfo.processInfo.systemUptime - self.lastSwipeTime >= NotchWidgetPager.swipeTimeout {
                 self.endSwipe(cancelled: true)
                 self.momentum = .none
             }
@@ -762,7 +762,7 @@ final class NookGridInteraction {
     }
 
     /// An overflowing page scrolls first: it pages only once scrolled to the edge being pulled.
-    private func pageMayTake(_ dx: CGFloat, geometry g: NookGridGeometry) -> Bool {
+    private func pageMayTake(_ dx: CGFloat, geometry g: WidgetsGridGeometry) -> Bool {
         guard g.overflows(g.current) else { return true }
         let hidden = g.hiddenContent(g.current)
         return dx > 0 ? hidden.leading < 1 : hidden.trailing < 1
@@ -794,7 +794,7 @@ final class NookGridInteraction {
 // MARK: - Lift handles
 
 /// Frames of the non-interactive parts of a widget that a press-and-hold lifts (header labels).
-struct NookWidgetLiftHandlesKey: PreferenceKey {
+struct NotchWidgetLiftHandlesKey: PreferenceKey {
     static let defaultValue: [Anchor<CGRect>] = []
     static func reduce(value: inout [Anchor<CGRect>], nextValue: () -> [Anchor<CGRect>]) {
         value.append(contentsOf: nextValue())
@@ -805,7 +805,7 @@ extension View {
     /// F9: marks this (non-interactive) view as a lift handle of the Nook widget it is in: press
     /// and hold on it lifts the widget for reordering. Do not put it on a control — a press on a
     /// handle reaches the view only when it is released or moved before `liftDelay`.
-    func nookWidgetLiftHandle() -> some View {
-        anchorPreference(key: NookWidgetLiftHandlesKey.self, value: .bounds) { [$0] }
+    func notchWidgetLiftHandle() -> some View {
+        anchorPreference(key: NotchWidgetLiftHandlesKey.self, value: .bounds) { [$0] }
     }
 }

@@ -1,8 +1,8 @@
 import Testing
 @testable import DynamicNotchApp
 
-@Suite("NookPages pruning") struct NookPagesPruningTests {
-    typealias M = NookPagesModel
+@Suite("NookPages pruning") struct WidgetPagesPruningTests {
+    typealias M = WidgetPagesModel
 
     @Test func removesOnlyPagesTheDragEmptied() {
         let before = [["a"], ["b", "c"], [], ["d"]]

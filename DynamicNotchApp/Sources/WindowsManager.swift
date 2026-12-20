@@ -116,7 +116,7 @@ class WindowsManager {
         // paused / un-paused: re-evaluate from the remaining screens
         if removedAny {
             MainActor.assumeIsolated {
-                FanControlNookVisibility.nookVisibilityChanged(isVisible: DynamicNotchState.anyScreen(in: .nook))
+                FanControlWidgetsVisibility.widgetsVisibilityChanged(isVisible: DynamicNotchState.anyScreen(in: .widgets))
             }
         }
         #endif
@@ -213,8 +213,8 @@ extension WindowsManager.DisplayKit {
 
     /// Open width for the current widget set on this screen.
     private func currentOpenWidth() -> CGFloat {
-        let settings = SettingsStore[.nookSettings]
-        return NookWidgetLayout.windowOpenWidth(settings, maxWidth: notchGeometry.maxOpenWidth) // F9: widest page
+        let settings = SettingsStore[.widgetsSettings]
+        return NotchWidgetLayout.windowOpenWidth(settings, maxWidth: notchGeometry.maxOpenWidth) // F9: widest page
     }
 
     @MainActor private func setupDynamicNotchWindowOnMain() {

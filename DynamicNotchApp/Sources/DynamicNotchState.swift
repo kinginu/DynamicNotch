@@ -230,7 +230,7 @@ class DynamicNotchState {
     // Switches the open notch to the Nook or the Tray (other modes are ignored): calls
     //   `willSelectTab`, remembers the choice as `preferredOpenMode`, then changes `mode`.
     func select(_ mode: NotchMode) {
-        guard mode == .nook || mode == .tray else {
+        guard mode == .widgets || mode == .files else {
             return
         }
 
@@ -261,8 +261,8 @@ class DynamicNotchState {
             return NotchMode(rawValue: raw) ?? .closed
         }
         set {
-            guard newValue == .nook || newValue == .tray else { return }
-            let raw: String = (newValue == .tray) ? "tray" : "nook"
+            guard newValue == .widgets || newValue == .files else { return }
+            let raw: String = (newValue == .files) ? "tray" : "nook"
             UserDefaults.standard.set(raw, forKey: "preferredOpenMode")
         }
     }
@@ -336,8 +336,8 @@ class DynamicNotchState {
 extension DynamicNotchState {
     enum NotchMode: String, Equatable, Hashable, CaseIterable {
         case closed = "closed"
-        case nook = "nook"
-        case tray = "tray"
+        case widgets = "nook"
+        case files = "tray"
         case dragging = "dragging"
     }
 }

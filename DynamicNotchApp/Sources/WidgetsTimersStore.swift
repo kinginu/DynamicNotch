@@ -1,4 +1,4 @@
-// NookTimersStore — the Timer widget's timers, modelled on the iOS Clock / Dynamic Island timer.
+// WidgetsTimersStore — the Timer widget's timers, modelled on the iOS Clock / Dynamic Island timer.
 //
 // App-lifetime store (`.shared`, created at launch) so timers keep running and ring while the notch
 // is closed. Running timers count down on a 0.5 s tick that only runs while a timer runs; a timer
@@ -6,7 +6,7 @@
 // `ringInterval` until Stop or the alert duration passes. Started durations are kept in Recents.
 //
 // Persistence (UserDefaults): the timers as a JSON snapshot under "nook_timers_snap" (also read by
-// NookTimerExpiryMonitor to fire exactly at the end) and the Recents under "nook_timers_recents".
+// WidgetsTimerExpiryMonitor to fire exactly at the end) and the Recents under "nook_timers_recents".
 //
 // State meanings: `.running` counting down (`expiresAt` set); `.idle` paused (`expiresAt` nil,
 // `remainingSeconds` kept); `.cancelled` / `.expired` ended.
@@ -19,8 +19,8 @@ private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", 
 
 @MainActor
 @Observable
-final class NookTimersStore {
-    static let shared = NookTimersStore()
+final class WidgetsTimersStore {
+    static let shared = WidgetsTimersStore()
 
     /// All timers, in creation order.
     private(set) var timers: [TimerEntry] = []
@@ -304,7 +304,7 @@ final class NookTimersStore {
 
     // MARK: - Persistence
 
-    /// Persisted form of a timer (key "nook_timers_snap"; NookTimerExpiryMonitor decodes it too).
+    /// Persisted form of a timer (key "nook_timers_snap"; WidgetsTimerExpiryMonitor decodes it too).
     private struct SnapshotEntry: Codable {
         let id: UUID
         let label: String

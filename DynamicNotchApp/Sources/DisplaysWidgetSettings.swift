@@ -19,7 +19,7 @@ struct DisplaysWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Has
     static let `default` = DisplaysWidgetSettings()
     static let refreshIntervalChoices = [15, 30, 60, 300]
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }   // width: DisplaysWidgetLayout (5 cells)
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }   // width: DisplaysWidgetLayout (5 cells)
 
     init() {}
 

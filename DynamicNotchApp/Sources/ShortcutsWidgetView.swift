@@ -18,53 +18,53 @@ import Observation
 //   runs) with the full name to its right in one line. Rows stack into a column of up to 5
 //   (36 pt rows in the 202 pt cell); further rows start a new column to the right and the widget
 //   grows by that column (`ShortcutsWidgetLayout.shared.preferredCells()`, read by
-//   `NookWidgetLayout.cells(of: .shortcuts)`). Column widths follow the longest name in the column
+//   `NotchWidgetLayout.cells(of: .shortcuts)`). Column widths follow the longest name in the column
 //   (134…220 pt), so names are only truncated when they are really long (tooltip has the full
 //   name). A small "+" row at the end of the last column opens the widget settings.
-//   The row/column machinery (`NookRowColumns*`) is shared with the Quick Apps widget.
+//   The row/column machinery (`WidgetsRowColumns*`) is shared with the Quick Apps widget.
 struct ShortcutsWidgetView: View {
     @StoredSetting(.shortcutsWidgetSelection) private var selection
 
     /// DEBUG snapshots: shown instead of the stored selection, with fixed run states.
     var previewNames: [String]? = nil
-    var previewStates: [String: NookShortcutRunState] = [:]
+    var previewStates: [String: WidgetsShortcutRunState] = [:]
 
     private var names: [String] { previewNames ?? selection }
 
     var body: some View {
         Group {
             if names.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "square.stack.3d.up",
                     title: String(localized: "No Shortcuts"),
                     actionTitle: String(localized: "Add Shortcut"),
-                    action: { NookSettingsNavigation.showWidgetSettings(.shortcuts) }
+                    action: { WidgetsSettingsNavigation.showWidgetSettings(.shortcuts) }
                 )
-                .padding(NookWidgetMetrics.padding)
+                .padding(NotchWidgetMetrics.padding)
             } else {
-                NookRowColumnsView(
+                WidgetsRowColumnsView(
                     items: names,
                     plan: ShortcutsWidgetLayout.plan(for: names),
                     addTitle: ShortcutsWidgetLayout.addTitle,
                     addHelp: Text("Choose Shortcuts…"),
-                    addAction: { NookSettingsNavigation.showWidgetSettings(.shortcuts) }
+                    addAction: { WidgetsSettingsNavigation.showWidgetSettings(.shortcuts) }
                 ) { name, showsText in
-                    NookShortcutButton(name: name, showsText: showsText,
+                    WidgetsShortcutButton(name: name, showsText: showsText,
                                        initialState: previewStates[name] ?? .idle)
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
         #if DEBUG
-        .onAppear { NookRowWidgetsDebug.install() }
+        .onAppear { RowWidgetsDebug.install() }
         #endif
     }
 }
 
 // MARK: - Intrinsic width
 
-/// Column plan of the Shortcuts widget for the grid: `NookWidgetLayout.cells(of: .shortcuts)` reads
+/// Column plan of the Shortcuts widget for the grid: `NotchWidgetLayout.cells(of: .shortcuts)` reads
 ///   `ShortcutsWidgetLayout.shared.preferredCells()` (like `MirrorWidgetLayout`), which tracks the
 ///   stored selection, so the widget grows by one column when a sixth / eleventh … shortcut is added.
 @Observable
@@ -93,8 +93,8 @@ final class ShortcutsWidgetLayout {
 
     private static func storedNames() -> [String] { SettingsStore[.shortcutsWidgetSelection] }
 
-    static func plan(for names: [String]) -> NookRowColumnsPlan {
-        NookRowColumnsPlan(names: names, showNames: true, addTitle: addTitle)
+    static func plan(for names: [String]) -> WidgetsRowColumnsPlan {
+        WidgetsRowColumnsPlan(names: names, showNames: true, addTitle: addTitle)
     }
 
     /// Widget width in 50 pt grid cells (fractional, like the Mirror widget). Reading it in a view
@@ -106,17 +106,17 @@ final class ShortcutsWidgetLayout {
 
 // MARK: - Shortcut row
 
-enum NookShortcutRunState { case idle, running, succeeded, failed }
+enum WidgetsShortcutRunState { case idle, running, succeeded, failed }
 
 /// One shortcut row: runs it on click and shows its state in the tile.
-private struct NookShortcutButton: View {
+private struct WidgetsShortcutButton: View {
     let name: String
     var showsText: Bool = true
 
-    @State private var state: NookShortcutRunState
+    @State private var state: WidgetsShortcutRunState
     @State private var hovering = false
 
-    init(name: String, showsText: Bool = true, initialState: NookShortcutRunState = .idle) {
+    init(name: String, showsText: Bool = true, initialState: WidgetsShortcutRunState = .idle) {
         self.name = name
         self.showsText = showsText
         _state = State(initialValue: initialState)
@@ -141,9 +141,9 @@ private struct NookShortcutButton: View {
                 }
             }
         } label: {
-            NookIconRow(hovering: hovering, showsText: showsText) {
+            WidgetsIconRow(hovering: hovering, showsText: showsText) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: NookRowColumnsMetrics.iconCornerRadius, style: .continuous)
+                    RoundedRectangle(cornerRadius: WidgetsRowColumnsMetrics.iconCornerRadius, style: .continuous)
                         .fill(tint.gradient)
                     Group {
                         switch state {
@@ -180,11 +180,11 @@ private struct NookShortcutButton: View {
 /// DEBUG: `rowwidgets:<dir>` (DebugHooks notification; the listener is installed when a Shortcuts or
 ///   Quick Apps widget first appears, e.g. after `widgetgallery:`) writes the Shortcuts and Quick
 ///   Apps widgets with sample data at 3 / 5 / 8 / 12 items, each at its preferred width
-///   (`NookRowColumnsPlan.widgetWidth`), dark and light, plus `*-at150` renders at the former fixed
+///   (`WidgetsRowColumnsPlan.widgetWidth`), dark and light, plus `*-at150` renders at the former fixed
 ///   3-cell width (horizontal scroll fallback). Shortcuts are not run; Quick Apps uses apps from
 ///   /System/Applications; nothing is stored.
 @MainActor
-enum NookRowWidgetsDebug {
+enum RowWidgetsDebug {
     private static var observer: NSObjectProtocol?
 
     static func install() {
@@ -213,10 +213,10 @@ enum NookRowWidgetsDebug {
 
     static func render(to dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let previousGlass = NookGlass.forceFallback
-        NookGlass.forceFallback = true
-        defer { NookGlass.forceFallback = previousGlass }
-        let states: [String: NookShortcutRunState] = [
+        let previousGlass = WidgetsGlass.forceFallback
+        WidgetsGlass.forceFallback = true
+        defer { WidgetsGlass.forceFallback = previousGlass }
+        let states: [String: WidgetsShortcutRunState] = [
             "Bitwarden Unlock": .running, "Focus: Deep Work": .succeeded, "Log Water": .failed,
         ]
         let apps = sampleApps()
@@ -245,14 +245,14 @@ enum NookRowWidgetsDebug {
     }
 
     private static func write<V: View>(_ view: V, width: CGFloat, dark: Bool, to url: URL) {
-        let height = NookRowColumnsMetrics.cellHeight
+        let height = WidgetsRowColumnsMetrics.cellHeight
         let content = view
             .frame(width: width, height: height)
             .clipped()
             .padding(12)
             .background(dark ? Color.black : Color(nsColor: .windowBackgroundColor))
             .environment(\.colorScheme, dark ? .dark : .light)
-        NookWidgetSnapshot.writePNG(content, dark: dark, size: CGSize(width: width + 24, height: height + 24),
+        NotchWidgetSnapshot.writePNG(content, dark: dark, size: CGSize(width: width + 24, height: height + 24),
                                     to: url, tag: "[NookRowWidgetsDebug]", settle: 0.4)
     }
 }

@@ -1,7 +1,7 @@
 // Calculator widget (2026-10-20). One text field that evaluates as you type
 // (CalculatorEngine: arithmetic, %, powers, functions, units, currencies, bases, time zones).
 //
-// Layout (250 pt × 202 pt, NookWidgetChrome style): header (title + Clear), the field, the result
+// Layout (250 pt × 202 pt, NotchWidgetChrome style): header (title + Clear), the field, the result
 // line (click copies it; errors show inline in its place), then the last 10 results (click copies
 // a result; context menu reuses the expression or removes it). Return adds the current result to
 // the history; Esc clears the field; ⌘K focuses the field.
@@ -29,13 +29,13 @@ struct CalculatorWidgetView: View {
 
     var body: some View {
         let outcome = evaluate(input)
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header
             field
             resultLine(outcome)
             historyList
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .background(CalculatorWindowReader(window: $window))
         .onAppear {
             if let previewInput { input = previewInput; return }
@@ -67,18 +67,18 @@ struct CalculatorWidgetView: View {
                 .opacity(0)
                 .accessibilityHidden(true)
         }
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
     }
 
     // MARK: Parts
 
     private var header: some View {
-        NookWidgetHeader("Calculator", systemImage: "function") {
+        NotchWidgetHeader("Calculator", systemImage: "function") {
             if rates.isFetching {
                 ProgressView().controlSize(.mini)
             }
             if !history.items.isEmpty {
-                NookClearHistoryButton(help: String(localized: "Clear calculator history")) { history.clear() }
+                WidgetsClearHistoryButton(help: String(localized: "Clear calculator history")) { history.clear() }
             }
         }
     }
@@ -117,7 +117,7 @@ struct CalculatorWidgetView: View {
                 .help(String(localized: "Clear"))
             }
         }
-        .nookFieldChrome(focused: fieldFocused)
+        .widgetsFieldChrome(focused: fieldFocused)
         .onTapGesture { focusNow() }
     }
 
@@ -174,7 +174,7 @@ struct CalculatorWidgetView: View {
                 .padding(.vertical, 3)
                 .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
                 .contentShape(Rectangle())
-                .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius, highlighted: copiedID == "result")
+                .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius, highlighted: copiedID == "result")
             }
             .buttonStyle(.plain)
             .help(String(localized: "Click to copy"))
@@ -332,7 +332,7 @@ private struct CalculatorHistoryRow: View {
             .padding(.horizontal, 6)
             .frame(height: 22)
             .contentShape(Rectangle())
-            .nookListRowBackground(highlighted: hovering)
+            .widgetsListRowBackground(highlighted: hovering)
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }

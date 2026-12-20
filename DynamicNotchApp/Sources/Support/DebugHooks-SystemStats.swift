@@ -67,7 +67,7 @@ enum SystemStatsDebug {
     }
 
     static func preview(to dir: URL) {
-        let width = SystemStatsWidgetSettings.cells * NookWidgetLayout.cell
+        let width = SystemStatsWidgetSettings.cells * NotchWidgetLayout.cell
         let saved = SettingsStore[.systemStatsWidgetSettings]
         defer { SettingsStore[.systemStatsWidgetSettings] = saved }
         let cases: [(String, [SystemStatsSample]?, Set<SystemStatsWidgetSettings.Row>)] = [

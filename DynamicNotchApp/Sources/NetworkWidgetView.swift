@@ -1,7 +1,7 @@
 // Network widget (2026-10-20): the shown interface (Wi‑Fi network / Ethernet / VPN tunnel),
 // Wi‑Fi signal, channel and rate, IPv4 / IPv6 (and optionally the public address), a VPN badge,
 // and download / upload throughput with a 1–2 minute sparkline (Swift Charts). 4 grid cells
-// (200 pt) × the 202 pt Nook cell. Apple-style per Support/NookWidgetChrome.swift.
+// (200 pt) × the 202 pt Nook cell. Apple-style per Support/NotchWidgetChrome.swift.
 // Data: NetworkMonitor.
 import SwiftUI
 import Charts
@@ -24,7 +24,7 @@ struct NetworkWidgetView: View {
 
     var body: some View {
         let snapshot = snapshot
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             if snapshot.isConnected, let iface = snapshot.interface {
                 header(snapshot, iface)
                 details(snapshot, iface)
@@ -33,15 +33,15 @@ struct NetworkWidgetView: View {
                 NetworkSparkline(history: history, seconds: settings.historySeconds)
                     .frame(maxHeight: .infinity)
             } else {
-                NookWidgetHeader("Network", systemImage: "network")
-                NookWidgetEmptyState(
+                NotchWidgetHeader("Network", systemImage: "network")
+                NotchWidgetEmptyState(
                     systemImage: "wifi.slash",
                     title: String(localized: "Not Connected"),
                     message: snapshot.wifi.map { $0.isPoweredOn ? nil : String(localized: "Wi‑Fi is turned off.") } ?? nil
                 )
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if preview == nil { monitor.setVisible(true) } }
         .onDisappear { if preview == nil { monitor.setVisible(false) } }
         .networkWidgetDebugHook()
@@ -238,26 +238,26 @@ struct NetworkSparkline: View {
                 AreaMark(x: .value("Time", sample.date),
                          y: .value("Rate", sample.download),
                          series: .value("Direction", "down"))
-                    .foregroundStyle(NookSparklineStyle.areaGradient(Self.downloadColor, top: 0.45, bottom: 0.05))
+                    .foregroundStyle(WidgetsSparklineStyle.areaGradient(Self.downloadColor, top: 0.45, bottom: 0.05))
                     .interpolationMethod(.monotone)
                 LineMark(x: .value("Time", sample.date),
                          y: .value("Rate", sample.download),
                          series: .value("Direction", "down"))
                     .foregroundStyle(Self.downloadColor)
-                    .lineStyle(NookSparklineStyle.lineStroke)
+                    .lineStyle(WidgetsSparklineStyle.lineStroke)
                     .interpolationMethod(.monotone)
                 LineMark(x: .value("Time", sample.date),
                          y: .value("Rate", sample.upload),
                          series: .value("Direction", "up"))
                     .foregroundStyle(Self.uploadColor)
-                    .lineStyle(NookSparklineStyle.lineStroke)
+                    .lineStyle(WidgetsSparklineStyle.lineStroke)
                     .interpolationMethod(.monotone)
             }
         }
         .chartXScale(domain: now.addingTimeInterval(-Double(seconds))...now)
         .chartYScale(domain: 0...max(peak * 1.15, 2_048))
         // explicit plot colour: inside a chart, hierarchical styles resolve against the marks' tint
-        .nookSparklineChrome(cornerRadius: 6, plotFill: Color.primary.opacity(0.06),
+        .widgetsSparklineChrome(cornerRadius: 6, plotFill: Color.primary.opacity(0.06),
                              showsPlaceholder: history.count < 2, placeholder: Text("Measuring…"),
                              placeholderFont: .caption2)
         .overlay(alignment: .topLeading) {

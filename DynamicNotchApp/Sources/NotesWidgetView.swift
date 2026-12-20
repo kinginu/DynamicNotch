@@ -46,8 +46,8 @@ struct NotesWidgetView: View {
             editorCard
             switcherColumn
         }
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
     }
 
     // MARK: Editor
@@ -93,7 +93,7 @@ struct NotesWidgetView: View {
             formatBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .nookCard()
+        .widgetsCard()
     }
 
     private var formatBar: some View {
@@ -183,7 +183,7 @@ struct NotesWidgetView: View {
                 }
             }
             Spacer(minLength: 0)
-            NookRoundIconButton(systemImage: "plus", label: Text("New Note"), diameter: 24, action: newNote)
+            WidgetsRoundIconButton(systemImage: "plus", label: Text("New Note"), diameter: 24, action: newNote)
         }
         .frame(width: 24)
         .frame(maxHeight: .infinity)
@@ -224,7 +224,7 @@ private struct NoteSwitcherButton: View {
                 .foregroundStyle(isSelected ? AnyShapeStyle(Color.white) : AnyShapeStyle(.secondary))
                 .frame(width: 24, height: 24)
                 .contentShape(Circle())
-                .nookGlass(in: Circle(), tint: isSelected ? .accentColor : nil, interactive: true)
+                .widgetsGlass(in: Circle(), tint: isSelected ? .accentColor : nil, interactive: true)
         }
         .buttonStyle(.plain)
         .help(Text(verbatim: note.title.isEmpty ? String(localized: "Untitled Note") : note.title))

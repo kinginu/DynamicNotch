@@ -390,7 +390,7 @@ extension NotchState {
     init(unsafeTag: UInt8) {
         switch unsafeTag {
         case 0: self = .hidden
-        case 1: self = .nook
+        case 1: self = .widgets
         case 2: self = .inline
         case 3: self = .locked
         case 4: self = .full
@@ -401,7 +401,7 @@ extension NotchState {
     var tag: UInt8 {
         switch self {
         case .hidden: return 0
-        case .nook:   return 1
+        case .widgets:   return 1
         case .inline: return 2
         case .locked: return 3
         case .full:   return 4

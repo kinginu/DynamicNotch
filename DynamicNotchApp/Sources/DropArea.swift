@@ -8,14 +8,14 @@ import Observation
 //   "drop files here" area is wanted; the notch's drop handling lives in NotchDropController.
 struct DropArea: View {
     var body: some View {
-        TrayEmptyView()
+        FilesEmptyView()
             .frame(minWidth: 100, minHeight: 60)
     }
 }
 
 // MARK: - AirDrop zone destination (open tray)
 
-/// AppKit drop destination in front of the open tray's AirDrop zone (TrayAirDropZone). The
+/// AppKit drop destination in front of the open tray's AirDrop zone (FilesAirDropZone). The
 /// notch-wide destination (FileDropView / NotchDropController) ignores drags that start inside the
 /// app, so dragging tray files onto the zone needs its own destination; Finder drags released
 /// directly on the zone while the tray is open land here too. The view also takes the zone's

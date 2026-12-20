@@ -86,7 +86,7 @@ extension LiveActivity {
         case .media: // artwork | visualizer
             return .init(id: "media", icon: "music.note", name: "Media", priority: 30,
                          sideWidth: .notchHeight(plus: 8), isConfigurable: true, gate: .liveActivitiesSettings)
-        case .tray: // tray icon | file count
+        case .files: // tray icon | file count
             return .init(id: "tray", icon: "folder.fill", name: "Files", priority: 20,
                          sideWidth: .notchHeight(plus: 8), isConfigurable: true, gate: .liveActivitiesSettings)
         case .updateAvailable:

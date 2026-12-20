@@ -66,7 +66,7 @@ extension DebugHooks {
             ("empty", empty, AudioDevicesWidgetSettings()),
         ]
         for (name, snapshot, settings) in cases {
-            let width = AudioDevicesWidgetLayout.cells(for: settings) * NookWidgetLayout.cell
+            let width = AudioDevicesWidgetLayout.cells(for: settings) * NotchWidgetLayout.cell
             WidgetSnapshotter.widget("audio-\(name)", in: dir, width: width) {
                 AudioDevicesWidgetView(preview: snapshot ?? liveSnapshot(), previewSettings: settings)
             }

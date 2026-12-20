@@ -4,10 +4,10 @@
 // `FanControlTemperatureSeries`).
 //
 // The Temperature Nook widget (2026-10-20, user decision: temperatures move out of the Fan
-// Control widget). Dispatched from the Nook grid for `NookWidget.temperature`
+// Control widget). Dispatched from the Nook grid for `NotchWidget.temperature`
 // (fan-control-integration.md (a)–(c)); 5 grid cells (250 pt) × the 202 pt row.
 //
-// Layout (Apple-style, like the other Nook widgets — NookWidgetChrome: 8 pt vertical inset,
+// Layout (Apple-style, like the other Nook widgets — NotchWidgetChrome: 8 pt vertical inset,
 // subheadline-semibold secondary header, system text styles, quaternary grid):
 //   header   thermometer + "Temperature", window chips "1  5 min  15  30" (only the selected
 //            chip shows "min" and sits on the sliding glass pill; click = change the window,

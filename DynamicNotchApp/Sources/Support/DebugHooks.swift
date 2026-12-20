@@ -121,7 +121,7 @@ enum DebugHooks {
         StorageWidgetDebug.install()
         SystemStatsDebug.install()
         WeatherDebug.install()
-        NookWidgetPagesDebug.install() // F9: pages / drag-to-reorder commands
+        NotchWidgetPagesDebug.install() // F9: pages / drag-to-reorder commands
         WidgetGalleryDebug.install()
     }
 
@@ -136,7 +136,7 @@ enum DebugHooks {
         r.register("open", usage: "open[:tray][,all]", "open the notch under the pointer (all = every screen)") { arg in
             let opts = Set(arg.split(separator: ",").map(String.init))
             let targets = opts.contains("all") ? Array(DynamicNotchState.perScreen.values) : [DynamicNotchState.shared]
-            withAnimation { for t in targets { t.select(opts.contains("tray") ? .tray : .nook) } }
+            withAnimation { for t in targets { t.select(opts.contains("tray") ? .files : .widgets) } }
         }
         r.register("close", "close the notch on every screen") { _ in
             withAnimation { for t in DynamicNotchState.perScreen.values { t.mode = .closed } }
@@ -217,7 +217,7 @@ enum DebugHooks {
                         stamps.removeAll()
                         Self.shapeSamples.removeAll(); Self.recording = true
                         let bodies0 = DebugHooks.notchBodyCount
-                        if open { DynamicNotchState.shared.select(.nook) } else { DynamicNotchState.shared.mode = .closed }
+                        if open { DynamicNotchState.shared.select(.widgets) } else { DynamicNotchState.shared.mode = .closed }
                         try? await Task.sleep(nanoseconds: 900_000_000)
                         Self.recording = false
                         results.append(shapeSummary() + " | " + summary("\(label)#\(i + 1)", bodies: DebugHooks.notchBodyCount - bodies0))

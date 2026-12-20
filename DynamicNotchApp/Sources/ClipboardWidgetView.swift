@@ -1,5 +1,5 @@
 // Clipboard history widget (UI requirement (4), 2026-10-20). Apple-style per
-// Support/NookWidgetChrome.swift: a header (title + Clear), then the recent items newest first —
+// Support/NotchWidgetChrome.swift: a header (title + Clear), then the recent items newest first —
 // type icon (or image thumbnail), one or two lines of text, relative time. Clicking a row copies
 // it again (checkmark feedback); hovering a row shows a delete button.
 import SwiftUI
@@ -11,14 +11,14 @@ struct ClipboardWidgetView: View {
     @State private var copiedID: UUID?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
-            NookWidgetHeader("Clipboard", systemImage: settings.isRecording ? "doc.on.clipboard" : "pause.circle") {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
+            NotchWidgetHeader("Clipboard", systemImage: settings.isRecording ? "doc.on.clipboard" : "pause.circle") {
                 if !manager.items.isEmpty {
-                    NookClearHistoryButton(help: String(localized: "Clear clipboard history")) { manager.clear() }
+                    WidgetsClearHistoryButton(help: String(localized: "Clear clipboard history")) { manager.clear() }
                 }
             }
             if manager.items.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "doc.on.clipboard",
                     title: String(localized: "No Clipboard History"),
                     message: settings.isRecording
@@ -42,9 +42,9 @@ struct ClipboardWidgetView: View {
                 .frame(maxHeight: .infinity, alignment: .top)
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { manager.start() }
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
     }
 
     private func copy(_ item: ClipboardItem) {
@@ -105,7 +105,7 @@ private struct ClipboardRowView: View {
         }
         .padding(.vertical, 4)
         .padding(.horizontal, 4)
-        .nookListRowBackground(highlighted: hovering || copied, separatorInset: 34)
+        .widgetsListRowBackground(highlighted: hovering || copied, separatorInset: 34)
         .contentShape(Rectangle())
         .onTapGesture(perform: onCopy)
         .onHover { hovering = $0 }

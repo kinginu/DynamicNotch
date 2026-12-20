@@ -1,11 +1,11 @@
 // Rows-and-columns layout shared by the Shortcuts and Quick Apps widgets (moved here from
 // ShortcutsWidgetView.swift in refactor R13, 2026-10-20; unchanged). Each item is a row — a 30 pt
 // icon with its full name to the right — stacked into columns of up to 5 rows in the 202 pt cell;
-// further rows start a new column and the widget grows by it (`NookRowColumnsPlan.cells`).
+// further rows start a new column and the widget grows by it (`WidgetsRowColumnsPlan.cells`).
 import SwiftUI
 import AppKit
 
-enum NookRowColumnsMetrics {
+enum WidgetsRowColumnsMetrics {
     /// Height of the Nook row's widget cell (WidgetGalleryDebug.rowHeight / MirrorWidgetLayout.rowHeight).
     static let cellHeight: CGFloat = 202
     static let rowHeight: CGFloat = 36
@@ -29,7 +29,7 @@ enum NookRowColumnsMetrics {
 
     /// Rows per column in a cell of `cellHeight` (202 pt → 5).
     static func rowsPerColumn(cellHeight: CGFloat = cellHeight) -> Int {
-        let available = cellHeight - 2 * NookWidgetMetrics.padding
+        let available = cellHeight - 2 * NotchWidgetMetrics.padding
         return max(1, Int((available + rowSpacing) / (rowHeight + rowSpacing)))
     }
 
@@ -42,7 +42,7 @@ enum NookRowColumnsMetrics {
 }
 
 /// Which items go into which column, and how wide each column is. The last slot is the "+" row.
-struct NookRowColumnsPlan: Equatable {
+struct WidgetsRowColumnsPlan: Equatable {
     struct Column: Equatable, Identifiable {
         let id: Int
         /// Indices into the items (may be empty for a column holding only the "+" row).
@@ -56,8 +56,8 @@ struct NookRowColumnsPlan: Equatable {
     let rowsPerColumn: Int
 
     init(names: [String], showNames: Bool, addTitle: String,
-         rowsPerColumn: Int = NookRowColumnsMetrics.rowsPerColumn()) {
-        typealias M = NookRowColumnsMetrics
+         rowsPerColumn: Int = WidgetsRowColumnsMetrics.rowsPerColumn()) {
+        typealias M = WidgetsRowColumnsMetrics
         self.rowsPerColumn = rowsPerColumn
         let slots = names.count + 1  // + the "+" row
         var columns: [Column] = []
@@ -82,20 +82,20 @@ struct NookRowColumnsPlan: Equatable {
 
     /// Widget width: padding + columns + gaps.
     var widgetWidth: CGFloat {
-        2 * NookWidgetMetrics.padding
+        2 * NotchWidgetMetrics.padding
             + columns.map(\.width).reduce(0, +)
-            + NookRowColumnsMetrics.columnSpacing * CGFloat(max(columns.count - 1, 0))
+            + WidgetsRowColumnsMetrics.columnSpacing * CGFloat(max(columns.count - 1, 0))
     }
 
-    /// The same in 50 pt grid cells (NookWidgetLayout.cell).
+    /// The same in 50 pt grid cells (NotchWidgetLayout.cell).
     var cells: CGFloat { widgetWidth / 50 }
 }
 
 /// Lays the rows out in columns per `plan`. If the grid gives the widget less than
 ///   `plan.widgetWidth`, the columns scroll horizontally instead of being squeezed.
-struct NookRowColumnsView<Item: Hashable, Row: View>: View {
+struct WidgetsRowColumnsView<Item: Hashable, Row: View>: View {
     let items: [Item]
-    let plan: NookRowColumnsPlan
+    let plan: WidgetsRowColumnsPlan
     var addTitle: String
     var addHelp: Text
     var addAction: () -> Void
@@ -103,36 +103,36 @@ struct NookRowColumnsView<Item: Hashable, Row: View>: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: NookRowColumnsMetrics.columnSpacing) {
+            HStack(alignment: .top, spacing: WidgetsRowColumnsMetrics.columnSpacing) {
                 ForEach(plan.columns) { column in
-                    VStack(alignment: .leading, spacing: NookRowColumnsMetrics.rowSpacing) {
+                    VStack(alignment: .leading, spacing: WidgetsRowColumnsMetrics.rowSpacing) {
                         ForEach(column.range.filter { $0 < items.count }, id: \.self) { index in
                             row(items[index], column.showsText)
                         }
                         if column.hasAddRow {
-                            NookAddRow(title: addTitle, help: addHelp, showsText: column.showsText, action: addAction)
+                            WidgetsAddRow(title: addTitle, help: addHelp, showsText: column.showsText, action: addAction)
                         }
                     }
                     .frame(width: column.width, alignment: .topLeading)
                 }
             }
-            .padding(NookWidgetMetrics.padding)
+            .padding(NotchWidgetMetrics.padding)
         }
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     }
 }
 
 /// Row chrome: icon slot + single-line title, hover highlight (quaternary fill) and icon zoom.
-struct NookIconRow<Icon: View, Title: View>: View {
+struct WidgetsIconRow<Icon: View, Title: View>: View {
     var hovering: Bool
     var showsText: Bool = true
     @ViewBuilder var icon: () -> Icon
     @ViewBuilder var title: () -> Title
 
     var body: some View {
-        HStack(spacing: NookRowColumnsMetrics.iconTextGap) {
+        HStack(spacing: WidgetsRowColumnsMetrics.iconTextGap) {
             icon()
-                .frame(width: NookRowColumnsMetrics.iconSize, height: NookRowColumnsMetrics.iconSize)
+                .frame(width: WidgetsRowColumnsMetrics.iconSize, height: WidgetsRowColumnsMetrics.iconSize)
                 .scaleEffect(hovering ? 1.06 : 1)
             if showsText {
                 title()
@@ -142,19 +142,19 @@ struct NookIconRow<Icon: View, Title: View>: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(.horizontal, NookRowColumnsMetrics.rowInset)
-        .frame(maxWidth: .infinity, minHeight: NookRowColumnsMetrics.rowHeight,
-               maxHeight: NookRowColumnsMetrics.rowHeight, alignment: .leading)
+        .padding(.horizontal, WidgetsRowColumnsMetrics.rowInset)
+        .frame(maxWidth: .infinity, minHeight: WidgetsRowColumnsMetrics.rowHeight,
+               maxHeight: WidgetsRowColumnsMetrics.rowHeight, alignment: .leading)
         .background {
-            RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous)
                 .fill(hovering ? AnyShapeStyle(.quaternary) : AnyShapeStyle(Color.clear))
         }
-        .contentShape(RoundedRectangle(cornerRadius: NookWidgetMetrics.rowCornerRadius, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: NotchWidgetMetrics.rowCornerRadius, style: .continuous))
     }
 }
 
 /// The "+" row at the end of the last column: a small glass "+" and a secondary label.
-struct NookAddRow: View {
+struct WidgetsAddRow: View {
     var title: String
     var help: Text
     var showsText: Bool
@@ -164,12 +164,12 @@ struct NookAddRow: View {
 
     var body: some View {
         Button(action: action) {
-            NookIconRow(hovering: hovering, showsText: showsText) {
+            WidgetsIconRow(hovering: hovering, showsText: showsText) {
                 Image(systemName: "plus")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
                     .frame(width: 24, height: 24)
-                    .nookGlass(in: Circle(), interactive: true)
+                    .widgetsGlass(in: Circle(), interactive: true)
             } title: {
                 Text(verbatim: title)
                     .foregroundStyle(.secondary)

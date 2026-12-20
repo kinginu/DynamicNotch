@@ -75,7 +75,7 @@ enum DisplaysWidgetDebug {
     }
 
     private static func preview(to dir: URL, cases: [Case]) {
-        let width = DisplaysWidgetLayout.cells * NookWidgetLayout.cell
+        let width = DisplaysWidgetLayout.cells * NotchWidgetLayout.cell
         for c in cases {
             WidgetSnapshotter.widget("displays-\(c.name)", in: dir, width: width) {
                 DisplaysWidgetView(previewService: c.service, previewSettings: c.settings)

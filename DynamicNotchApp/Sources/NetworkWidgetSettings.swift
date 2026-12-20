@@ -17,7 +17,7 @@ struct NetworkWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hash
 
     static let `default` = NetworkWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.network.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.network.gridSizeType }
 
     init() {}
 

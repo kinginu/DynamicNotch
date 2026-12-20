@@ -20,7 +20,7 @@ private func loadFixture() throws -> [String: Any] {
     let data = try Data(contentsOf: URL(fileURLWithPath: path))
     var plist = try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
     #if !canImport(FanControlKit)
-    // The harness compiles NookWidget without `case fanControl` (`#if canImport(FanControlKit)`), so
+    // The harness compiles NotchWidget without `case fanControl` (`#if canImport(FanControlKit)`), so
     // a stored "fanControl" widget would not decode here — with Defaults or SettingsStore alike.
     // Drop it from the copy; the Xcode target (which has the case) decodes the original.
     if let string = plist["nookSettings"] as? String, string.contains(#""fanControl""#) {
@@ -70,7 +70,7 @@ private let allKeys: [KeyCheck] = [
     KeyCheck(.generalSettings), KeyCheck(.gestureControlSettings), KeyCheck(.liquidGlassSettings),
     KeyCheck(.liquidBasicSettings), KeyCheck(.liveActivitiesSettings), KeyCheck(.batteryLiveActivitySettings),
     KeyCheck(.calendarLiveActivitySettings), KeyCheck(.mediaLiveActivitySettings), KeyCheck(.dropAreaSettings),
-    KeyCheck(.traySettings), KeyCheck(.nookSettings), KeyCheck(.calendarWidgetSettings),
+    KeyCheck(.filesSettings), KeyCheck(.widgetsSettings), KeyCheck(.calendarWidgetSettings),
     KeyCheck(.mediaWidgetSettings), KeyCheck(.mirrorWidgetSettings), KeyCheck(.notesWidgetSettings),
     KeyCheck(.quickAppsWidgetSettings), KeyCheck(.shortcutsWidgetSettings), KeyCheck(.timerWidgetSettings),
     KeyCheck(.clipboardWidgetSettings), KeyCheck(.remindersWidgetSettings),
@@ -80,7 +80,7 @@ private let allKeys: [KeyCheck] = [
 
 /// Value migrations done by the decoders on purpose (not storage differences).
 private let knownValueMigrations: [String: String] = [
-    // NookWidget.init(rawValue:) maps the removed to-do widget to Reminders.
+    // NotchWidget.init(rawValue:) maps the removed to-do widget to Reminders.
     "nookSettings": #"widgets: "todos" → "reminders""#,
 ]
 
@@ -91,7 +91,7 @@ struct SettingsStorageCompatibilityTests {
     func keyNames() {
         let names = allKeys.map(\.name)
         #expect(Set(names).count == names.count)
-        #expect(names.contains(SettingKey.nookSettings))
+        #expect(names.contains(SettingKey.widgetsSettings))
     }
 
     @Test("stored user settings decode (no fallback to defaults) and re-encode to the same JSON")
@@ -138,10 +138,10 @@ struct SettingsStorageCompatibilityTests {
         let (store, suite, suiteName) = makeStore([:])
         defer { UserDefaults().removePersistentDomain(forName: suiteName) }
 
-        var nook = NookSettings()
-        nook.separatorSpacing = 24
-        nook.widgets = [.timer, .calendar]
-        store[.nookSettings] = nook
+        var widgetsSettings = WidgetsSettings()
+        widgetsSettings.separatorSpacing = 24
+        widgetsSettings.widgets = [.timer, .calendar]
+        store[.widgetsSettings] = widgetsSettings
         #expect(suite.object(forKey: "nookSettings") as? String
                 == #"{"separatorSpacing":24,"widgets":["timer","calendar"]}"#)
 
@@ -162,7 +162,7 @@ struct SettingsStorageCompatibilityTests {
             "nookSettings": "{not json", "generalSettings": Data([1, 2]), "intro": "yes",
         ])
         defer { UserDefaults().removePersistentDomain(forName: suiteName) }
-        #expect(store[.nookSettings] == NookSettings())
+        #expect(store[.widgetsSettings] == WidgetsSettings())
         #expect(store[.generalSettings] == GeneralSettings())
         #expect(store[.intro] == true)
     }

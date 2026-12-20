@@ -13,7 +13,7 @@ import Testing
 struct SmokeTests {
     @Test("Every Nook widget has a unique raw value and id")
     func widgetIdentifiersAreUnique() {
-        let widgets = NookWidget.allCases
+        let widgets = NotchWidget.allCases
         #expect(!widgets.isEmpty)
         #expect(Set(widgets.map(\.rawValue)).count == widgets.count)
         #expect(Set(widgets.map(\.id)).count == widgets.count)
@@ -21,8 +21,8 @@ struct SmokeTests {
 
     @Test("Widget raw values round-trip")
     func widgetRawValuesRoundTrip() {
-        for widget in NookWidget.allCases {
-            #expect(NookWidget(rawValue: widget.rawValue) == widget)
+        for widget in NotchWidget.allCases {
+            #expect(NotchWidget(rawValue: widget.rawValue) == widget)
         }
     }
 

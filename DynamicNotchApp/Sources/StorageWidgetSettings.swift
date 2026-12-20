@@ -19,7 +19,7 @@ struct StorageWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hash
 
     static let `default` = StorageWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }   // width: NookWidgetLayout (4 cells)
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }   // width: NotchWidgetLayout (4 cells)
 
     init() {}
 

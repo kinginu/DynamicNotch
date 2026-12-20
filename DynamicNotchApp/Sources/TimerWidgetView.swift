@@ -3,19 +3,19 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-// Dependencies: NookTimersStore, TimerWidgetSettings, ArrayPosition, TimerEntry
+// Dependencies: WidgetsTimersStore, TimerWidgetSettings, ArrayPosition, TimerEntry
 import SwiftUI
 import Observation
 
 // MARK: - TimerWidgetView
 
 // Layout:
-//   @State var timersStore: NookTimersStore?
+//   @State var timersStore: WidgetsTimersStore?
 //   body: Group with emptyState vs timersList conditional
 //   .padding(.all); paddingDependingOnArrPos; frame width from TimerWidgetSettings; .onAppear
 //
-// The width now comes from the nook grid (NookWidgetLayout). The store is the
-//   app-lifetime NookTimersStore.shared so timers keep running while the notch is closed.
+// The width now comes from the nook grid (NotchWidgetLayout). The store is the
+//   app-lifetime WidgetsTimersStore.shared so timers keep running while the notch is closed.
 // timer pass (2026-10-20), modelled on the iOS timer (docs/ios-timer-reference.md):
 //   - a timer alert rings → TimerAlertView (bell, label, Stop / Repeat), like the expanded
 //     Dynamic Island alert;
@@ -25,13 +25,13 @@ import Observation
 //   - several timers → TimerRowView rows (Lock Screen Live Activities) and a "+" button.
 struct TimerWidgetView: View {
 
-    var store: NookTimersStore = .shared
+    var store: WidgetsTimersStore = .shared
 
     @State private var showCreator: Bool
 
     /// `store` nil = the shared store (a `.shared` default argument would be evaluated outside the
     /// main actor).
-    init(store: NookTimersStore? = nil, showCreator: Bool = false) {
+    init(store: WidgetsTimersStore? = nil, showCreator: Bool = false) {
         self.store = store ?? .shared
         _showCreator = State(initialValue: showCreator)
     }
@@ -65,8 +65,8 @@ struct TimerWidgetView: View {
             }
         }
         .animation(spring, value: store.alertingIDs)
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
         .timerGalleryHook()
     }
 
@@ -76,8 +76,8 @@ struct TimerWidgetView: View {
 
     // MARK: - Timers List
 
-    func timersList(_ store: NookTimersStore) -> some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+    func timersList(_ store: WidgetsTimersStore) -> some View {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             HStack {
                 Text("Timers")
                     .font(.subheadline.weight(.semibold))
@@ -104,7 +104,7 @@ struct TimerWidgetView: View {
 /// end time (Clock app), and round ✕ / pause·resume / + controls (Dynamic Island expanded view).
 struct TimerCountdownView: View {
     var entry: TimerEntry
-    var store: NookTimersStore
+    var store: WidgetsTimersStore
     var onNew: () -> Void
 
     @StoredSetting(.timerWidgetSettings) private var settings
@@ -118,7 +118,7 @@ struct TimerCountdownView: View {
     }
 
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.spacing) {
+        VStack(spacing: NotchWidgetMetrics.spacing) {
             ZStack {
                 TimerProgressRing(progress: isExpired ? 1 : progress, lineWidth: 5)
                 VStack(spacing: 1) {
@@ -201,14 +201,14 @@ struct TimerCountdownView: View {
 /// Stop / Repeat buttons. Stop silences the sound and removes the timer (it stays in Recents).
 struct TimerAlertView: View {
     var entry: TimerEntry
-    var store: NookTimersStore
+    var store: WidgetsTimersStore
     /// Further ringing timers behind this one.
     var others: Int = 0
 
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.spacing) {
+        VStack(spacing: NotchWidgetMetrics.spacing) {
             Spacer(minLength: 0)
-            NookAlertBell(tint: TimerInsets.tint, diameter: 60)
+            WidgetsAlertBell(tint: TimerInsets.tint, diameter: 60)
             VStack(spacing: 1) {
                 Text(entry.displayLabel)
                     .font(.headline)
@@ -270,20 +270,20 @@ enum TimerGalleryDebug {
     }
 
     private static func store(_ entries: [(label: String, total: Int, remaining: Int, state: TimerEntry.State)],
-                              alerting: Bool = false) -> NookTimersStore {
-        let store = NookTimersStore(persistent: false)
+                              alerting: Bool = false) -> WidgetsTimersStore {
+        let store = WidgetsTimersStore(persistent: false)
         store.debugSeed(entries, alerting: alerting)
         return store
     }
 
     static func render(to dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let previousGlass = NookGlass.forceFallback
-        NookGlass.forceFallback = true
-        defer { NookGlass.forceFallback = previousGlass }
+        let previousGlass = WidgetsGlass.forceFallback
+        WidgetsGlass.forceFallback = true
+        defer { WidgetsGlass.forceFallback = previousGlass }
 
-        let width = NookWidgetLayout.width(of: .timer)
-        let states: [(String, NookTimersStore, Bool)] = [
+        let width = NotchWidgetLayout.width(of: .timer)
+        let states: [(String, WidgetsTimersStore, Bool)] = [
             ("creator", store([]), false),
             ("running", store([("Pasta", 600, 437, .running)]), false),
             ("paused", store([("", 300, 129, .idle)]), false),
@@ -298,14 +298,14 @@ enum TimerGalleryDebug {
                     .padding(12)
                     .background(dark ? Color.black : Color(nsColor: .windowBackgroundColor))
                     .environment(\.colorScheme, dark ? .dark : .light)
-                NookWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: width + 24, height: WidgetGalleryDebug.rowHeight + 24),
+                NotchWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: width + 24, height: WidgetGalleryDebug.rowHeight + 24),
                                             to: dir.appendingPathComponent("timer-\(name)-\(dark ? "dark" : "light").png"), tag: "[TimerGallery]")
             }
         }
 
         // closed notch (Dynamic Island compact / minimal / alert), 200 × 32 pt camera housing
         let notch = CGSize(width: 200, height: 32)
-        let notchStates: [(String, NookTimersStore, Bool)] = [
+        let notchStates: [(String, WidgetsTimersStore, Bool)] = [
             ("compact", store([("", 300, 263, .running)]), false),
             ("compact-hours", store([("", 7200, 4521, .running)]), false),
             ("paused", store([("", 300, 129, .idle)]), false),
@@ -359,7 +359,7 @@ enum TimerGalleryDebug {
             .background(Color(white: 0.35))
             .environment(\.colorScheme, .dark)
             let w = notch.width + 2 * (side + extra) + 24
-            NookWidgetSnapshot.writePNG(row, dark: true, size: CGSize(width: w, height: notch.height + 8 + 24),
+            NotchWidgetSnapshot.writePNG(row, dark: true, size: CGSize(width: w, height: notch.height + 8 + 24),
                                         to: dir.appendingPathComponent("timer-notch-\(name).png"), tag: "[TimerGallery]")
         }
     }

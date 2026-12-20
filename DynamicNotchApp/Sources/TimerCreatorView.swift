@@ -23,7 +23,7 @@ import Observation
 //   - a round accent play button (and an × when there is a timer list to return to).
 //   The last started duration is remembered (UserDefaults "nookTimerLastDuration").
 // timer pass (2026-10-20, iOS Clock / Control Center, docs/ios-timer-reference.md):
-//   - chips: the Recents (NookTimersStore.recents, newest first) and then presets, four in all; a
+//   - chips: the Recents (WidgetsTimersStore.recents, newest first) and then presets, four in all; a
 //     chip sets the wheels (and the label of a recent). The "…" menu starts a recent directly (like
 //     the iOS Recents list's play buttons) and lists the presets;
 //   - an optional label field (iOS "Label"; the timer shows "Timer" without one);
@@ -38,7 +38,7 @@ struct TimerCreatorView: View {
     var onStart: (Int, String) -> Void
     /// When set, an × button closes the creator (back to the running timers).
     var onCancel: (() -> Void)? = nil
-    var store: NookTimersStore = .shared
+    var store: WidgetsTimersStore = .shared
     /// Debug snapshots only: use these settings instead of the stored ones.
     var settingsOverride: TimerWidgetSettings? = nil
 
@@ -64,10 +64,10 @@ struct TimerCreatorView: View {
     }
 
     private var chips: [TimerPreset] { Self.chipPresets(settings) }
-    private var menuRecents: [NookTimersStore.Recent] { settings.showRecents ? store.recents : [] }
+    private var menuRecents: [WidgetsTimersStore.Recent] { settings.showRecents ? store.recents : [] }
 
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.spacing) {
+        VStack(spacing: NotchWidgetMetrics.spacing) {
             HStack(spacing: 0) {
                 TimerWheelColumn(value: $hours, range: 0...23, unit: .hours)
                 separator
@@ -80,7 +80,7 @@ struct TimerCreatorView: View {
             if !chips.isEmpty || !menuRecents.isEmpty {
                 HStack(spacing: 3) {
                     ForEach(Array(chips.enumerated()), id: \.offset) { _, chip in
-                        NookChip(isSelected: totalSeconds == chip.seconds, horizontalPadding: 2, action: { apply(chip) }) {
+                        WidgetsChip(isSelected: totalSeconds == chip.seconds, horizontalPadding: 2, action: { apply(chip) }) {
                             Text(verbatim: TimerRowView.shortDuration(chip.seconds))
                         }
                         .frame(maxWidth: .infinity)
@@ -100,7 +100,7 @@ struct TimerCreatorView: View {
                     .font(.callout)
                     .lineLimit(1)
                     .padding(.horizontal, 10)
-                    .frame(height: NookWidgetMetrics.controlHeight)
+                    .frame(height: NotchWidgetMetrics.controlHeight)
                     .background(Capsule().fill(.quinary))
                     .onSubmit(start)
                     .accessibilityLabel(Text("Label"))
@@ -151,7 +151,7 @@ struct TimerCreatorView: View {
         .menuIndicator(.hidden)
         .fixedSize()
         .frame(width: 22, height: 22)
-        .nookGlass(in: Circle(), interactive: true)
+        .widgetsGlass(in: Circle(), interactive: true)
         .help(Text("Recents"))
         .accessibilityLabel(Text("Recents"))
     }
@@ -255,7 +255,7 @@ struct TimerWheelColumn: View {
                     .foregroundStyle(.secondary)
             }
             .frame(width: 42, height: 28)
-            .nookGlass(in: Capsule())
+            .widgetsGlass(in: Capsule())
             neighbour(wrapped(value + 1)) { step(1) }
         }
         .frame(width: 44)

@@ -57,7 +57,7 @@ enum CalculatorDebug {
             ("error", "1 km + 1 kg"),
             ("empty", ""),
         ]
-        let width = NookWidgetLayout.width(of: .calculator)
+        let width = NotchWidgetLayout.width(of: .calculator)
         for (name, input) in cases {
             let ctx = CalculatorContext(rates: CalculatorRatesStore.shared.table)
             NSLog("[Calculator] %@ → %@", input, "\(CalculatorEngine.evaluate(input, context: ctx))")

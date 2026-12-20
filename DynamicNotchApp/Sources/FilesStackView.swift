@@ -4,21 +4,21 @@ import SwiftUI
 import Combine
 import Observation
 
-// A stack: files dropped together (Tray.addFilesFromURLs gives them one stackID).
+// A stack: files dropped together (FilesStore.addFilesFromURLs gives them one stackID).
 //   Fanned icons + "N files" name; dragging drags every file of the stack; double-click unstacks;
 //   right-click → context menu (Unstack, Show in Finder, AirDrop, Remove from tray …).
 //   Popovers from the notch window are unreliable, so the stack unstacks in place instead of
 //   listing its files in a popover.
-struct TrayStackView: View {
+struct FilesStackView: View {
     var stackID: UUID
-    var files: [TrayFile]
+    var files: [FilesItem]
     var name: String
-    var tray: Tray
-    @StoredSetting(.traySettings) private var settings
+    var filesStore: FilesStore
+    @StoredSetting(.filesSettings) private var settings
     @State private var isHovering = false
 
     private var isSelected: Bool {
-        !files.isEmpty && files.allSatisfy { f in tray.selectedFiles.contains { $0 === f } }
+        !files.isEmpty && files.allSatisfy { f in filesStore.selectedFiles.contains { $0 === f } }
     }
 
     var body: some View {
@@ -27,21 +27,21 @@ struct TrayStackView: View {
             onDropCompleted: { success in
                 // not when they were dropped on the AirDrop zone (still being sent)
                 if success && settings.removeAfterDraggingOut
-                    && !AirDropZoneDrops.consume(files.map(\.url)) { tray.remove(files) }
+                    && !AirDropZoneDrops.consume(files.map(\.url)) { filesStore.remove(files) }
             },
             onClick: { event in
                 if event.clickCount >= 2 {
-                    tray.unstack(stackID)
+                    filesStore.unstack(stackID)
                 } else {
-                    tray.selectedFiles = files
+                    filesStore.selectedFiles = files
                 }
             },
-            menu: { tray.contextMenu(for: files, stackID: stackID) },
-            preview: { AnyView(TrayFilesGridPreviewView(files: files, size: 48)) }
+            menu: { filesStore.contextMenu(for: files, stackID: stackID) },
+            preview: { AnyView(FilesGridPreviewView(files: files, size: 48)) }
         ) {
-            // restyle (2026-10-20): same Finder-style tile as TrayFileView.
+            // restyle (2026-10-20): same Finder-style tile as FilesItemView.
             VStack(spacing: 3) {
-                TrayFilesGridPreviewView(files: files, size: 42)
+                FilesGridPreviewView(files: files, size: 42)
                     .frame(width: 54, height: 54)
                     .background(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -72,7 +72,7 @@ struct TrayStackView: View {
         .overlay(alignment: .topTrailing) {
             if isHovering {
                 Button {
-                    tray.remove(files)
+                    filesStore.remove(files)
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 15))

@@ -4,14 +4,14 @@ import Observation
 /// Requests `.timerExpired`, modelled on the iOS Dynamic Island timer (docs/ios-timer-reference.md):
 /// while a timer counts or is paused (if "Show in closed notch" is on: compact ring | remaining
 /// time, or a minimal ring beside another activity) and while an ended timer's alert rings
-/// (bell + label | Stop). `NookTimersStore.shared` owns the timers and the alert;
-/// `NookTimerExpiryMonitor` makes the end exact, also while the notch is closed.
+/// (bell + label | Stop). `WidgetsTimersStore.shared` owns the timers and the alert;
+/// `WidgetsTimerExpiryMonitor` makes the end exact, also while the notch is closed.
 @MainActor @Observable
 final class TimerActivityMonitor {
     /// Label of the timer that just ended.
     private(set) var expiredTimerLabel: String? = nil
 
-    @ObservationIgnored private let expiryMonitor = NookTimerExpiryMonitor()
+    @ObservationIgnored private let expiryMonitor = WidgetsTimerExpiryMonitor()
 
     private var manager: ActiveLiveActivitiesManager { .shared }
 
@@ -20,7 +20,7 @@ final class TimerActivityMonitor {
             MainActor.assumeIsolated { self?.timerExpired(label: label) }
         }
         expiryMonitor.start()
-        NookTimersStore.shared.onActivityChange = {
+        WidgetsTimersStore.shared.onActivityChange = {
             DispatchQueue.main.async { LiveActivityCenter.shared.timer.sync() }
         }
         sync()
@@ -28,7 +28,7 @@ final class TimerActivityMonitor {
 
     /// Request `.timerExpired` while a timer counts (if shown in the closed notch) or an alert rings.
     func sync() {
-        let store = NookTimersStore.shared
+        let store = WidgetsTimersStore.shared
         let show = !store.alertingIDs.isEmpty
             || (store.islandEntry != nil && SettingsStore[.timerWidgetSettings].showInClosedNotch)
         if show { manager.insertSync(.timerExpired) } else { manager.removeSync(.timerExpired) }
@@ -39,18 +39,18 @@ final class TimerActivityMonitor {
         if expiredTimerLabel != text { expiredTimerLabel = text }
         // The store owns the alert (it rings until Stop or the alert duration); let it notice the
         // end now instead of on its next 0.5 s tick, then mirror its state.
-        NookTimersStore.shared.checkNow()
+        WidgetsTimersStore.shared.checkNow()
         sync()
     }
 }
 
 /// Announces the end of a running Nook timer exactly, whether or not the notch is open.
 ///
-/// Reads the persisted snapshot of `NookTimersStore` (`nook_timers_snap`) and arms one one-shot
+/// Reads the persisted snapshot of `WidgetsTimersStore` (`nook_timers_snap`) and arms one one-shot
 /// Timer for the earliest running timer; re-reads the snapshot when UserDefaults changes (only
 /// when the bytes changed). The store is app-lifetime (AppDelegate creates `.shared` at launch),
 /// so its own tick may mark a timer ended before this monitor fires — see `rearm()`.
-final class NookTimerExpiryMonitor {
+final class WidgetsTimerExpiryMonitor {
     var onExpired: ((String) -> Void)?
 
     private struct Snapshot: Decodable {

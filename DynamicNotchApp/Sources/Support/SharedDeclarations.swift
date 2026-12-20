@@ -18,16 +18,16 @@ extension Preferences {
     static var defaultValue: Self { Self() }
 }
 
-/// Settings of a Nook grid widget. `NookWidget.prefs` returns it and
-/// `NookSettings.widgetsWidthInPoints` reads `prefs.gridSizeType.rawValue`.
+/// Settings of a Nook grid widget. `NotchWidget.prefs` returns it and
+/// `WidgetsSettings.widgetsWidthInPoints` reads `prefs.gridSizeType.rawValue`.
 /// Kept free of Self requirements so it can be used as an existential (`var prefs: WidgetPrefs`).
 protocol WidgetPrefs {
-    var gridSizeType: NookWidget.NookGridSizeType { get }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { get }
 }
 
 // MARK: - MetaInfo
 
-/// Display metadata shared by `NookWidget` and `LiveActivity`.
+/// Display metadata shared by `NotchWidget` and `LiveActivity`.
 protocol MetaInfo {
     var icon: String { get }
     var name: String { get }

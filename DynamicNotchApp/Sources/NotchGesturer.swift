@@ -9,16 +9,16 @@ import AppKit
 import CoreGraphics
 
 struct NotchGesturer: View {
-    @Environment(\.dynamicNotchState) private var envNookState
+    @Environment(\.dynamicNotchState) private var envDynamicNotchState
 
-    @Environment(\.notchMode) private var nohNookMode
+    @Environment(\.notchMode) private var nohNotchMode
 
     @Environment(\.notchViewModel) private var envViewModel
 
     @Environment(\.gestureControlSettings) private var gesturControlSettings
 
     // the environment values are optional; fall back to the singletons
-    private var nohNookState: DynamicNotchState { envNookState ?? .shared }
+    private var nohDynamicNotchState: DynamicNotchState { envDynamicNotchState ?? .shared }
     private var viewModel: NotchViewModel { envViewModel ?? .shared }
 
     // Scrubbing needs: gestures allowed + open-state control enabled, and the notch is not locked or showing an indicator.
@@ -26,8 +26,8 @@ struct NotchGesturer: View {
         guard gesturControlSettings.allowGestures, gesturControlSettings.controlOpenState else {
             return false
         }
-        let nookState = nohNookState
-        guard !nookState.locked, nookState.indicator == nil else {
+        let dynamicNotchState = nohDynamicNotchState
+        guard !dynamicNotchState.locked, dynamicNotchState.indicator == nil else {
             return false
         }
         return true
@@ -37,7 +37,7 @@ struct NotchGesturer: View {
     //   0.225 while a pan is being cancelled.
     var restingScrubFloor: CGFloat {
         if viewModel.cancelPan { return 0.225 }
-        let quickPeeks = nohNookState.quickPeeks
+        let quickPeeks = nohDynamicNotchState.quickPeeks
         if (quickPeeks == nil || quickPeeks!.isEmpty)
             && ActiveLiveActivitiesManager.shared.activeLiveActivities.isEmpty {
             return 0.0
@@ -53,7 +53,7 @@ struct NotchGesturer: View {
         // Set NotchMode to close (false), withAnimation using liquidCloseFootprint
         // the environment's NotchMode is read-only; write DynamicNotchState.mode instead
         withAnimation(.liquidCloseFootprint) {
-            nohNookState.mode = .closed
+            nohDynamicNotchState.mode = .closed
         }
 
         if viewModel.cancelPan {
@@ -69,7 +69,7 @@ struct NotchGesturer: View {
         // Set NotchMode to open (true), withAnimation using liquidOpenFootprint
         // opens into the last-selected tab (nook or tray)
         withAnimation(.liquidOpenFootprint) {
-            nohNookState.select(DynamicNotchState.preferredOpenMode == .tray ? .tray : .nook)
+            nohDynamicNotchState.select(DynamicNotchState.preferredOpenMode == .files ? .files : .widgets)
         }
 
         if viewModel.cancelPan {
@@ -81,7 +81,7 @@ struct NotchGesturer: View {
     //   (beginScrub / scrub(by:) / scrubWouldToggle / commitScrub / endScrub).
     private func onPan(_ size: CGSize, _ start: CGPoint, _ translation: CGSize) {
         guard canScrub else { return }
-        let closing = nohNookState.mode != .closed
+        let closing = nohDynamicNotchState.mode != .closed
         if viewModel.scrubExpansion == nil {
             viewModel.beginScrub(floor: restingScrubFloor, closing: closing)
             viewModel.scrubExpansion = closing ? 1.0 : restingScrubFloor

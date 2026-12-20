@@ -22,7 +22,7 @@ struct DownloadsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     static let `default` = DownloadsWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.downloads.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.downloads.gridSizeType }
 
     /// The watched folder (the Downloads folder unless one was chosen).
     var folderURL: URL {

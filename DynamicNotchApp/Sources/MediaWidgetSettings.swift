@@ -4,11 +4,11 @@
 import Foundation
 
 struct MediaWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
-    /// Stored grid size (2 × 1; the displayed width follows `NookWidgetLayout`).
-    var size: NookGrid.Size = NookGrid.Size(width: .init(value: 2), height: .init(value: 1))
+    /// Stored grid size (2 × 1; the displayed width follows `NotchWidgetLayout`).
+    var size: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 2), height: .init(value: 1))
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
 
     private enum CodingKeys: String, CodingKey {
         case size, disabled, gridPoint
@@ -16,7 +16,7 @@ struct MediaWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashab
 
     static let `default` = MediaWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.media.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.media.gridSizeType }
 }
 
 extension MediaWidgetSettings {

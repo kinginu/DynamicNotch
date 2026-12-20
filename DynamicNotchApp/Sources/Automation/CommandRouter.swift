@@ -19,8 +19,8 @@ enum AutomationSource: Equatable, Sendable {
 /// Side effects of the automation commands (LiveAutomationActions in the app, a fake in tests).
 @MainActor
 protocol AutomationActions: AnyObject {
-    /// The widgets currently in the Nook (SettingsStore[.nookSettings].widgets).
-    var nookWidgets: [NookWidget] { get }
+    /// The widgets currently in the Nook (SettingsStore[.widgetsSettings].widgets).
+    var notchWidgets: [NotchWidget] { get }
 
     /// FanControlKit is linked (false in the SwiftPM harness).
     var isFanControlAvailable: Bool { get }
@@ -40,7 +40,7 @@ protocol AutomationActions: AnyObject {
     func openNotch()
     func closeNotch()
     /// Switches the Nook's pager to the page holding `widget`, then opens the notch.
-    func showWidget(_ widget: NookWidget)
+    func showWidget(_ widget: NotchWidget)
 
     /// False while a capture / recording is already in progress.
     var isCaptureIdle: Bool { get }
@@ -108,7 +108,7 @@ final class CommandRouter {
             return .success("Closed the notch")
 
         case .widgetShow(let widget):
-            guard actions.nookWidgets.contains(widget) else { return .failure(.widgetNotInNook(widget.name)) }
+            guard actions.notchWidgets.contains(widget) else { return .failure(.widgetNotInWidgets(widget.name)) }
             actions.showWidget(widget)
             return .success("Showing \(widget.name)")
 
@@ -123,7 +123,7 @@ final class CommandRouter {
 
         case .keepAwake(let action):
             // the session only lives while its widget is in the Nook (KeepAwakeManager ends it otherwise)
-            guard actions.nookWidgets.contains(.keepAwake) else { return .failure(.widgetNotInNook(NookWidget.keepAwake.name)) }
+            guard actions.notchWidgets.contains(.keepAwake) else { return .failure(.widgetNotInWidgets(NotchWidget.keepAwake.name)) }
             let turnOn: Bool
             var duration: KeepAwakeDuration? = nil
             switch action {
@@ -144,7 +144,7 @@ final class CommandRouter {
 
         case .pomodoro(let action):
             // the widget holds the only Stop / Reset controls (PomodoroStore resets when it leaves the Nook)
-            guard actions.nookWidgets.contains(.pomodoro) else { return .failure(.widgetNotInNook(NookWidget.pomodoro.name)) }
+            guard actions.notchWidgets.contains(.pomodoro) else { return .failure(.widgetNotInWidgets(NotchWidget.pomodoro.name)) }
             if action == .start, actions.isPomodoroRunning { return .success("Focus session already running") }
             if action == .pause, !actions.isPomodoroRunning { return .success("Focus session is not running") }
             actions.pomodoro(action)

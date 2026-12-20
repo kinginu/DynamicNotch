@@ -50,7 +50,7 @@ final class LiveActivityCenter {
         guard !candidates.isEmpty else { return nil }
         // As on the Dynamic Island, a counting timer yields the compact slot to any other activity
         // and shows as "minimal" beside it; a ringing alert keeps its priority.
-        if candidates.count > 1, candidates.contains(.timerExpired), NookTimersStore.shared.alertingIDs.isEmpty {
+        if candidates.count > 1, candidates.contains(.timerExpired), WidgetsTimersStore.shared.alertingIDs.isEmpty {
             candidates.remove(.timerExpired)
         }
         return LiveActivitySelectionManager.shared.selectActivity(from: candidates, batteryStatus: power?.status)
@@ -59,7 +59,7 @@ final class LiveActivityCenter {
     /// The timer is requested but another activity holds the compact slot (Dynamic Island minimal).
     var timerIsMinimal: Bool {
         manager.activeLiveActivities.contains(.timerExpired) && currentActivity != .timerExpired
-            && NookTimersStore.shared.islandEntry != nil
+            && WidgetsTimersStore.shared.islandEntry != nil
     }
 
     /// Whether the user's settings allow `activity` (`LiveActivityDescriptor.gate`).

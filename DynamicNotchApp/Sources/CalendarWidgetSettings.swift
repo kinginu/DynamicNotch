@@ -7,7 +7,7 @@ import Foundation
 struct CalendarWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Whether the widget is enabled.
     var enabled: Bool = true
     /// Display mode ("month").
@@ -25,7 +25,7 @@ struct CalendarWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Has
 
     static let `default` = CalendarWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.calendar.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.calendar.gridSizeType }
 }
 
 extension CalendarWidgetSettings {

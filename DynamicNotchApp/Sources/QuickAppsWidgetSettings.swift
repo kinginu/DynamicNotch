@@ -6,9 +6,9 @@ import Foundation
 struct QuickAppsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hashable {
     // NotchView reads `.disabled` / `.gridPoint` on every widget settings value.
     var disabled: Bool = false
-    var gridPoint: NookGrid.Point = NookGrid.Point(value: 0)
+    var gridPoint: WidgetsGrid.Point = WidgetsGrid.Point(value: 0)
     /// Stored grid size (kept for stored-value compatibility).
-    var gridSize: NookGrid.Size = NookGrid.Size(width: .init(value: 1), height: .init(value: 1))
+    var gridSize: WidgetsGrid.Size = WidgetsGrid.Size(width: .init(value: 1), height: .init(value: 1))
     /// Show the app names under the icons.
     var showAppNames: Bool = true
     /// Show the app icons (unused).
@@ -22,7 +22,7 @@ struct QuickAppsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Ha
 
     static let `default` = QuickAppsWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { NookWidget.quickApps.gridSizeType }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { NotchWidget.quickApps.gridSizeType }
 }
 
 extension QuickAppsWidgetSettings {

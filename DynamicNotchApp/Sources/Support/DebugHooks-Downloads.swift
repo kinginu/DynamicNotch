@@ -93,7 +93,7 @@ enum DownloadsWidgetDebug {
             ("denied", DownloadsPreviewState(items: [], status: .denied, now: now)),
             ("confirm", DownloadsPreviewState(items: files, clearPlan: .init(urls: files.map(\.url), bytes: 661_282_000, days: 30), now: now)),
         ]
-        let width = DownloadsWidgetLayout.cells * NookWidgetLayout.cell
+        let width = DownloadsWidgetLayout.cells * NotchWidgetLayout.cell
         for (name, state) in cases {
             // live rows load Quick Look thumbnails asynchronously: give them time
             WidgetSnapshotter.widget("downloads-\(name)", in: dir, width: width, alignment: .top,

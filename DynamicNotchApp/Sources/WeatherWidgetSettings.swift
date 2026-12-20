@@ -49,7 +49,7 @@ struct WeatherWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable, Hash
 
     static let `default` = WeatherWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small } // width: NookWidgetLayout.cells (4 cells)
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small } // width: NotchWidgetLayout.cells (4 cells)
 
     init() {}
 

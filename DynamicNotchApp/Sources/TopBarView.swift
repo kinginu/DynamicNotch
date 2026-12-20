@@ -73,7 +73,7 @@ struct TopBarSettingsButton: View {
         } label: {
             Image(systemName: "gearshape.fill")
         }
-        .buttonStyle(NookIconButtonStyle(size: 22))
+        .buttonStyle(WidgetsIconButtonStyle(size: 22))
         .help(String(localized: "Settings"))
     }
 }

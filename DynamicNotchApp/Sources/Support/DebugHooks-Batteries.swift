@@ -55,7 +55,7 @@ extension DebugHooks {
         for (name, devices) in cases {
             let count = devices?.count ?? live.count
             let cells = count > BatteriesWidgetLayout.rowsPerColumn ? BatteriesWidgetLayout.twoColumnCells : BatteriesWidgetLayout.oneColumnCells
-            WidgetSnapshotter.widget("batteries-\(name)", in: dir, width: cells * NookWidgetLayout.cell) {
+            WidgetSnapshotter.widget("batteries-\(name)", in: dir, width: cells * NotchWidgetLayout.cell) {
                 BatteriesWidgetView(previewDevices: devices)
             }
         }

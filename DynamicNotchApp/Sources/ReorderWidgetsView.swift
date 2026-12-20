@@ -4,17 +4,17 @@ import SwiftUI
 import Combine
 import Observation
 // Lists the Nook widgets in order and lets the
-// user move them (NookSettings.widgets).
+// user move them (WidgetsSettings.widgets).
 struct ReorderWidgetsView: View {
-    @StoredSetting(.nookSettings) private var nookSettings
+    @StoredSetting(.widgetsSettings) private var widgetsSettings
 
     var body: some View {
         List {
-            ForEach(nookSettings.widgets) { widget in
+            ForEach(widgetsSettings.widgets) { widget in
                 Label(widget.name, systemImage: widget.icon)
             }
             .onMove { from, to in
-                nookSettings.widgets.move(fromOffsets: from, toOffset: to)
+                widgetsSettings.widgets.move(fromOffsets: from, toOffset: to)
             }
         }
         .frame(minHeight: 120)

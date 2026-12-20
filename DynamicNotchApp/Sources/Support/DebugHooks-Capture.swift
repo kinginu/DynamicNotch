@@ -21,7 +21,7 @@ extension DebugHooks {
     @MainActor private static func capturePreview(to dir: URL) {
         let manager = CaptureManager.shared
         guard !manager.isBusy else { NSLog("[Capture] busy, preview skipped"); return }
-        let width = NookWidgetLayout.width(of: .capture)
+        let width = NotchWidgetLayout.width(of: .capture)
         let phases: [(String, CaptureManager.Phase, String?)] = [
             ("idle", .idle, nil),
             ("message", .idle, String(localized: "Saved to Desktop")),

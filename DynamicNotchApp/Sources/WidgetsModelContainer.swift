@@ -1,5 +1,5 @@
-// NookModelContainer — the SwiftData container of the Notes widget (`Note`; to-dos live in Apple
-// Reminders), and the `.nookModelContainer()` view modifier that attaches it.
+// WidgetsModelContainer — the SwiftData container of the Notes widget (`Note`; to-dos live in Apple
+// Reminders), and the `.widgetsModelContainer()` view modifier that attaches it.
 import Foundation
 import SwiftData
 import SwiftUI
@@ -10,7 +10,7 @@ private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", 
 /// `NSAttributedStringTransformer` must be registered before the schema is built (`Note.richText`
 /// is `.transformable(by:)`); without a container the widgets' `@Query` traps. Falls back to an
 /// in-memory store, then to nil (views without data).
-enum NookModelContainer {
+enum WidgetsModelContainer {
     /// `~/Library/Application Support/<bundle id>/Nook.store`. SwiftData's default
     /// (`Application Support/default.store`) is shared by every app — and every development
     /// instance (…DynamicNotch.dev-*) — that uses the default name.
@@ -48,9 +48,9 @@ enum NookModelContainer {
 }
 
 extension View {
-    /// Attaches `NookModelContainer.shared` when it could be created.
-    @ViewBuilder func nookModelContainer() -> some View {
-        if let container = NookModelContainer.shared {
+    /// Attaches `WidgetsModelContainer.shared` when it could be created.
+    @ViewBuilder func widgetsModelContainer() -> some View {
+        if let container = WidgetsModelContainer.shared {
             self.modelContainer(container)
         } else {
             self

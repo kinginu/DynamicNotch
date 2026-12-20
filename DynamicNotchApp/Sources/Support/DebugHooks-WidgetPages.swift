@@ -21,12 +21,12 @@
 import AppKit
 import SwiftUI
 
-extension NookGridInteraction {
+extension WidgetsGridInteraction {
     /// Live grids (one per open notch window).
-    static let live = NSHashTable<NookGridInteraction>.weakObjects()
+    static let live = NSHashTable<WidgetsGridInteraction>.weakObjects()
 }
 
-enum NookWidgetPagesDebug {
+enum NotchWidgetPagesDebug {
     private static let commands: [(name: String, usage: String, summary: String)] = [
         ("pages", "pages:<a,b|c|>", "set the Nook widget pages (raw values; | separates pages, empty part = empty page)"),
         ("page", "page:<n|next|prev>", "show Nook page n (0-based)"),
@@ -48,22 +48,22 @@ enum NookWidgetPagesDebug {
     }
 
     /// The grid on the main screen's notch window (else any).
-    @MainActor private static var grid: NookGridInteraction? {
-        let all = NookGridInteraction.live.allObjects
+    @MainActor private static var grid: WidgetsGridInteraction? {
+        let all = WidgetsGridInteraction.live.allObjects
         return all.first { $0.window?.screen == NSScreen.main } ?? all.first
     }
 
     @MainActor private static func handle(_ verb: String, _ arg: String) {
-        let pager = NookWidgetPager.shared
+        let pager = NotchWidgetPager.shared
         switch verb {
         case "pages":
             let pages = arg.split(separator: "|", omittingEmptySubsequences: false).map { part in
-                part.split(separator: ",").compactMap { NookWidget(rawValue: String($0)) }
+                part.split(separator: ",").compactMap { NotchWidget(rawValue: String($0)) }
             }
-            SettingsStore[.nookSettings].pages = pages
+            SettingsStore[.widgetsSettings].pages = pages
             log("pages set")
         case "page":
-            let count = pager.pages(SettingsStore[.nookSettings]).count
+            let count = pager.pages(SettingsStore[.widgetsSettings]).count
             let current = pager.pageIndex(count: count)
             let target = arg == "next" ? current + 1 : arg == "prev" ? current - 1 : (Int(arg) ?? current)
             pager.show(page: target, count: count)
@@ -121,7 +121,7 @@ enum NookWidgetPagesDebug {
             NSApp.appearance = arg == "dark" ? NSAppearance(named: .darkAqua) : arg == "light" ? NSAppearance(named: .aqua) : nil
         case "settingsshot":
             // Settings ▸ Widgets ▸ Manage, moved off screen at once (development instance), in dark then light
-            NookSettingsNavigation.shared.tab = .widgets
+            WidgetsSettingsNavigation.shared.tab = .widgets
             WindowsManager.shared.showSettings(pane: AppSettings.PaneIdentifier("nook"))
             let dir = URL(fileURLWithPath: arg)
             func offscreen() {
@@ -156,7 +156,7 @@ enum NookWidgetPagesDebug {
                 t += s
                 let at = last, until = t
                 // AppKit sends mouse-dragged events only on movement; a hold sends none
-                after(t) { NSLog("[WidgetPages] drag waited to %.2f at %@ lifted=%@", until, NSStringFromPoint(at), NookWidgetPager.shared.dragged?.rawValue ?? "-") }
+                after(t) { NSLog("[WidgetPages] drag waited to %.2f at %@ lifted=%@", until, NSStringFromPoint(at), NotchWidgetPager.shared.dragged?.rawValue ?? "-") }
             } else if let p = point(token) {
                 let from = last
                 for i in 1...8 {
@@ -175,7 +175,7 @@ enum NookWidgetPagesDebug {
         after(t + 0.6) { log("drag done") }
     }
 
-    @MainActor private static var pager: NookWidgetPager { .shared }
+    @MainActor private static var pager: NotchWidgetPager { .shared }
 
     private static func point(_ s: String) -> CGPoint? {
         let v = s.split(separator: ",").compactMap { Double($0) }
@@ -183,7 +183,7 @@ enum NookWidgetPagesDebug {
     }
 
     /// Post a mouse event at a grid point of `g` through NSApp.sendEvent (the local monitors see it).
-    @MainActor private static func post(_ type: NSEvent.EventType, at p: CGPoint, in g: NookGridInteraction,
+    @MainActor private static func post(_ type: NSEvent.EventType, at p: CGPoint, in g: WidgetsGridInteraction,
                                         modifiers: NSEvent.ModifierFlags = []) {
         guard let window = g.window else { return }
         let h = window.contentView?.bounds.height ?? window.frame.height
@@ -198,18 +198,18 @@ enum NookWidgetPagesDebug {
         DispatchQueue.main.asyncAfter(deadline: .now() + s) { MainActor.assumeIsolated { block() } }
     }
 
-    private static func describe(_ pages: [[NookWidget]]?) -> String {
+    private static func describe(_ pages: [[NotchWidget]]?) -> String {
         guard let pages else { return "nil" }
         return pages.map { $0.map(\.rawValue).joined(separator: ",") }.joined(separator: " | ")
     }
 
     @MainActor private static func log(_ what: String) {
-        let s = SettingsStore[.nookSettings]
-        let pager = NookWidgetPager.shared
+        let s = SettingsStore[.widgetsSettings]
+        let pager = NotchWidgetPager.shared
         NSLog("[WidgetPages] %@: widgets=%@ widgetPages=%@ pages=%@ current=%d dragged=%@ draft=%@ interacting=%d",
               what, s.widgets.map(\.rawValue).joined(separator: ","), describe(s.widgetPages), describe(s.pages),
               pager.currentPage, pager.dragged?.rawValue ?? "-", describe(pager.draftPages), pager.isInteracting ? 1 : 0)
-        for g in NookGridInteraction.live.allObjects {
+        for g in WidgetsGridInteraction.live.allObjects {
             let geo = g.geometry()
             let cells = geo.pages.indices.flatMap { p in geo.pages[p].indices.map { i in
                 "\(geo.pages[p][i].rawValue)@p\(p):\(Int(geo.cellFrame(page: p, index: i).minX))+\(Int(geo.cellFrame(page: p, index: i).width))" } }

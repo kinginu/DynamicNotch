@@ -1,4 +1,4 @@
-// Focus (Pomodoro) widget (2026-10-20): `NookWidget.pomodoro`, 4 grid cells (200 pt).
+// Focus (Pomodoro) widget (2026-10-20): `NotchWidget.pomodoro`, 4 grid cells (200 pt).
 //
 //   - session: phase chip (green Focus / blue Short·Long Break) and today's completed count, a
 //     progress ring with the remaining time and the cycle's session dots, the optional task label,
@@ -29,8 +29,8 @@ struct PomodoroWidgetView: View {
             }
         }
         .animation(spring, value: store.alertPhase)
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
     }
 }
 
@@ -50,7 +50,7 @@ struct PomodoroSessionView: View {
                 .font(.callout)
                 .lineLimit(1)
                 .padding(.horizontal, 10)
-                .frame(height: NookWidgetMetrics.controlHeight)
+                .frame(height: NotchWidgetMetrics.controlHeight)
                 .background(Capsule().fill(.quinary))
                 .accessibilityLabel(Text("Task"))
             controls
@@ -165,9 +165,9 @@ struct PomodoroAlertView: View {
     private var next: PomodoroPhase { store.phase }
 
     var body: some View {
-        VStack(spacing: NookWidgetMetrics.spacing) {
+        VStack(spacing: NotchWidgetMetrics.spacing) {
             Spacer(minLength: 0)
-            NookAlertBell(tint: ended.tint, diameter: 56)
+            WidgetsAlertBell(tint: ended.tint, diameter: 56)
             VStack(spacing: 1) {
                 (ended == .focus ? Text("Focus Done") : Text("Break Over"))
                     .font(.headline)
@@ -321,12 +321,12 @@ enum PomodoroGalleryDebug {
 
     static func render(to dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let previousGlass = NookGlass.forceFallback
-        NookGlass.forceFallback = true
-        defer { NookGlass.forceFallback = previousGlass }
+        let previousGlass = WidgetsGlass.forceFallback
+        WidgetsGlass.forceFallback = true
+        defer { WidgetsGlass.forceFallback = previousGlass }
 
-        let width = NookWidgetLayout.width(of: .pomodoro)
-        let height = NookWidgetLayout.cellHeight
+        let width = NotchWidgetLayout.width(of: .pomodoro)
+        let height = NotchWidgetLayout.cellHeight
         let states: [(String, PomodoroStore)] = [
             ("idle", store(.focus, .idle, remaining: 1500, total: 1500, completed: 0, today: 0)),
             ("running", store(.focus, .running, remaining: 1093, total: 1500, completed: 2, today: 5, label: "Write report")),
@@ -343,7 +343,7 @@ enum PomodoroGalleryDebug {
                     .padding(12)
                     .background(dark ? Color.black : Color(nsColor: .windowBackgroundColor))
                     .environment(\.colorScheme, dark ? .dark : .light)
-                NookWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: width + 24, height: height + 24),
+                NotchWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: width + 24, height: height + 24),
                                             to: dir.appendingPathComponent("pomodoro-\(name)-\(dark ? "dark" : "light").png"), tag: "[PomodoroGallery]")
             }
         }
@@ -353,7 +353,7 @@ enum PomodoroGalleryDebug {
                 .frame(width: 480, height: 520)
                 .background(Color(nsColor: .windowBackgroundColor))
                 .environment(\.colorScheme, dark ? .dark : .light)
-            NookWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: 480, height: 520),
+            NotchWidgetSnapshot.writePNG(view, dark: dark, size: CGSize(width: 480, height: 520),
                                         to: dir.appendingPathComponent("pomodoro-settings-\(dark ? "dark" : "light").png"), tag: "[PomodoroGallery]")
         }
 
@@ -383,7 +383,7 @@ enum PomodoroGalleryDebug {
             .padding(12)
             .background(Color(white: 0.35))
             .environment(\.colorScheme, .dark)
-            NookWidgetSnapshot.writePNG(row, dark: true, size: CGSize(width: notch.width + 2 * side + 24, height: notch.height + 8 + 24),
+            NotchWidgetSnapshot.writePNG(row, dark: true, size: CGSize(width: notch.width + 2 * side + 24, height: notch.height + 8 + 24),
                                         to: dir.appendingPathComponent("pomodoro-notch-\(name).png"), tag: "[PomodoroGallery]")
         }
     }

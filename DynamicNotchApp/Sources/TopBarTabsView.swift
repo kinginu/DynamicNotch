@@ -14,16 +14,16 @@ struct TopBarTabsView: View {
     // Current active notch mode
     @Environment(\.notchMode) private var notchMode: DynamicNotchState.NotchMode?
     // this screen's notch state (per-screen states)
-    @Environment(\.dynamicNotchState) private var envNookState
+    @Environment(\.dynamicNotchState) private var envDynamicNotchState
 
     // All available modes for tabs
-    private let modes: [DynamicNotchState.NotchMode] = [.nook, .tray] // real NotchMode cases
+    private let modes: [DynamicNotchState.NotchMode] = [.widgets, .files] // real NotchMode cases
 
     // Namespace for matched geometry animation
     @Namespace private var namespace
 
     private var activeMode: DynamicNotchState.NotchMode {
-        notchMode == .tray || notchMode == .dragging ? .tray : .nook
+        notchMode == .files || notchMode == .dragging ? .files : .widgets
     }
 
     // MARK: - Body
@@ -46,7 +46,7 @@ struct TopBarTabsView: View {
                     namespace: namespace
                 ) {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
-                        (envNookState ?? .shared).select(mode)
+                        (envDynamicNotchState ?? .shared).select(mode)
                     }
                 }
             }
@@ -55,11 +55,11 @@ struct TopBarTabsView: View {
     }
 
     static func icon(for mode: DynamicNotchState.NotchMode) -> String {
-        mode == .tray ? "folder.fill" : "square.grid.2x2.fill"
+        mode == .files ? "folder.fill" : "square.grid.2x2.fill"
     }
 
     static func label(for mode: DynamicNotchState.NotchMode) -> String {
-        mode == .tray ? String(localized: "Files") : String(localized: "Widgets")
+        mode == .files ? String(localized: "Files") : String(localized: "Widgets")
     }
 
     // MARK: - getHeight

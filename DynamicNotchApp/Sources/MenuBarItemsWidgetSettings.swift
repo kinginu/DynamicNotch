@@ -20,7 +20,7 @@ struct MenuBarItemsWidgetSettings: Preferences, WidgetPrefs, Codable, Equatable,
 
     static let `default` = MenuBarItemsWidgetSettings()
 
-    var gridSizeType: NookWidget.NookGridSizeType { .small }   // width: NookWidgetLayout.cells (5 = 250 pt)
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .small }   // width: NotchWidgetLayout.cells (5 = 250 pt)
 
     init() {}
 

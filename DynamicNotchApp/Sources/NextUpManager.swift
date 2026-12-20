@@ -142,7 +142,7 @@ final class NextUpManager {
     var hasAccess: Bool { calendarManager.hasReadAccess }
 
     /// The Next Up widget is in the Nook.
-    private var isInNook: Bool { presence.isInNook }
+    private var isInWidgets: Bool { presence.isInWidgets }
 
     /// Called once at launch (LiveActivitiesStartup) so the activity works with the notch closed.
     /// Only watches the settings and the layout; the presence runs the queries / timers while the
@@ -230,7 +230,7 @@ final class NextUpManager {
 
     /// Re-queries EventKit off the main thread.
     func refresh() {
-        guard hasAccess, isInNook else {
+        guard hasAccess, isInWidgets else {
             if !items.isEmpty { items = [] }
             evaluateActivity()
             return
@@ -303,7 +303,7 @@ final class NextUpManager {
     /// Shows `.nextUp` from `leadMinutes` before a timed event until 2 min after its start.
     func evaluateActivity(now: Date = Date()) {
         var next: NextUpItem? = nil
-        if settings.showLiveActivity, hasAccess, isInNook {
+        if settings.showLiveActivity, hasAccess, isInWidgets {
             let lead = TimeInterval(max(1, settings.leadMinutes) * 60)
             next = items.first { item in
                 !item.isAllDay && !dismissed.contains(item.id)

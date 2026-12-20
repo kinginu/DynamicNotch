@@ -1,4 +1,4 @@
-// Next Up widget (2026-10-20, NookWidget.nextUp): the next 1–3 calendar events with a live
+// Next Up widget (2026-10-20, NotchWidget.nextUp): the next 1–3 calendar events with a live
 // countdown ("in 12 min", "now · 23 min left"), title, calendar colour dot, time range, location,
 // and a Join button when the event carries a Zoom / Meet / Teams / Webex / FaceTime link (opened
 // in the default browser). While the closed-notch activity is up, the header shows a button that
@@ -15,7 +15,7 @@ struct NextUpWidgetView: View {
     private var manager: NextUpManager { .shared }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             if previewItems == nil && !manager.hasAccess {
                 accessView
             } else {
@@ -24,7 +24,7 @@ struct NextUpWidgetView: View {
                     let rows = previewItems.map { Array($0.prefix(3)) } ?? manager.visibleItems(at: now)
                     header(count: rows.count)
                     if rows.isEmpty {
-                        NookWidgetEmptyState(
+                        NotchWidgetEmptyState(
                             systemImage: "calendar.badge.checkmark",
                             title: String(localized: "Nothing coming up"),
                             message: String(localized: "No events in the next \(manager.settings.lookaheadHours) h")
@@ -42,8 +42,8 @@ struct NextUpWidgetView: View {
                 }
             }
         }
-        .nookWidgetFrame()
-        .nookWidgetGalleryHook()
+        .notchWidgetFrame()
+        .notchWidgetGalleryHook()
         .onAppear {
             guard previewItems == nil else { return }
             CalendarManager.shared.refreshAuthorizationStatus()
@@ -59,7 +59,7 @@ struct NextUpWidgetView: View {
                 .lineLimit(1)
             Spacer(minLength: 4)
             if previewActivity || manager.activityItem != nil {
-                NookRoundIconButton(systemImage: "bell.slash", label: Text("Dismiss notch reminder"), diameter: 20) {
+                WidgetsRoundIconButton(systemImage: "bell.slash", label: Text("Dismiss notch reminder"), diameter: 20) {
                     manager.dismissActivity()
                 }
             }
@@ -69,7 +69,7 @@ struct NextUpWidgetView: View {
     @ViewBuilder
     private var accessView: some View {
         let status = CalendarManager.shared.authorizationStatus
-        NookWidgetEmptyState(
+        NotchWidgetEmptyState(
             systemImage: "clock.badge",
             title: status == .notDetermined ? String(localized: "See what's next") : String(localized: "No access to Calendar"),
             message: status == .notDetermined ? String(localized: "Your next events appear here.") : nil,
@@ -157,13 +157,13 @@ struct NextUpRowView: View {
                         .lineLimit(1)
                 }
                 .controlSize(.small)
-                .nookButtonStyle(prominent: isFirst && (startsSoon || item.isInProgress(at: now)))
+                .widgetsButtonStyle(prominent: isFirst && (startsSoon || item.isInProgress(at: now)))
                 .help(Text("Join \(meeting.service.displayName)"))
             }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, isFirst ? 7 : 5)
-        .nookCard(cornerRadius: NookWidgetMetrics.rowCornerRadius, highlighted: isFirst)
+        .widgetsCard(cornerRadius: NotchWidgetMetrics.rowCornerRadius, highlighted: isFirst)
         .accessibilityElement(children: .combine)
     }
 }

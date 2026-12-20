@@ -3,7 +3,7 @@
 // glue on top of FanControlUI (`import FanControlUI`).
 //
 // The Fan Control Nook widget. Dispatched from the Nook grid
-// for `NookWidget.fanControl` (fan-control-integration.md (b)).
+// for `NotchWidget.fanControl` (fan-control-integration.md (b)).
 //
 // Layouts (DynamicNotch width = gridSizeType × 50 pt, cell height ≈ 202 pt):
 //   - medium (2x1, 100 pt): header, fans stacked, then the profile list (all seven
@@ -25,7 +25,7 @@
 // (`FanControlManager.controlTemperature(for:)`), so Boost draws its real curve.
 // `FanCurveView`, `FanControlSelectionPill`, `FanControlProfiles` and `FanControlFormatting` come
 // from FanControlUI (shared with the settings pane); the appear / disappear fallback for "Pause
-// When Nook Is Hidden" is `FanControlWidgetPresence` (FanControlNookHooks.swift).
+// When Nook Is Hidden" is `FanControlWidgetPresence` (FanControlWidgetsHooks.swift).
 
 import SwiftUI
 import FanControlCore
@@ -71,7 +71,7 @@ struct FanControlWidgetView: View {
     }
 
     // Widget restyle (2026-10-20): typography / spacing / colours follow the other Nook widgets
-    // (DynamicNotchApp NookWidgetChrome: 8 pt vertical inset, subheadline-semibold secondary
+    // (DynamicNotchApp NotchWidgetChrome: 8 pt vertical inset, subheadline-semibold secondary
     // header, quaternary RPM track, hierarchical empty state).
     var body: some View {
         content

@@ -4,11 +4,11 @@ import SwiftUI
 import Combine
 import Observation
 // The Nook "Media Player" widget. The width comes from the widget grid
-//   (NookWidgetLayout: .doubleWide = 250 pt); the view fills the cell it is given.
+//   (NotchWidgetLayout: .doubleWide = 250 pt); the view fills the cell it is given.
 
 struct MediaPlayerWidgetView: View {
 
-    @Environment(\.nookSettings) private var nookSettings
+    @Environment(\.widgetsSettings) private var widgetsSettings
 
     @Environment(\.mediaWidgetSettings) private var mediaWidgetSettings
 
@@ -28,8 +28,8 @@ struct MediaPlayerWidgetView: View {
             }
         }
         .animation(.smooth(duration: 0.3), value: mediaManager.track == Track.empty)
-        .nookWidgetFrame(alignment: .center)
+        .notchWidgetFrame(alignment: .center)
         .foregroundStyle(.primary)
-        .nookWidgetGalleryHook()
+        .notchWidgetGalleryHook()
     }
 }

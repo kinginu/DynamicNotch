@@ -3,6 +3,6 @@ import AppKit
 import SwiftUI
 import Combine
 import Observation
-struct TrayKey: EnvironmentKey {
-    static let defaultValue: Tray? = nil
+struct FilesStoreKey: EnvironmentKey {
+    static let defaultValue: FilesStore? = nil
 }

@@ -158,11 +158,11 @@ struct AutomationCommandParseTests {
     }
 
     @Test(arguments: [
-        ("keepAwake", NookWidget.keepAwake), ("keep-awake", .keepAwake), ("Keep%20Awake", .keepAwake),
+        ("keepAwake", NotchWidget.keepAwake), ("keep-awake", .keepAwake), ("Keep%20Awake", .keepAwake),
         ("pomodoro", .pomodoro), ("focus", .pomodoro), ("camera", .mirror), ("mirror", .mirror),
         ("todos", .reminders), ("world-clock", .worldClocks), ("COLOR_PICKER", .colorPicker), ("timer", .timer),
     ])
-    func widgetShow(raw: String, expected: NookWidget) {
+    func widgetShow(raw: String, expected: NotchWidget) {
         #expect(command("dynamicnotch://widget/\(raw)/show") == .widgetShow(expected))
     }
 
@@ -284,7 +284,7 @@ struct FanProfileReferenceTests {
 
 @MainActor
 private final class FakeActions: AutomationActions {
-    var nookWidgets: [NookWidget] = [.keepAwake, .pomodoro, .timer]
+    var notchWidgets: [NotchWidget] = [.keepAwake, .pomodoro, .timer]
     var isFanControlAvailable = true
     var isFanControlEnabled = true
     var isCaptureIdle = true
@@ -312,7 +312,7 @@ private final class FakeActions: AutomationActions {
     }
     func openNotch() { log.append("open") }
     func closeNotch() { log.append("close") }
-    func showWidget(_ widget: NookWidget) { log.append("show:\(widget.rawValue)") }
+    func showWidget(_ widget: NotchWidget) { log.append("show:\(widget.rawValue)") }
     func capture(_ kind: CaptureKind) { log.append("capture:\(kind.rawValue)") }
     func keepAwakeOn(_ duration: KeepAwakeDuration?) -> Bool {
         log.append("awake:on:\(duration?.rawValue ?? "last")")
@@ -362,10 +362,10 @@ struct CommandRouterTests {
         #expect(await router.perform(.timerStop(label: nil)) == .success("No timers running"))
     }
 
-    @Test func widgetShowNeedsTheWidgetInTheNook() async {
+    @Test func widgetShowNeedsTheWidgetInWidgets() async {
         let fake = FakeActions()
         let router = CommandRouter(actions: fake)
-        #expect(await router.perform(.widgetShow(.calendar), source: .url) == .failure(.widgetNotInNook("Calendar")))
+        #expect(await router.perform(.widgetShow(.calendar), source: .url) == .failure(.widgetNotInWidgets("Calendar")))
         #expect(await router.perform(.widgetShow(.timer), source: .url) == .success("Showing Timer"))
         #expect(fake.log == ["show:timer"])
     }
@@ -380,8 +380,8 @@ struct CommandRouterTests {
         #expect(fake.log == ["awake:on:last", "awake:on:twoHours", "awake:off"])
         fake.keepAwakeSucceeds = false
         if case .failure(.failed) = await router.perform(.keepAwake(.on(nil))) {} else { Issue.record("assertion failure must be reported") }
-        fake.nookWidgets = []
-        #expect(await router.perform(.keepAwake(.off)) == .failure(.widgetNotInNook("Keep Awake")))
+        fake.notchWidgets = []
+        #expect(await router.perform(.keepAwake(.off)) == .failure(.widgetNotInWidgets("Keep Awake")))
     }
 
     @Test func pomodoroPolicy() async {
@@ -392,8 +392,8 @@ struct CommandRouterTests {
         fake.isPomodoroRunning = true
         #expect(await router.perform(.pomodoro(.start)) == .success("Focus session already running"))
         #expect(fake.log == ["pomodoro:start"])
-        fake.nookWidgets = [.keepAwake]
-        #expect(await router.perform(.pomodoro(.skip)) == .failure(.widgetNotInNook("Focus")))
+        fake.notchWidgets = [.keepAwake]
+        #expect(await router.perform(.pomodoro(.skip)) == .failure(.widgetNotInWidgets("Focus")))
     }
 
     @Test func captureWhenBusy() async {

@@ -6,15 +6,15 @@ import Observation
 
 // Row for one file of a stack (icon, name, remove button; draggable). Kept for
 //   API completeness; the stack tile unstacks instead of listing rows in a popover.
-struct TrayStackFileRowView: View {
-    var file: TrayFile
+struct FilesStackFileRowView: View {
+    var file: FilesItem
     var onRemove: () -> Void
     @State private var isHovering: Bool = false
 
     var body: some View {
         HStack(spacing: 8) {
             FileDraggableView(urls: [file.url]) {
-                TrayFileIconView(file: file)
+                FilesItemIconView(file: file)
                     .frame(width: 32, height: 32)
             }
             Text(file.name)

@@ -5,7 +5,7 @@ struct LiveActivitiesGeneralSettingsTabView: View {
     @StoredSetting(.liveActivitiesSettings) private var settings
 
     /// Activities the user can switch off (system-driven / safety ones are not listed).
-    static let configurable: [LiveActivity] = [.media, .battery, .calendar, .nextUp, .tray, .timerExpired]
+    static let configurable: [LiveActivity] = [.media, .battery, .calendar, .nextUp, .files, .timerExpired]
 
     var body: some View {
         SettingsForm {

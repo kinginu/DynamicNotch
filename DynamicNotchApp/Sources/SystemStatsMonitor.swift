@@ -1,4 +1,4 @@
-// Sampler of the System widget (NookWidget.systemStats, 2026-10-20).
+// Sampler of the System widget (NotchWidget.systemStats, 2026-10-20).
 //
 // Public, read-only sources only (no private frameworks, no helper, no SMC):
 //   CPU      host_processor_info(PROCESSOR_CPU_LOAD_INFO) tick deltas, total and per cluster

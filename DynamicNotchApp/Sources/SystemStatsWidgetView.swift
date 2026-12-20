@@ -1,7 +1,7 @@
-// The System Nook widget (NookWidget.systemStats, 2026-10-20). 5 grid cells (250 pt) × the
+// The System Nook widget (NotchWidget.systemStats, 2026-10-20). 5 grid cells (250 pt) × the
 // 202 pt row.
 //
-// Layout (Apple-style, NookWidgetChrome conventions; like the Temperature widget):
+// Layout (Apple-style, NotchWidgetChrome conventions; like the Temperature widget):
 //   header   gauge + "System", the sparkline window ("2 min") on the right
 //   rows     CPU (total; E/P cluster split), GPU (IOAccelerator utilisation), Memory (used of
 //            total; swap + compressed; sparkline coloured by memory pressure green / yellow / red),
@@ -41,10 +41,10 @@ struct SystemStatsWidgetView: View {
         let now = all.last?.date ?? Date()
         let window = settings.historySeconds
         let shown = all.filter { $0.date >= now.addingTimeInterval(-window) }
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
             header(window: window)
             if rows.isEmpty {
-                NookWidgetEmptyState(systemImage: "gauge.with.dots.needle.33percent",
+                NotchWidgetEmptyState(systemImage: "gauge.with.dots.needle.33percent",
                                      title: String(localized: "No rows selected"),
                                      message: String(localized: "Choose rows in Settings ▸ Widgets ▸ Manage ▸ System."))
             } else {
@@ -144,14 +144,14 @@ struct SystemStatsWidgetView: View {
                          yStart: .value("Base", base),
                          yEnd: .value("Value", point.value),
                          series: .value("Series", point.series))
-                    .foregroundStyle(NookSparklineStyle.areaGradient(point.color, top: 0.35, bottom: 0.03))
+                    .foregroundStyle(WidgetsSparklineStyle.areaGradient(point.color, top: 0.35, bottom: 0.03))
                     .interpolationMethod(.monotone)
             }
             LineMark(x: .value("Time", point.date),
                      y: .value("Value", point.value),
                      series: .value("Series", point.series))
                 .foregroundStyle(point.color)
-                .lineStyle(NookSparklineStyle.lineStroke)
+                .lineStyle(WidgetsSparklineStyle.lineStroke)
                 .interpolationMethod(.monotone)
         }
     }
@@ -226,7 +226,7 @@ struct SystemStatsWidgetView: View {
         }
         .chartXScale(domain: now.addingTimeInterval(-window)...now)
         .chartYScale(domain: domain)
-        .nookSparklineChrome(cornerRadius: 4, plotFill: .quinary,
+        .widgetsSparklineChrome(cornerRadius: 4, plotFill: .quinary,
                              showsPlaceholder: !hasData, placeholder: Text("Collecting…"),
                              placeholderFont: .system(size: 9))
         .frame(maxWidth: .infinity, maxHeight: .infinity)

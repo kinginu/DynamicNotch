@@ -1,6 +1,6 @@
 // Batteries widget (2026-10-20), like macOS Notification Center's Batteries widget: one row
 // per device — device icon, name, percentage and a battery glyph (charging bolt, red when low).
-// Apple-style per Support/NookWidgetChrome.swift. Up to `BatteriesWidgetLayout.rowsPerColumn` rows
+// Apple-style per Support/NotchWidgetChrome.swift. Up to `BatteriesWidgetLayout.rowsPerColumn` rows
 // fit one column (4 grid cells, 200 pt); more devices use two columns (8 cells, 400 pt), beyond
 // that the list scrolls. Data: BatteryDevicesManager.
 import SwiftUI
@@ -12,7 +12,7 @@ enum BatteriesWidgetLayout {
     static let oneColumnCells: CGFloat = 4
     static let twoColumnCells: CGFloat = 8
 
-    /// Grid cells for the devices currently shown (NookWidgetLayout.cells(of: .batteries)).
+    /// Grid cells for the devices currently shown (NotchWidgetLayout.cells(of: .batteries)).
     static func preferredCells() -> CGFloat {
         guard Thread.isMainThread else { return oneColumnCells }
         return MainActor.assumeIsolated {
@@ -31,10 +31,10 @@ struct BatteriesWidgetView: View {
     private var devices: [BatteryDevice] { settings.visible(previewDevices ?? manager.devices) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: NookWidgetMetrics.stackSpacing) {
-            NookWidgetHeader("Batteries", systemImage: "battery.100percent")
+        VStack(alignment: .leading, spacing: NotchWidgetMetrics.stackSpacing) {
+            NotchWidgetHeader("Batteries", systemImage: "battery.100percent")
             if devices.isEmpty {
-                NookWidgetEmptyState(
+                NotchWidgetEmptyState(
                     systemImage: "battery.0percent",
                     title: String(localized: "No batteries"),
                     message: manager.lastRefresh == nil && previewDevices == nil ? nil
@@ -44,7 +44,7 @@ struct BatteriesWidgetView: View {
                 list
             }
         }
-        .nookWidgetFrame()
+        .notchWidgetFrame()
         .onAppear { if previewDevices == nil { manager.setVisible(true) } }
         .onDisappear { if previewDevices == nil { manager.setVisible(false) } }
         .onChange(of: settings.refreshInterval) { _, _ in manager.reschedule() }
@@ -54,7 +54,7 @@ struct BatteriesWidgetView: View {
     private var list: some View {
         let twoColumns = devices.count > BatteriesWidgetLayout.rowsPerColumn
         let columns = twoColumns
-            ? [GridItem(.flexible(), spacing: NookWidgetMetrics.spacing), GridItem(.flexible(), spacing: NookWidgetMetrics.spacing)]
+            ? [GridItem(.flexible(), spacing: NotchWidgetMetrics.spacing), GridItem(.flexible(), spacing: NotchWidgetMetrics.spacing)]
             : [GridItem(.flexible())]
         ScrollView(.vertical, showsIndicators: false) {
             // column-major order in two columns would need a fixed split; row-major keeps the
@@ -75,7 +75,7 @@ struct BatteryDeviceRow: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            NookIconBadge(systemImage: device.kind.systemImage, diameter: 24, symbolSize: 12)
+            WidgetsIconBadge(systemImage: device.kind.systemImage, diameter: 24, symbolSize: 12)
             Text(device.name)
                 .font(.subheadline)
                 .foregroundStyle(.primary)

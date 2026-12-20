@@ -7,9 +7,9 @@ import Observation
 import Foundation
 import SwiftUI
 
-// MARK: - NookWidget
+// MARK: - NotchWidget
 
-enum NookWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hashable, Identifiable, RawRepresentable {
+enum NotchWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hashable, Identifiable, RawRepresentable {
 
     case calendar      /* tag 0, icon "calendar" */
     case media         /* tag 1, icon "music.note" */
@@ -125,7 +125,7 @@ enum NookWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hashab
         }
     }
 
-    var gridSizeType: NookGridSizeType {
+    var gridSizeType: WidgetsGridSizeType {
         switch self {
         case .calendar:   return .small
         case .media:      return .doubleWide  // 2-wide x 1-tall
@@ -139,27 +139,27 @@ enum NookWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hashab
             return SettingsStore[.fanControlWidgetSettings].gridSize == .doubleWide ? .doubleWide : .medium
         #endif
         case .clipboard:  return .small
-        case .menuBarItems: return .small      // width: NookWidgetLayout.cells (5 = 250 pt)
+        case .menuBarItems: return .small      // width: NotchWidgetLayout.cells (5 = 250 pt)
         case .reminders:  return .small
         case .storage:    return .small          // width: StorageWidgetLayout (4 cells)
         case .systemStats: return .doubleWide     // 5 cells (250 pt)
         case .capture:    return .small
-        case .nextUp:     return .small         // width: NookWidgetLayout (5 cells)
+        case .nextUp:     return .small         // width: NotchWidgetLayout (5 cells)
         #if canImport(FanControlKit) // fan-control-integration.md (a): 5 cells (250 pt)
         case .temperature: return .doubleWide
         #endif
         case .batteries:  return .small        // width: BatteriesWidgetLayout (4 or 8 cells)
-        case .calculator: return .small        // width: NookWidgetLayout.cells (5 = 250 pt)
+        case .calculator: return .small        // width: NotchWidgetLayout.cells (5 = 250 pt)
         case .bluetooth:  return .small
-        case .pomodoro:   return .small        // width: NookWidgetLayout (4 cells)
-        case .weather:    return .small          // width: NookWidgetLayout.cells (4 cells)
-        case .network:    return .small        // width: 4 cells (NookWidgetLayout)
+        case .pomodoro:   return .small        // width: NotchWidgetLayout (4 cells)
+        case .weather:    return .small          // width: NotchWidgetLayout.cells (4 cells)
+        case .network:    return .small        // width: 4 cells (NotchWidgetLayout)
         case .audioDevices: return .small      // width: AudioDevicesWidgetLayout (4 or 8 cells)
         case .worldClocks: return .small       // width: WorldClockWidgetLayout (one tile per clock)
-        case .keepAwake:  return .small        // width: 4 cells (NookWidgetLayout)
-        case .colorPicker: return .small       // width: NookWidgetLayout.cells (4 = 200 pt)
+        case .keepAwake:  return .small        // width: 4 cells (NotchWidgetLayout)
+        case .colorPicker: return .small       // width: NotchWidgetLayout.cells (4 = 200 pt)
         case .downloads:  return .small        // width: DownloadsWidgetLayout.cells (5 = 250 pt)
-        case .usage:      return .small        // width: NookWidgetLayout.cells (5 = 250 pt)
+        case .usage:      return .small        // width: NotchWidgetLayout.cells (5 = 250 pt)
         case .displays:   return .small        // width: DisplaysWidgetLayout.cells (5 = 250 pt)
         }
     }
@@ -310,11 +310,11 @@ enum NookWidget: MetaInfo, CaseIterable, Decodable, Encodable, Equatable, Hashab
     }
 }
 
-// MARK: - NookGridSizeType
+// MARK: - WidgetsGridSizeType
 
 // Tags 0=small, 2=medium, 5=doubleWide (2x1 grid)
-extension NookWidget {
-    enum NookGridSizeType: Int, Equatable, Hashable, CaseIterable, CustomStringConvertible {
+extension NotchWidget {
+    enum WidgetsGridSizeType: Int, Equatable, Hashable, CaseIterable, CustomStringConvertible {
         case small      = 0 /* 1x1 cell */
         case medium     = 2 /* 1-wide grid, 2x1 */
         case doubleWide = 5 /* 2-wide x 1-tall, MediaWidget uses this */
@@ -339,7 +339,7 @@ extension FanControlWidgetSettings: Preferences, WidgetPrefs {
     // arguments does not satisfy it.
     init() { self.init(gridSize: .medium) }
 
-    var gridSizeType: NookWidget.NookGridSizeType {
+    var gridSizeType: NotchWidget.WidgetsGridSizeType {
         gridSize == .doubleWide ? .doubleWide : .medium
     }
 }
@@ -348,6 +348,6 @@ extension FanControlWidgetSettings: Preferences, WidgetPrefs {
 extension FanControlTemperatureWidgetSettings: Preferences, WidgetPrefs {
     init() { self.init(historyWindow: .fiveMinutes) }
 
-    var gridSizeType: NookWidget.NookGridSizeType { .doubleWide }
+    var gridSizeType: NotchWidget.WidgetsGridSizeType { .doubleWide }
 }
 #endif

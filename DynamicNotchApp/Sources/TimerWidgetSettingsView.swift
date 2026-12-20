@@ -153,9 +153,9 @@ enum TimerPresetsGalleryDebug {
 
     static func render(to dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let previousGlass = NookGlass.forceFallback
-        NookGlass.forceFallback = true
-        defer { NookGlass.forceFallback = previousGlass }
+        let previousGlass = WidgetsGlass.forceFallback
+        WidgetsGlass.forceFallback = true
+        defer { WidgetsGlass.forceFallback = previousGlass }
 
         // decoding checks: an old value without presets, a longer old list, a short one
         let decoder = JSONDecoder()
@@ -175,9 +175,9 @@ enum TimerPresetsGalleryDebug {
         var noRecents = sample
         noRecents.showRecents = false
         let cases: [(String, TimerWidgetSettings)] = [("defaults", TimerWidgetSettings()), ("custom", sample), ("norecents", noRecents)]
-        let width = NookWidgetLayout.width(of: .timer)
+        let width = NotchWidgetLayout.width(of: .timer)
         for (name, settings) in cases {
-            let store = NookTimersStore(persistent: false)
+            let store = WidgetsTimersStore(persistent: false)
             store.debugSeed([], alerting: false)
             NSLog("[TimerPresets] %@ chips=%@ menuRecents=%ld", name,
                   TimerCreatorView.chipPresets(settings).map { TimerRowView.shortDuration($0.seconds) }.joined(separator: " "),

@@ -6,7 +6,7 @@
 // cycle), today's completed count and an optional task label — all persisted in UserDefaults
 // ("nook_pomodoro_state"), so a running session survives the notch closing and a relaunch.
 //
-// When a phase ends the store rings like the Timer widget (NookTimersStore): the Timer's "When Timer
+// When a phase ends the store rings like the Timer widget (WidgetsTimersStore): the Timer's "When Timer
 // Ends" sound (or Stop Playing / None) repeats every 2.5 s until the alert is stopped, the next
 // phase is started, or the Timer's "Alert Duration" passes. With "Start breaks / focus
 // automatically" the next phase starts at once and the sound plays once (with Stop Playing, the
@@ -73,7 +73,7 @@ final class PomodoroStore {
     @ObservationIgnored private var alertDeadline: Date? = nil
     @ObservationIgnored private var started = false
     @ObservationIgnored private var settingsTask: Task<Void, Never>? = nil
-    @ObservationIgnored private var nookTask: Task<Void, Never>? = nil
+    @ObservationIgnored private var widgetsSettingsTask: Task<Void, Never>? = nil
 
     private let key = "nook_pomodoro_state"
     static let ringInterval: TimeInterval = 2.5
@@ -89,7 +89,7 @@ final class PomodoroStore {
         tickTimer?.invalidate()
         ringTimer?.invalidate()
         settingsTask?.cancel()
-        nookTask?.cancel()
+        widgetsSettingsTask?.cancel()
     }
 
     private var settings: PomodoroWidgetSettings { SettingsStore[.pomodoroWidgetSettings] }
@@ -129,10 +129,10 @@ final class PomodoroStore {
             }
         }
         // the widget (the only place with Stop / Start) left the Nook, or is absent at launch
-        nookTask = Task { @MainActor [weak self] in
-            for await nook in SettingsStore.updates(.nookSettings, initial: true) {
+        widgetsSettingsTask = Task { @MainActor [weak self] in
+            for await widgetsSettings in SettingsStore.updates(.widgetsSettings, initial: true) {
                 guard let self else { return }
-                if !nook.widgets.contains(.pomodoro), self.hasIslandContent || self.ringTimer != nil {
+                if !widgetsSettings.widgets.contains(.pomodoro), self.hasIslandContent || self.ringTimer != nil {
                     self.reset()
                 }
             }

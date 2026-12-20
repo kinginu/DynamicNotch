@@ -1,5 +1,5 @@
 // Tray — the notch's file shelf: files dropped on (or pasted into) the tray, their selection,
-// renaming, stacks, persistence and the `.tray` live activity.
+// renaming, stacks, persistence and the `.files` live activity.
 //
 // Storage: dropped files are copied (Settings ▸ Tray ▸ Copy files, the default) into
 // `~/Library/Caches/<bundle id>/TrayFiles/<UUID>/<original name>`, or referenced in place. The
@@ -20,8 +20,8 @@ private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", 
 
 @MainActor
 @Observable
-final class Tray {
-    static let shared = Tray()
+final class FilesStore {
+    static let shared = FilesStore()
 
     /// Key codes the tray handles (macOS virtual key codes, kVK_*).
     enum KeyCode: UInt16 {
@@ -37,9 +37,9 @@ final class Tray {
     }
 
     /// A tray entry: a single file, or a stack of files dropped together.
-    enum TrayItem: Identifiable {
-        case file(TrayFile)
-        case stack(id: UUID, files: [TrayFile], name: String)
+    enum FilesEntry: Identifiable {
+        case file(FilesItem)
+        case stack(id: UUID, files: [FilesItem], name: String)
 
         var id: AnyHashable {
             switch self {
@@ -52,19 +52,19 @@ final class Tray {
     // MARK: - State
 
     /// Tray contents in display order. Setting it persists the tray and syncs the live activity.
-    var files: [TrayFile] {
+    var files: [FilesItem] {
         get { storedFiles }
         set {
             storedFiles = newValue
             filesDidChange()
         }
     }
-    private var storedFiles: [TrayFile] = []
+    private var storedFiles: [FilesItem] = []
 
-    var selectedFiles: [TrayFile] = []
+    var selectedFiles: [FilesItem] = []
 
     /// The file being renamed and its edited name.
-    var editingFile: (file: TrayFile, newName: String)? = nil
+    var editingFile: (file: FilesItem, newName: String)? = nil
 
     /// Range-selection anchor and moving end (indices into `files`; may be stale, see `validIndex`).
     @ObservationIgnored private var baseFileIndex: Int? = nil
@@ -78,17 +78,17 @@ final class Tray {
     // App-lifetime singleton: the folder monitor is never torn down.
     private init() {
         setupTempDirectory()
-        if SettingsStore[.traySettings].keepFilesAfterQuit {
+        if SettingsStore[.filesSettings].keepFilesAfterQuit {
             storedFiles = loadPersistedFiles() // no persist / live-activity side effects in init
         } else {
             removeAllStoredCopies()
         }
         setupFolderMonitor()
-        // Deferred: inserting the `.tray` live activity re-renders views that read Tray.shared
-        // (TrayFilesCountView); doing it inside the initializer re-entered the `static let shared`
+        // Deferred: inserting the `.files` live activity re-renders views that read FilesStore.shared
+        // (FilesCountView); doing it inside the initializer re-entered the `static let shared`
         // initialization (dispatch_once trap).
         DispatchQueue.main.async {
-            MainActor.assumeIsolated { Tray.shared.updateLiveActivity() }
+            MainActor.assumeIsolated { FilesStore.shared.updateLiveActivity() }
         }
     }
 
@@ -96,15 +96,15 @@ final class Tray {
 
     /// Files grouped into items in tray order (a stack sits where its first file was added, so
     /// items don't jump around between renders); a "stack" of one file is shown as a file.
-    var trayItems: [TrayItem] {
+    var entries: [FilesEntry] {
         let allFiles = storedFiles
-        var grouped: [UUID: [TrayFile]] = [:]
+        var grouped: [UUID: [FilesItem]] = [:]
         for file in allFiles {
             if let stackID = file.stackID {
                 grouped[stackID, default: []].append(file)
             }
         }
-        var result: [TrayItem] = []
+        var result: [FilesEntry] = []
         var emitted = Set<UUID>()
         for file in allFiles {
             if let stackID = file.stackID, let stackFiles = grouped[stackID] {
@@ -122,7 +122,7 @@ final class Tray {
     }
 
     /// "PNGs 3" when all files share an extension, else "5 files".
-    func stackName(for files: [TrayFile]) -> String {
+    func stackName(for files: [FilesItem]) -> String {
         guard !files.isEmpty else { return "0 files" }
         var extensionCounts: [String: Int] = [:]
         for file in files {
@@ -143,7 +143,7 @@ final class Tray {
 
     // MARK: - Adding files
 
-    func addFile(_ file: TrayFile) {
+    func addFile(_ file: FilesItem) {
         withAnimation(.spring(response: 1.0, dampingFraction: 0.5, blendDuration: 0)) {
             guard !storedFiles.contains(where: { $0 == file }) else { return }
             storedFiles.append(file)
@@ -151,32 +151,32 @@ final class Tray {
         filesDidChange()
     }
 
-    /// Copies (TraySettings.copyFiles) or references dropped files; two or more files dropped
+    /// Copies (FilesSettings.copyFiles) or references dropped files; two or more files dropped
     /// together form a stack. Copies go to `<tray>/<UUID>/<original name>` off the main thread
     /// (large files would otherwise freeze the notch); `completion` gets the added files.
-    func addFilesFromURLs(_ urls: [URL], completion: (([TrayFile]) -> Void)? = nil) {
+    func addFilesFromURLs(_ urls: [URL], completion: (([FilesItem]) -> Void)? = nil) {
         let fileURLs = urls.filter(\.isFileURL)
         guard !fileURLs.isEmpty, let tempDir = tempDirectory else { completion?([]); return }
         let stackID: UUID? = fileURLs.count >= 2 ? UUID() : nil
 
-        guard SettingsStore[.traySettings].copyFiles else {
+        guard SettingsStore[.filesSettings].copyFiles else {
             let added = fileURLs.filter { FileManager.default.fileExists(atPath: $0.path) }
-                .map { TrayFile(url: $0, stackID: stackID) }
+                .map { FilesItem(url: $0, stackID: stackID) }
             added.forEach(addFile)
             completion?(added)
             return
         }
 
         Task {
-            let copied = await Self.copyIntoTray(fileURLs, directory: tempDir)
-            let added = copied.map { TrayFile(url: $0, stackID: stackID) }
+            let copied = await Self.copyIntoFiles(fileURLs, directory: tempDir)
+            let added = copied.map { FilesItem(url: $0, stackID: stackID) }
             added.forEach(addFile)
             completion?(added)
         }
     }
 
     /// Copies each file into its own `<directory>/<UUID>/` folder on a background queue.
-    nonisolated private static func copyIntoTray(_ urls: [URL], directory: URL) async -> [URL] {
+    nonisolated private static func copyIntoFiles(_ urls: [URL], directory: URL) async -> [URL] {
         await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 let fileManager = FileManager.default
@@ -201,10 +201,10 @@ final class Tray {
     /// Adds files that already live in the tray folder (generated text / images, received file
     /// promises) without copying them again.
     @discardableResult
-    func adoptFiles(_ urls: [URL]) -> [TrayFile] {
+    func adoptFiles(_ urls: [URL]) -> [FilesItem] {
         let existing = urls.filter { FileManager.default.fileExists(atPath: $0.path) }
         let stackID: UUID? = existing.count >= 2 ? UUID() : nil
-        let added = existing.map { TrayFile(url: $0, stackID: stackID) }
+        let added = existing.map { FilesItem(url: $0, stackID: stackID) }
         added.forEach(addFile)
         return added
     }
@@ -230,7 +230,7 @@ final class Tray {
             addFilesFromURLs(urls)
             return
         }
-        if let generated = TrayDropContent.materialize(pasteboard: pasteboard, into: newItemDirectory()) {
+        if let generated = FilesDropContent.materialize(pasteboard: pasteboard, into: newItemDirectory()) {
             adoptFiles(generated)
         }
     }
@@ -238,7 +238,7 @@ final class Tray {
     // MARK: - Removing files
 
     /// Removes the selection (`currentFile` nil), or `currentFile` if it is selected.
-    func removeSelectedFiles(currentFile: TrayFile?) {
+    func removeSelectedFiles(currentFile: FilesItem?) {
         guard currentFile == nil else {
             if let target = selectedFiles.first(where: { $0 == currentFile }) {
                 removeFile(target)
@@ -255,7 +255,7 @@ final class Tray {
 
     /// Removes one file (by instance: `==` compares inodes, which by-reference items can share),
     /// drops it from the selection and deletes the tray's own copy.
-    func removeFile(_ file: TrayFile) {
+    func removeFile(_ file: FilesItem) {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8, blendDuration: 0)) {
             files = storedFiles.filter { $0 !== file }
             if selectedFiles.contains(where: { $0 === file }) {
@@ -266,7 +266,7 @@ final class Tray {
         deleteStoredCopy(file)
     }
 
-    func remove(_ files: [TrayFile]) {
+    func remove(_ files: [FilesItem]) {
         files.forEach(removeFile)
     }
 
@@ -290,7 +290,7 @@ final class Tray {
 
     /// Deletes the tray's copy of `file` (its `<tray>/<UUID>/` folder). Referenced originals are
     /// never touched.
-    func deleteStoredCopy(_ file: TrayFile) {
+    func deleteStoredCopy(_ file: FilesItem) {
         let url = file.url
         guard isStoredCopy(url), let dir = tempDirectory else { return }
         let parent = url.deletingLastPathComponent()
@@ -317,7 +317,7 @@ final class Tray {
 
     // MARK: - Selection
 
-    func selectFile(_ file: TrayFile?) {
+    func selectFile(_ file: FilesItem?) {
         guard let file else {
             selectedFiles = []
             resetSelectionAnchor()
@@ -353,7 +353,7 @@ final class Tray {
     }
 
     /// Files an action applies to: the selection when `file` is part of it, else just `file`.
-    func actionTargets(for file: TrayFile) -> [TrayFile] {
+    func actionTargets(for file: FilesItem) -> [FilesItem] {
         selectedFiles.contains(where: { $0 === file }) ? selectedFiles : [file]
     }
 
@@ -410,25 +410,25 @@ final class Tray {
 
     // MARK: - File actions
 
-    func open(_ files: [TrayFile]) {
+    func open(_ files: [FilesItem]) {
         files.forEach { NSWorkspace.shared.open($0.url) }
     }
 
-    func revealInFinder(_ files: [TrayFile]) {
+    func revealInFinder(_ files: [FilesItem]) {
         NSWorkspace.shared.activateFileViewerSelecting(files.map(\.url))
     }
 
-    func copyToClipboard(_ files: [TrayFile]) {
+    func copyToClipboard(_ files: [FilesItem]) {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.writeObjects(files.map { $0.url as NSURL })
     }
 
-    func airDrop(_ files: [TrayFile]) {
+    func airDrop(_ files: [FilesItem]) {
         airDropItems(items: files.map(\.url))
     }
 
-    func beginRenaming(_ file: TrayFile) {
+    func beginRenaming(_ file: FilesItem) {
         guard canRename(file) else { return }
         selectedFiles = [file]
         editingFile = (file: file, newName: file.name)
@@ -436,7 +436,7 @@ final class Tray {
 
     /// Only the tray's own copies can be renamed: a by-reference item (Copy files off) is the
     /// user's original file, which the tray must not rename behind their back.
-    func canRename(_ file: TrayFile) -> Bool {
+    func canRename(_ file: FilesItem) -> Bool {
         guard let tempDirectory else { return false }
         let base = tempDirectory.standardizedFileURL.resolvingSymlinksInPath().path
         let path = file.url.standardizedFileURL.resolvingSymlinksInPath().path
@@ -452,7 +452,7 @@ final class Tray {
             try editing.file.rename(to: editing.newName)
             filesDidChange()
         } catch {
-            // logged by TrayFile; the item keeps its old name
+            // logged by FilesItem; the item keeps its old name
         }
     }
 
@@ -464,7 +464,7 @@ final class Tray {
             // the selected files, or all files when nothing is selected
             let urls = (selectedFiles.isEmpty ? storedFiles : selectedFiles).map(\.url)
             guard !urls.isEmpty else { return }
-            TrayQuickLookSource.shared.show(urls)
+            FilesQuickLookSource.shared.show(urls)
         }
     }
 
@@ -499,7 +499,7 @@ final class Tray {
     /// Returns nil when the tray consumed the event.
     private func handleKeyDown(_ event: NSEvent) -> NSEvent? {
         // only while the tray is on screen, without ⌃ / ⌥, and not while a text field edits
-        guard DynamicNotchState.shared.mode == .tray,
+        guard DynamicNotchState.shared.mode == .files,
               event.modifierFlags.intersection([.control, .option]).isEmpty else { return event }
         if NSApplication.shared.keyWindow?.firstResponder is NSText { return event }
         guard let key = KeyCode(rawValue: Self.normalizedKeyCode(event.keyCode)) else { return event }
@@ -560,9 +560,9 @@ final class Tray {
     // MARK: - Persistence and live activity
 
     /// Called after every change of `files`: persist ("Keep files after quit") and keep the
-    /// `.tray` live activity in sync.
+    /// `.files` live activity in sync.
     func filesDidChange() {
-        if SettingsStore[.traySettings].keepFilesAfterQuit {
+        if SettingsStore[.filesSettings].keepFilesAfterQuit {
             persist()
         } else if let stateFileURL, FileManager.default.fileExists(atPath: stateFileURL.path) {
             try? FileManager.default.removeItem(at: stateFileURL)
@@ -570,17 +570,17 @@ final class Tray {
         updateLiveActivity()
     }
 
-    /// Requests / removes the `.tray` live activity (writes only on change).
+    /// Requests / removes the `.files` live activity (writes only on change).
     func updateLiveActivity() {
         let manager = ActiveLiveActivitiesManager.shared
-        let shouldShow = !storedFiles.isEmpty && SettingsStore[.traySettings].showLiveActivity
+        let shouldShow = !storedFiles.isEmpty && SettingsStore[.filesSettings].showLiveActivity
         // the request, not the visible set (which the Live Activities settings filter): a request
         // hidden by a disabled toggle must still be withdrawn when the tray empties
-        let isShown = manager.requestedActivities.contains(.tray)
+        let isShown = manager.requestedActivities.contains(.files)
         if shouldShow && !isShown {
-            manager.insertSync(.tray)
+            manager.insertSync(.files)
         } else if !shouldShow && isShown {
-            manager.removeSync(.tray)
+            manager.removeSync(.files)
         }
     }
 
@@ -588,7 +588,7 @@ final class Tray {
     var storageDirectory: URL? { tempDirectory }
 
     /// Persisted form of a tray file (`trayState.json`).
-    private struct TrayFileRecord: Codable {
+    private struct FilesItemRecord: Codable {
         let url: URL
         let addedAt: Date
         let name: String
@@ -597,7 +597,7 @@ final class Tray {
 
     private func persist() {
         guard let stateFileURL else { return }
-        let records = storedFiles.map { TrayFileRecord(url: $0.url, addedAt: $0.addedAt, name: $0.name, stackID: $0.stackID) }
+        let records = storedFiles.map { FilesItemRecord(url: $0.url, addedAt: $0.addedAt, name: $0.name, stackID: $0.stackID) }
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         do {
@@ -607,13 +607,13 @@ final class Tray {
         }
     }
 
-    private func loadPersistedFiles() -> [TrayFile] {
+    private func loadPersistedFiles() -> [FilesItem] {
         guard let stateFileURL, FileManager.default.fileExists(atPath: stateFileURL.path) else { return [] }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let records: [TrayFileRecord]
+        let records: [FilesItemRecord]
         do {
-            records = try decoder.decode([TrayFileRecord].self, from: Data(contentsOf: stateFileURL))
+            records = try decoder.decode([FilesItemRecord].self, from: Data(contentsOf: stateFileURL))
         } catch {
             logger.error("tray state unreadable, starting empty: \(String(describing: error), privacy: .public)")
             return []
@@ -623,7 +623,7 @@ final class Tray {
                 logger.notice("tray file no longer exists: \(record.url.lastPathComponent, privacy: .public)")
                 return nil
             }
-            let file = TrayFile(url: record.url, stackID: record.stackID)
+            let file = FilesItem(url: record.url, stackID: record.stackID)
             file.addedAt = record.addedAt
             return file
         }
@@ -631,13 +631,13 @@ final class Tray {
 
     private func setupTempDirectory() {
         guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return }
-        let trayURL = caches
+        let filesURL = caches
             .appendingPathComponent(Bundle.main.bundleIdentifier ?? "DynamicNotch", isDirectory: true)
             .appendingPathComponent("TrayFiles", isDirectory: true)
         do {
-            try FileManager.default.createDirectory(at: trayURL, withIntermediateDirectories: true)
-            tempDirectory = trayURL
-            stateFileURL = trayURL.appendingPathComponent("trayState.json")
+            try FileManager.default.createDirectory(at: filesURL, withIntermediateDirectories: true)
+            tempDirectory = filesURL
+            stateFileURL = filesURL.appendingPathComponent("trayState.json")
         } catch {
             logger.error("could not create the TrayFiles folder: \(String(describing: error), privacy: .public)")
         }

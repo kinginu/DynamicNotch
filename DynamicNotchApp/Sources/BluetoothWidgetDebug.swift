@@ -11,7 +11,7 @@
 //   DN_BT_PREVIEW_DIR=<dir> (environment, launch): ~4 s after launch, run btpreview:<dir> and
 //                     btstate:<dir>/btstate.txt without any notification (for runs where
 //                     distributed notifications do not arrive). Triggered by the first
-//                     NookWidgetLayout.cells(of: .bluetooth) lookup (BluetoothWidgetLayout.cells).
+//                     NotchWidgetLayout.cells(of: .bluetooth) lookup (BluetoothWidgetLayout.cells).
 //                     The generic equivalent: `-DNDebugCommand btpreview:<dir>` (DebugHooks-Registry).
 #if DEBUG
 import SwiftUI
@@ -96,7 +96,7 @@ enum BluetoothWidgetDebug {
             ("sample-access", .init(authorization: .notDetermined, power: .on, devices: [])),
             ("sample-denied", .init(authorization: .denied, power: .on, devices: [])),
         ]
-        let width = NookWidgetLayout.width(of: .bluetooth)
+        let width = NotchWidgetLayout.width(of: .bluetooth)
         for (name, state) in states {
             WidgetSnapshotter.widget("bluetooth-\(name)", in: dir, width: width, height: rowHeight) {
                 BluetoothWidgetView(preview: state)

@@ -11,7 +11,7 @@ import FanControlUI
 
 
 
-// SettingsRootView, NookWidget, NotchView, DebugHooks and the widget gallery name these types
+// SettingsRootView, NotchWidget, NotchView, DebugHooks and the widget gallery name these types
 // without `import FanControlUI` (they predate the library, when the types were drop-ins in this
 // module). Module-level aliases keep them compiling; files that import FanControlUI see the
 // same types.
@@ -24,10 +24,10 @@ typealias FanControlPowerProfilesSettingsView = FanControlUI.FanControlPowerProf
 
 // MARK: Host-store keys for the Fan Control settings the app reads itself
 
-// NookWidget (grid size, `prefs`) and NotchView (row width) read these through the app's own
+// NotchWidget (grid size, `prefs`) and NotchView (row width) read these through the app's own
 // `SettingsStore` (SettingsStorage.swift). Same UserDefaults keys as FanControlUI's
 // `FanControlSettingKey.widget` / `.temperatureWidget`, so both stores see every write. The
-// values conform to the app's `CodableStoredValue` through `Preferences` (NookWidget.swift).
+// values conform to the app's `CodableStoredValue` through `Preferences` (NotchWidget.swift).
 extension StoredKeys {
     static let fanControlWidgetSettings = Key<FanControlWidgetSettings>(
         FanControlSettingKey.widget.name, default: .init())

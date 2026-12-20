@@ -93,7 +93,7 @@ final class MenuBarItemsManager {
     func start() {
         guard settingsTask == nil else { return }
         settingsTask = Task { @MainActor [weak self] in
-            for await _ in SettingsStore.updates([StoredKeys.nookSettings, StoredKeys.menuBarItemsWidgetSettings]) {
+            for await _ in SettingsStore.updates([StoredKeys.widgetsSettings, StoredKeys.menuBarItemsWidgetSettings]) {
                 self?.applySettings()
             }
         }
@@ -108,7 +108,7 @@ final class MenuBarItemsManager {
 
     func applySettings() {
         let s = settings
-        let wanted = s.hidingEnabled && SettingsStore[.nookSettings].widgets.contains(.menuBarItems)
+        let wanted = s.hidingEnabled && SettingsStore[.widgetsSettings].widgets.contains(.menuBarItems)
         if wanted { installSeparator() } else { removeSeparator() }
         updateSeparatorLength()
     }

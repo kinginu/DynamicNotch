@@ -6,7 +6,7 @@
 //   <dir>[?appearance=dark|light|both][&glass=off|on|both][&settle=<seconds>]
 //     appearance  which colour schemes to render (default: what the command always rendered —
 //                 usually both; dark-only previews such as fanpreview / weatherpreview stay dark)
-//     glass       off  = the NookGlass material fallback (default for widget previews: Liquid Glass
+//     glass       off  = the WidgetsGlass material fallback (default for widget previews: Liquid Glass
 //                        layers are not captured by cacheDisplay, they would render flat/empty)
 //                 on   = live Liquid Glass (files get a "-glass" suffix)
 //                 both = render the whole set twice
@@ -30,11 +30,11 @@ enum WidgetSnapshotter {
     nonisolated static let settingsWidth: CGFloat = 520
 
     enum GlassMode: Equatable {
-        /// `NookGlass.forceFallback = true` (materials; what cacheDisplay can capture)
+        /// `WidgetsGlass.forceFallback = true` (materials; what cacheDisplay can capture)
         case fallback
-        /// `NookGlass.forceFallback = false` (Liquid Glass; files get "-glass")
+        /// `WidgetsGlass.forceFallback = false` (Liquid Glass; files get "-glass")
         case native
-        /// leave `NookGlass.forceFallback` as it is (DN_DEBUG_NOGLASS decides)
+        /// leave `WidgetsGlass.forceFallback` as it is (DN_DEBUG_NOGLASS decides)
         case inherit
     }
 
@@ -74,21 +74,21 @@ enum WidgetSnapshotter {
     // MARK: Session
 
     /// Parses the command argument, creates the directory and runs `body` once per glass mode
-    /// (`glass` = the command's default when the argument names none), with `NookGlass.forceFallback`
+    /// (`glass` = the command's default when the argument names none), with `WidgetsGlass.forceFallback`
     /// set accordingly and restored afterwards. `tag` prefixes the "wrote …" log lines.
     static func session(_ arg: String, tag: String, glass: GlassMode = .fallback, _ body: (URL) -> Void) {
         let (dir, parsed) = Options.parse(arg)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let saved = (options, fileSuffix, self.tag, NookGlass.forceFallback)
-        defer { (options, fileSuffix, self.tag, NookGlass.forceFallback) = saved }
+        let saved = (options, fileSuffix, self.tag, WidgetsGlass.forceFallback)
+        defer { (options, fileSuffix, self.tag, WidgetsGlass.forceFallback) = saved }
         options = parsed
         self.tag = tag
         let modes = parsed.glass ?? [glass]
         for mode in modes {
             switch mode {
-            case .fallback: NookGlass.forceFallback = true
-            case .native: NookGlass.forceFallback = false
-            case .inherit: NookGlass.forceFallback = saved.3
+            case .fallback: WidgetsGlass.forceFallback = true
+            case .native: WidgetsGlass.forceFallback = false
+            case .inherit: WidgetsGlass.forceFallback = saved.3
             }
             fileSuffix = (mode == .native && parsed.glass != nil) ? "-glass" : ""
             body(dir)
