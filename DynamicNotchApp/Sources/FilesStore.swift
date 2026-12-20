@@ -211,7 +211,7 @@ final class FilesStore {
 
     /// A new, empty `<tray>/<UUID>/` folder for one generated / promised item.
     func newItemDirectory() -> URL {
-        let base = tempDirectory ?? FileManager.default.temporaryDirectory.appendingPathComponent("TrayFiles")
+        let base = tempDirectory ?? FileManager.default.temporaryDirectory.appendingPathComponent("DynamicNotchFiles")
         let dir = base.appendingPathComponent(UUID().uuidString, isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -587,21 +587,11 @@ final class FilesStore {
     /// Folder that holds the tray's copies (Settings ▸ Tray ▸ Show in Finder).
     var storageDirectory: URL? { tempDirectory }
 
-    /// Persisted form of a tray file (`trayState.json`).
-    private struct FilesItemRecord: Codable {
-        let url: URL
-        let addedAt: Date
-        let name: String
-        let stackID: UUID?
-    }
-
     private func persist() {
         guard let stateFileURL else { return }
-        let records = storedFiles.map { FilesItemRecord(url: $0.url, addedAt: $0.addedAt, name: $0.name, stackID: $0.stackID) }
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
+        let records = storedFiles.map { FilesStateRecord(url: $0.url, addedAt: $0.addedAt, name: $0.name, stackID: $0.stackID) }
         do {
-            try encoder.encode(records).write(to: stateFileURL, options: .atomic)
+            try FilesStateRecord.encode(records).write(to: stateFileURL, options: .atomic)
         } catch {
             logger.error("tray state not saved: \(String(describing: error), privacy: .public)")
         }
@@ -609,11 +599,9 @@ final class FilesStore {
 
     private func loadPersistedFiles() -> [FilesItem] {
         guard let stateFileURL, FileManager.default.fileExists(atPath: stateFileURL.path) else { return [] }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        let records: [FilesItemRecord]
+        let records: [FilesStateRecord]
         do {
-            records = try decoder.decode([FilesItemRecord].self, from: Data(contentsOf: stateFileURL))
+            records = try FilesStateRecord.decode(Data(contentsOf: stateFileURL))
         } catch {
             logger.error("tray state unreadable, starting empty: \(String(describing: error), privacy: .public)")
             return []
@@ -631,15 +619,14 @@ final class FilesStore {
 
     private func setupTempDirectory() {
         guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return }
-        let filesURL = caches
-            .appendingPathComponent(Bundle.main.bundleIdentifier ?? "DynamicNotch", isDirectory: true)
-            .appendingPathComponent("TrayFiles", isDirectory: true)
+        let base = caches.appendingPathComponent(Bundle.main.bundleIdentifier ?? "DynamicNotch", isDirectory: true)
+        let location = LegacyNameMigration.migrateFilesDirectory(in: base)
         do {
-            try FileManager.default.createDirectory(at: filesURL, withIntermediateDirectories: true)
-            tempDirectory = filesURL
-            stateFileURL = filesURL.appendingPathComponent("trayState.json")
+            try FileManager.default.createDirectory(at: location.directory, withIntermediateDirectories: true)
+            tempDirectory = location.directory
+            stateFileURL = location.stateFile
         } catch {
-            logger.error("could not create the TrayFiles folder: \(String(describing: error), privacy: .public)")
+            logger.error("could not create \(location.directory.path, privacy: .public): \(String(describing: error), privacy: .public)")
         }
     }
 
@@ -660,5 +647,25 @@ final class FilesStore {
         files = remaining
         selectedFiles = selectedFiles.filter { paths.contains($0.url.path) }
         resetSelectionAnchor() // indices are stale after a prune
+    }
+}
+
+/// Persisted form of a Files item (the state file of `FilesStore`, `LegacyNameMigration`).
+struct FilesStateRecord: Codable, Equatable {
+    var url: URL
+    let addedAt: Date
+    let name: String
+    let stackID: UUID?
+
+    static func encode(_ records: [FilesStateRecord]) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        return try encoder.encode(records)
+    }
+
+    static func decode(_ data: Data) throws -> [FilesStateRecord] {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode([FilesStateRecord].self, from: data)
     }
 }
