@@ -33,8 +33,8 @@ or launches the app. FanControl must stay at **zero warnings**.
 - **Names:** the open notch's sections are **Widgets** and **Files** in the UI, in code and in
   stored names (`widgetsSettings`, `filesSettings`, raw values `"widgets"` / `"files"`,
   `Caches/<bundle id>/Files/`, `Notes.store`). The old Nook / Tray spellings live only in
-  `Sources/Support/LegacyNameMigration.swift` (run once at launch) and its tests, plus Fan
-  Control's `pauseWhenNookHidden`. Renaming any stored key, value or file needs an entry in that
+  `Sources/Support/LegacyNameMigration.swift` (run once at launch) and its tests (Fan
+  Control reads its own old key itself). Renaming any stored key, value or file needs an entry in that
   migration table and a test that loads the old form.
 - **Widgets:** a new widget gets the next free tag in `NotchWidget` and must be registered in
   every registry: `NotchWidget`, the grid / pager (`Sources/Support/NotchWidgetGrid.swift`),

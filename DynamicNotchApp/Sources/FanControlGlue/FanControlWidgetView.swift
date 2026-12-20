@@ -25,7 +25,7 @@
 // (`FanControlManager.controlTemperature(for:)`), so Boost draws its real curve.
 // `FanCurveView`, `FanControlSelectionPill`, `FanControlProfiles` and `FanControlFormatting` come
 // from FanControlUI (shared with the settings pane); the appear / disappear fallback for "Pause
-// When Nook Is Hidden" is `FanControlWidgetPresence` (FanControlWidgetsHooks.swift).
+// When Widgets Are Hidden" is `FanControlWidgetPresence` (FanControlWidgetsHooks.swift).
 
 import SwiftUI
 import FanControlCore
