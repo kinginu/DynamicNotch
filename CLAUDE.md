@@ -30,10 +30,13 @@ or launches the app. FanControl must stay at **zero warnings**.
   `Localization/en.lproj/Localizable.strings` is generated — never edit it by hand. Add keys to
   `Support/strings/<feature>.json` (Fan Control's labels: `fan-control.json`), then run `python3 -I Support/merge-strings.py` and `python3 -I Support/lint-strings.py` from
   `DynamicNotchApp/`.
-- **Names:** the UI calls the open notch's sections **Widgets** and **Files**; code, stored keys,
-  the URL scheme, App Intents, `dnctl` and DebugHooks keep `Nook` / `Tray` (`nook` / `tray`).
-- **Widgets:** a new widget gets the next free tag in `NookWidget` and must be registered in
-  every registry: `NookWidget`, the grid / pager (`Sources/Support/NookWidgetGrid.swift`),
+- **Names:** the open notch's sections are **Widgets** and **Files** in the UI and in code
+  (`NotchWidget`, `Widgets*`, `FilesStore`, `FilesItem`, `Files*`). Persisted and external names keep
+  the old spelling and must never be renamed: settings keys (`nookSettings`, `traySettings`, …), stored
+  raw values and CodingKeys (`"nook"`, `"tray"`, `"trayPosition"`), `TrayFiles/trayState.json`,
+  `Nook.store`, os_log categories and DebugHooks commands (`nooktab`, `trayadd`, …).
+- **Widgets:** a new widget gets the next free tag in `NotchWidget` and must be registered in
+  every registry: `NotchWidget`, the grid / pager (`Sources/Support/NotchWidgetGrid.swift`),
   `WidgetsSettingsTabView` and `DebugHooks`. Keep tags stable (they are persisted). Use system
   materials, SF Symbols and standard controls (Apple-native look).
 - **Helper protocol:** the app ↔ helper XPC contract lives in FanControl

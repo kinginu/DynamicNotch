@@ -42,7 +42,7 @@ ActivityKit の 3 表示（compact / minimal / expanded）に従う（記憶・�
 | iOS | DynamicNotch（macOS ノッチ） |
 |---|---|
 | Clock のホイール + ラベル + 開始 | ウィジェットの作成画面: h:m:s ホイール、最近使った項目のチップ（なければプリセット）+「…」メニュー、ラベル欄、丸い開始ボタン |
-| Recents | `NookTimersStore.recents`（長さ＋ラベル、最大 6 件、UserDefaults 永続） |
+| Recents | `WidgetsTimersStore.recents`（長さ＋ラベル、最大 6 件、UserDefaults 永続） |
 | タイマー終了時（サウンド／再生停止） | タイマー設定の「タイマー終了時」（システムサウンド 14 種／再生停止／なし） |
 | Expanded（大きな残り時間・リング・一時停止・✕・ラベル） | 開いたノッチのウィジェット（1 件: リング内に大きな残り時間＋ラベル、✕／一時停止・再開／＋。複数: 行リスト） |
 | Compact | 閉じたノッチ: カメラ左 = オレンジの進捗リング＋`timer`、右 = オレンジの残り時間 |

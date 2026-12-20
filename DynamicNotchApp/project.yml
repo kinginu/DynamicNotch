@@ -101,7 +101,7 @@ targets:
       # Support/SettingsStorage.swift is a symlink to FanControlUI's internal
       # Storage/SettingsStore.swift: the app compiles its own copy of the store (internal to each
       # module), the CLT harness too. Sources/FanControlGlue/ (the Fan Control widgets, live
-      # activity and Nook hooks on top of FanControlUI; docs/fan-control-integration.md) is compiled
+      # activity and Widgets hooks on top of FanControlUI; docs/fan-control-integration.md) is compiled
       # here but excluded from the CLT harness, which does not link FanControl.
       - &appSources
         path: Sources

@@ -1,6 +1,6 @@
 # Displays ウィジェット — 輝度・DDC/CI の調査と設計（2026-10-20）
 
-`NookWidget.displays`（tag 29、raw `displays`、アイコン `display`、5 セル = 250 pt、設定キー `displaysWidgetSettings`）。
+`NotchWidget.displays`（tag 29、raw `displays`、アイコン `display`、5 セル = 250 pt、設定キー `displaysWidgetSettings`）。
 接続中のディスプレイを一覧し、内蔵ディスプレイの輝度と、外部モニターの輝度・コントラスト・音量（DDC/CI）をスライダーで変更する。
 入力ソース（VCP 0x60）は**表示のみ**（ノッチから入力を切り替えると画面が消えるため）。
 
