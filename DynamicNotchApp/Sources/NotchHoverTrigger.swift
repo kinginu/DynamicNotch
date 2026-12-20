@@ -1,28 +1,26 @@
-// Where and when hovering the closed notch opens it: the trigger area (the middle of the camera
-// housing) and the dwell gate. Pure values, wired up in NotchView.ShapeModifier and NotchHover.swift.
+// Where and when hovering the closed notch opens it: the trigger area (a centred share of the notch,
+// Settings ▸ Gestures ▸ Hover area) and the dwell gate. Pure values, wired up in NotchView and NotchHover.
 import CoreGraphics
 import Foundation
 
 enum NotchHoverTrigger {
-    /// Margins of the physical notch that do not open it: the sides and the bottom edge.
-    static let sideInset: CGFloat = 12
-    static let bottomInset: CGFloat = 8
-    /// The insets never shrink the area below this (screens without a notch use a 200 × 24 pt one).
+    /// The area never shrinks below this, nor grows past the notch (notchless screens use a 200 × 24 pt one).
     static let minimumSize = CGSize(width: 40, height: 12)
 
-    /// Trigger area in the closed footprint's local space (top-left origin, physical notch centred);
-    /// live activity wings and quick peeks lie outside it, its top is the screen's top edge.
-    static func rect(footprint: CGSize, notch: CGSize) -> CGRect {
-        let width = max(0, min(notch.width, footprint.width))
-        let height = max(0, min(notch.height, footprint.height))
-        let dx = min(sideInset, max(0, (width - minimumSize.width) / 2))
-        let dy = min(bottomInset, max(0, height - minimumSize.height))
-        return CGRect(x: (footprint.width - width) / 2 + dx, y: 0, width: width - 2 * dx, height: height - dy)
+    /// Trigger area in the closed footprint's local space (top-left origin, physical notch centred):
+    /// `scale` of the notch's width and height, centred, its top the screen's top edge.
+    static func rect(footprint: CGSize, notch: CGSize, scale: CGFloat) -> CGRect {
+        let notchWidth = max(0, min(notch.width, footprint.width))
+        let notchHeight = max(0, min(notch.height, footprint.height))
+        let factor = min(1, max(0, scale))
+        let width = min(notchWidth, max(minimumSize.width, notchWidth * factor))
+        let height = min(notchHeight, max(minimumSize.height, notchHeight * factor))
+        return CGRect(x: (footprint.width - width) / 2, y: 0, width: width, height: height)
     }
 
     /// Whether `point` (local space, see `rect`) is in the trigger area; points above the top edge count.
-    static func contains(_ point: CGPoint, footprint: CGSize, notch: CGSize) -> Bool {
-        rect(footprint: footprint, notch: notch).contains(CGPoint(x: point.x, y: max(point.y, 0)))
+    static func contains(_ point: CGPoint, footprint: CGSize, notch: CGSize, scale: CGFloat) -> Bool {
+        rect(footprint: footprint, notch: notch, scale: scale).contains(CGPoint(x: point.x, y: max(point.y, 0)))
     }
 }
 

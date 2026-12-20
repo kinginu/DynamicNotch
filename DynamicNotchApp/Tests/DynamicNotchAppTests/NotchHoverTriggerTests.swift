@@ -8,47 +8,70 @@ import Testing
 struct NotchHoverTriggerAreaTests {
     // A 14-inch MacBook Pro notch, closed and without live activities.
     let notch = CGSize(width: 185, height: 32)
+    let half: CGFloat = 0.5
+
+    @Test("At 50% the area is half the notch, centred, from the top edge")
+    func halfArea() {
+        let footprint = CGSize(width: notch.width + 2 * 60, height: notch.height)
+        let rect = NotchHoverTrigger.rect(footprint: footprint, notch: notch, scale: half)
+        #expect(rect.width == 92.5)
+        #expect(rect.height == 16)
+        #expect(rect.minY == 0)
+        #expect(rect.midX == footprint.width / 2)
+    }
+
+    @Test("At 100% the area is the whole notch")
+    func wholeNotch() {
+        let footprint = CGSize(width: notch.width + 2 * 60, height: notch.height)
+        let rect = NotchHoverTrigger.rect(footprint: footprint, notch: notch, scale: 1)
+        #expect(rect == CGRect(x: 60, y: 0, width: notch.width, height: notch.height))
+        #expect(NotchHoverTrigger.contains(CGPoint(x: 61, y: 31), footprint: footprint, notch: notch, scale: 1))
+    }
 
     @Test("The middle and the top edge are inside")
     func middleAndTop() {
-        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: 16), footprint: notch, notch: notch))
-        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: 0), footprint: notch, notch: notch))
-        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: -1), footprint: notch, notch: notch))
+        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: 0), footprint: notch, notch: notch, scale: half))
+        #expect(NotchHoverTrigger.contains(CGPoint(x: 92.5, y: -1), footprint: notch, notch: notch, scale: half))
     }
 
-    @Test("The side and bottom edges are outside")
+    @Test("At 50% the side and bottom edges are outside")
     func edges() {
-        let side = NotchHoverTrigger.sideInset, bottom = NotchHoverTrigger.bottomInset
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: 1, y: 10), footprint: notch, notch: notch))
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: side - 1, y: 10), footprint: notch, notch: notch))
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: notch.width - 1, y: 10), footprint: notch, notch: notch))
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: 92.5, y: notch.height - 1), footprint: notch, notch: notch))
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: 92.5, y: notch.height - bottom + 0.5), footprint: notch, notch: notch))
-        #expect(NotchHoverTrigger.contains(CGPoint(x: side + 1, y: notch.height - bottom - 1), footprint: notch, notch: notch))
+        // the area spans x 46.25...138.75, y 0...16
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: 1, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: 45, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(NotchHoverTrigger.contains(CGPoint(x: 47, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: 140, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: notch.width - 1, y: 8), footprint: notch, notch: notch, scale: half))
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: 92.5, y: 17), footprint: notch, notch: notch, scale: half))
+        #expect(!NotchHoverTrigger.contains(CGPoint(x: 92.5, y: notch.height - 1), footprint: notch, notch: notch, scale: half))
     }
 
-    @Test("Live activity wings are outside; the notch stays centred")
+    @Test("Live activity wings are outside at every size")
     func wings() {
         let footprint = CGSize(width: notch.width + 2 * 60, height: notch.height)
-        let rect = NotchHoverTrigger.rect(footprint: footprint, notch: notch)
-        #expect(rect.minX == 60 + NotchHoverTrigger.sideInset)
-        #expect(rect.maxX == 60 + notch.width - NotchHoverTrigger.sideInset)
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: 30, y: 10), footprint: footprint, notch: notch))
-        #expect(!NotchHoverTrigger.contains(CGPoint(x: footprint.width - 30, y: 10), footprint: footprint, notch: notch))
-        #expect(NotchHoverTrigger.contains(CGPoint(x: footprint.width / 2, y: 10), footprint: footprint, notch: notch))
+        for percent in GestureControlSettings.hoverTriggerPercentChoices {
+            let scale = CGFloat(percent) / 100
+            #expect(!NotchHoverTrigger.contains(CGPoint(x: 30, y: 10), footprint: footprint, notch: notch, scale: scale))
+            #expect(!NotchHoverTrigger.contains(CGPoint(x: footprint.width - 30, y: 10), footprint: footprint, notch: notch, scale: scale))
+            #expect(NotchHoverTrigger.contains(CGPoint(x: footprint.width / 2, y: 5), footprint: footprint, notch: notch, scale: scale))
+        }
     }
 
-    @Test("Insets are clamped so a small notch keeps a usable area")
+    @Test("A small notch or scale keeps the minimum area, never more than the notch")
     func clamp() {
         let min = NotchHoverTrigger.minimumSize
-        let tiny = CGSize(width: 44, height: 14)
-        let rect = NotchHoverTrigger.rect(footprint: tiny, notch: tiny)
+        let tiny = CGSize(width: 60, height: 20)
+        let rect = NotchHoverTrigger.rect(footprint: tiny, notch: tiny, scale: 0.33)
         #expect(rect.width == min.width)
         #expect(rect.height == min.height)
         #expect(rect.midX == tiny.width / 2)
+        #expect(rect.minY == 0)
         let smaller = CGSize(width: 20, height: 8)
-        let whole = NotchHoverTrigger.rect(footprint: smaller, notch: smaller)
+        let whole = NotchHoverTrigger.rect(footprint: smaller, notch: smaller, scale: 0.33)
         #expect(whole == CGRect(origin: .zero, size: smaller))
+        let over = NotchHoverTrigger.rect(footprint: notch, notch: notch, scale: 2)
+        #expect(over == CGRect(origin: .zero, size: notch))
     }
 }
 
@@ -103,7 +126,7 @@ struct NotchHoverOpenGateTests {
         do { let ok = !gate.shouldOpen(at: 4, inside: true, buttonsHeld: false); #expect(ok) }
     }
 
-    @Test("Hover-open settings decode tolerantly and the choices cover instant to one second")
+    @Test("Hover-open settings decode tolerantly; the delay choices cover instant to one second")
     func setting() throws {
         let old = try JSONDecoder().decode(GestureControlSettings.self, from: Data(#"{"allowGestures":false}"#.utf8))
         #expect(old.hoverOpenDelayMilliseconds == 150)
@@ -111,8 +134,12 @@ struct NotchHoverOpenGateTests {
         #expect(!old.allowGestures)
         #expect(GestureControlSettings.hoverOpenDelayChoices.first == 0)
         #expect(GestureControlSettings.hoverOpenDelayChoices.last == 1000)
+        #expect(old.hoverTriggerPercent == 50)
+        #expect(old.hoverTriggerScale == 0.5)
+        #expect(GestureControlSettings.hoverTriggerPercentChoices == [100, 75, 50, 33])
         var s = GestureControlSettings()
         s.hoverOpenDelayMilliseconds = 500
+        s.hoverTriggerPercent = 75
         let roundTrip = try JSONDecoder().decode(GestureControlSettings.self, from: JSONEncoder().encode(s))
         #expect(roundTrip == s)
     }

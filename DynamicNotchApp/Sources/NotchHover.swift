@@ -27,8 +27,9 @@
 // - opening: hover-open is suppressed while a timer alert rings in the closed notch (its "Stop"
 //   capsule must stay clickable; a click elsewhere on the closed notch still opens it) and while
 //   a Capture countdown / screenshot runs (`hoverOpenSuppressed`). It resumes on the next hover-in.
-//   Only the middle of the camera housing counts as hover while closed (NotchHoverTrigger), and a
-//   hover during which a mouse button is held (window move / resize) waits for the next hover-in.
+//   Only a centred share of the camera housing (`hoverTriggerScale`, NotchHoverTrigger) counts as
+//   hover while closed, and a hover during which a mouse button is held (window move / resize)
+//   waits for the next hover-in.
 // - closing: the guard keeps resetting its grace period while the pointer is inside the open
 //   notch plus a generous band (`bandSide` / `bandBelow`), or while the notch is busy
 //   (`notchIsBusy`): an NSMenu is tracking (SwiftUI `Menu`, popup buttons, context menus),
@@ -74,6 +75,8 @@ enum NotchInteractionMonitor {
 extension NotchViewModel {
     /// Dwell before hover opens the closed notch (Settings ▸ Gestures).
     static var hoverOpenDelay: TimeInterval { SettingsStore[.gestureControlSettings].hoverOpenDelay }
+    /// Share of the closed notch that counts as hover (Settings ▸ Gestures ▸ Hover area).
+    static var hoverTriggerScale: CGFloat { SettingsStore[.gestureControlSettings].hoverTriggerScale }
     static var mouseButtonsHeld: Bool { NSEvent.pressedMouseButtons != 0 }
     static let closeGrace: TimeInterval = 0.32
     static let bandSide: CGFloat = 24

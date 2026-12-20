@@ -15,6 +15,11 @@ struct GestureControlSettings: Preferences, Codable, Equatable, Hashable {
 
     static let hoverOpenDelayChoices = [0, 100, 150, 200, 300, 500, 750, 1000]
     var hoverOpenDelay: TimeInterval { TimeInterval(max(0, hoverOpenDelayMilliseconds)) / 1000 }
+    /// Share of the notch's width and height, centred, that opens it on hover; 100 is the whole notch.
+    var hoverTriggerPercent: Int = 50
+
+    static let hoverTriggerPercentChoices = [100, 75, 50, 33]
+    var hoverTriggerScale: CGFloat { CGFloat(min(100, max(0, hoverTriggerPercent))) / 100 }
 
     // Preferences requires init(); defaults are the property initialisers
     init() {}
@@ -27,6 +32,7 @@ struct GestureControlSettings: Preferences, Codable, Equatable, Hashable {
         controlOpenState = try container.decodeIfPresent(Bool.self, forKey: .controlOpenState) ?? true
         invertMediaGestures = try container.decodeIfPresent(Bool.self, forKey: .invertMediaGestures) ?? false
         hoverOpenDelayMilliseconds = try container.decodeIfPresent(Int.self, forKey: .hoverOpenDelayMilliseconds) ?? 150
+        hoverTriggerPercent = try container.decodeIfPresent(Int.self, forKey: .hoverTriggerPercent) ?? 50
     }
 
     func encode(to encoder: Encoder) throws {
@@ -37,6 +43,7 @@ struct GestureControlSettings: Preferences, Codable, Equatable, Hashable {
         try container.encode(controlOpenState, forKey: .controlOpenState)
         try container.encode(invertMediaGestures, forKey: .invertMediaGestures)
         try container.encode(hoverOpenDelayMilliseconds, forKey: .hoverOpenDelayMilliseconds)
+        try container.encode(hoverTriggerPercent, forKey: .hoverTriggerPercent)
     }
 
     enum CodingKeys: String, CodingKey, CustomStringConvertible, CustomDebugStringConvertible, Equatable, Hashable {
@@ -45,5 +52,6 @@ struct GestureControlSettings: Preferences, Codable, Equatable, Hashable {
         case controlOpenState
         case invertMediaGestures
         case hoverOpenDelayMilliseconds
+        case hoverTriggerPercent
     }
 }
