@@ -107,7 +107,7 @@ extension FilesStore {
             self?.airDrop(targets)
         })
         menu.addItem(.separator())
-        menu.addItem(FilesClosureMenuItem(String(localized: "Remove from Files"), systemImage: "xmark.circle") { [weak self] in
+        menu.addItem(FilesClosureMenuItem(String(localized: "Remove"), systemImage: "xmark.circle") { [weak self] in
             self?.remove(targets)
         })
         return menu

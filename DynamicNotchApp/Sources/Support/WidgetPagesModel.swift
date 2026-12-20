@@ -7,7 +7,7 @@
 //   - `WidgetsSettings.widgetPages` (optional, so settings written before pages existed still decode)
 //     stores the page split; nil = one page = the behaviour before pages.
 // Reconciliation is tolerant: widgets removed from the flat list disappear from their page,
-// widgets added to the flat list (Settings "Add to Widgets", DebugHooks `widgetsset:`) land on the
+// widgets added to the flat list (Settings "Add Widget", DebugHooks `widgetsset:`) land on the
 // last page, duplicates keep their first position.
 import CoreGraphics
 import Foundation

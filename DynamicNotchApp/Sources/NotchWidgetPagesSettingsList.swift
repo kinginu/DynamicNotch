@@ -27,7 +27,7 @@ struct NotchWidgetPagesSettingsList: View {
         )) {
             Section {
                 if pages.count == 1 && widgetsSettings.widgets.isEmpty {
-                    Text("No widgets added")
+                    Text("No widgets shown")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(WidgetPagesModel.rows(pages), id: \.self) { row in
@@ -49,13 +49,13 @@ struct NotchWidgetPagesSettingsList: View {
                     Label("Add Page", systemImage: "plus.rectangle.on.rectangle")
                 }
                 .buttonStyle(.borderless)
-                .help("Add a page of widgets to the Widgets tab (swipe or use the page dots to switch pages)")
+                .help("Add a page of widgets (swipe or use the page dots to switch pages)")
                 Text("Hold ⌥ and drag a widget to move it, or press and hold its header")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } header: {
-                Text(pages.count > 1 ? "In the Widgets tab (drag between pages)" : "In the Widgets tab (drag to reorder)")
+                Text(pages.count > 1 ? "Shown (drag between pages)" : "Shown (drag to reorder)")
             }
             if !availableWidgets.isEmpty {
                 Section {
@@ -112,7 +112,7 @@ struct NotchWidgetPagesSettingsList: View {
                     .foregroundStyle(active ? Color.red.opacity(0.85) : Color.green)
             }
             .buttonStyle(.plain)
-            .help(active ? String(localized: "Remove from Widgets") : String(localized: "Add to Widgets"))
+            .help(active ? String(localized: "Remove Widget") : String(localized: "Add Widget"))
         }
         .contentShape(Rectangle())
     }

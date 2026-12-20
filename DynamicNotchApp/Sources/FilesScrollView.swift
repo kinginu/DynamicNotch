@@ -38,7 +38,7 @@ struct FilesScrollView: View {
                 headerButton("folder", help: "Show in Finder") {
                     filesStore.revealInFinder(targets)
                 }
-                headerButton("trash", help: "Clear Files") {
+                headerButton("trash", help: "Remove All") {
                     filesStore.removeAll()
                 }
             }

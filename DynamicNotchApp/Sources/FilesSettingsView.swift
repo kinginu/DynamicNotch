@@ -9,18 +9,18 @@ struct FilesSettingsView: View {
         SettingsForm {
             Section {
                 Toggle(isOn: $settings.copyFiles) {
-                    Text("Copy dropped files into Files")
-                    Text("When off, Files keeps a reference to the original file instead of a copy.")
+                    Text("Keep a copy of dropped files")
+                    Text("When off, the Files tab refers to the original file instead.")
                 }
                 Toggle("Keep files after quitting", isOn: $settings.keepFilesAfterQuit)
                 Toggle("Remove files after dragging them out", isOn: $settings.removeAfterDraggingOut)
                 Toggle("Show file names", isOn: $settings.showLabels)
             } header: {
-                Text("Files")
+                Text("General")
             }
 
             Section {
-                LabeledContent("Items in Files:") {
+                LabeledContent("Items:") {
                     Text("\(filesStore.files.count)")
                         .monospacedDigit()
                 }
@@ -30,7 +30,7 @@ struct FilesSettingsView: View {
                             NSWorkspace.shared.activateFileViewerSelecting([dir])
                         }
                     }
-                    Button("Clear Files", role: .destructive) {
+                    Button("Remove All", role: .destructive) {
                         filesStore.removeAll()
                     }
                     .disabled(filesStore.files.isEmpty)

@@ -2,7 +2,7 @@
 // ~/Downloads) like Safari's / Finder's downloads stack: Quick Look thumbnail, name, size and age;
 // downloads in progress first with a progress bar (determinate when the browser publishes
 // progress or Safari's bundle records the total, else size growth + rate). Click opens; hover shows
-// Quick Look and Show in Finder; the context menu adds Add to Files and Copy; rows drag out as files
+// Quick Look and Show in Finder; the context menu adds Add to Files Tab and Copy; rows drag out as files
 // (NSItemProvider). The … menu has Open Folder and Clear Old Items… (an inline confirmation, then
 // NSWorkspace.recycle). Apple-style per Support/NotchWidgetChrome.swift and WidgetUI/; 5 grid cells (250 pt).
 // Data: DownloadsWatcher. The closed-notch progress indicator is `DownloadsClosedNotchIndicator`.
@@ -248,7 +248,7 @@ struct DownloadRow: View {
             Button("Quick Look", systemImage: "eye") { watcher.quickLook(item) }
             Button("Show in Finder", systemImage: "folder") { watcher.reveal(item) }
             Divider()
-            Button("Add to Files", systemImage: "folder.badge.plus") { watcher.addToFiles(item) }
+            Button("Add to Files Tab", systemImage: "folder.badge.plus") { watcher.addToFiles(item) }
                 .disabled(inProgress)
             Button("Copy", systemImage: "doc.on.doc") { watcher.copyToPasteboard(item) }
         }
