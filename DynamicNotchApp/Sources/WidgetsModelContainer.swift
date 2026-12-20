@@ -11,7 +11,8 @@ private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", 
 /// is `.transformable(by:)`); without a container the widgets' `@Query` traps. Falls back to an
 /// in-memory store, then to nil (views without data).
 enum WidgetsModelContainer {
-    /// `~/Library/Application Support/<bundle id>/Nook.store`. SwiftData's default
+    /// `~/Library/Application Support/<bundle id>/Notes.store` (moved from its earlier name by
+    /// `LegacyNameMigration` before the container opens it). SwiftData's default
     /// (`Application Support/default.store`) is shared by every app — and every development
     /// instance (…DynamicNotch.dev-*) — that uses the default name.
     static var storeURL: URL {
@@ -25,7 +26,7 @@ enum WidgetsModelContainer {
         } catch {
             logger.error("could not create \(base.path, privacy: .public): \(String(describing: error), privacy: .public)")
         }
-        return base.appendingPathComponent("Nook.store")
+        return LegacyNameMigration.migrateNotesStore(in: base)
     }
 
     static let shared: ModelContainer? = {
