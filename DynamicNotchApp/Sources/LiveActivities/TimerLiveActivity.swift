@@ -46,7 +46,7 @@ final class TimerActivityMonitor {
 
 /// Announces the end of a running Nook timer exactly, whether or not the notch is open.
 ///
-/// Reads the persisted snapshot of `WidgetsTimersStore` (`nook_timers_snap`) and arms one one-shot
+/// Reads the persisted snapshot of `WidgetsTimersStore` (`widgets_timers_snap`) and arms one one-shot
 /// Timer for the earliest running timer; re-reads the snapshot when UserDefaults changes (only
 /// when the bytes changed). The store is app-lifetime (AppDelegate creates `.shared` at launch),
 /// so its own tick may mark a timer ended before this monitor fires — see `rearm()`.
@@ -60,7 +60,7 @@ final class WidgetsTimerExpiryMonitor {
         let expiresAt: Date?
     }
 
-    private let key = "nook_timers_snap"
+    private let key = SettingKey.timersSnapshot
     private var lastData: Data?
     private var armed: Timer?
     private var announced: Set<String> = []

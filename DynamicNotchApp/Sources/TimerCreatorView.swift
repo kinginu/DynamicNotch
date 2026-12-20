@@ -21,7 +21,7 @@ import Observation
 //   - preset chips 1m 3m 5m 10m, plus a "More" menu with the original longer presets; a chip
 //     sets the wheels (applyPreset, as in the original) — the play button starts the timer.
 //   - a round accent play button (and an × when there is a timer list to return to).
-//   The last started duration is remembered (UserDefaults "nookTimerLastDuration").
+//   The last started duration is remembered (UserDefaults "widgetsTimerLastDuration").
 // timer pass (2026-10-20, iOS Clock / Control Center, docs/ios-timer-reference.md):
 //   - chips: the Recents (WidgetsTimersStore.recents, newest first) and then presets, four in all; a
 //     chip sets the wheels (and the label of a recent). The "…" menu starts a recent directly (like
@@ -45,7 +45,7 @@ struct TimerCreatorView: View {
     @StoredSetting(.timerWidgetSettings) private var storedSettings
     private var settings: TimerWidgetSettings { settingsOverride ?? storedSettings }
 
-    @AppStorage("nookTimerLastDuration") private var lastDuration: Int = 300
+    @AppStorage(SettingKey.timerLastDuration) private var lastDuration: Int = 300
 
     @State private var hours: Int = 0
     @State private var minutes: Int = 5

@@ -5,8 +5,8 @@
 // that reaches 0 becomes ended (`.cancelled`) and rings — the "When Timer Ends" sound repeats every
 // `ringInterval` until Stop or the alert duration passes. Started durations are kept in Recents.
 //
-// Persistence (UserDefaults): the timers as a JSON snapshot under "nook_timers_snap" (also read by
-// WidgetsTimerExpiryMonitor to fire exactly at the end) and the Recents under "nook_timers_recents".
+// Persistence (UserDefaults): the timers as a JSON snapshot under "widgets_timers_snap" (also read by
+// WidgetsTimerExpiryMonitor to fire exactly at the end) and the Recents under "widgets_timers_recents".
 //
 // State meanings: `.running` counting down (`expiresAt` set); `.idle` paused (`expiresAt` nil,
 // `remainingSeconds` kept); `.cancelled` / `.expired` ended.
@@ -44,8 +44,8 @@ final class WidgetsTimersStore {
     static let maxRecents = 6
     static let ringInterval: TimeInterval = 2.5
 
-    private static let snapshotKey = "nook_timers_snap"
-    private static let recentsKey = "nook_timers_recents"
+    private static let snapshotKey = SettingKey.timersSnapshot
+    private static let recentsKey = SettingKey.timersRecents
 
     /// false: neither loads nor saves (DEBUG gallery / settings preview stores).
     @ObservationIgnored private let persistent: Bool
@@ -304,7 +304,7 @@ final class WidgetsTimersStore {
 
     // MARK: - Persistence
 
-    /// Persisted form of a timer (key "nook_timers_snap"; WidgetsTimerExpiryMonitor decodes it too).
+    /// Persisted form of a timer (key "widgets_timers_snap"; WidgetsTimerExpiryMonitor decodes it too).
     private struct SnapshotEntry: Codable {
         let id: UUID
         let label: String
