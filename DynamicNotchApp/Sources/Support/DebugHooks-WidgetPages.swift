@@ -28,8 +28,8 @@ extension WidgetsGridInteraction {
 
 enum NotchWidgetPagesDebug {
     private static let commands: [(name: String, usage: String, summary: String)] = [
-        ("pages", "pages:<a,b|c|>", "set the Nook widget pages (raw values; | separates pages, empty part = empty page)"),
-        ("page", "page:<n|next|prev>", "show Nook page n (0-based)"),
+        ("pages", "pages:<a,b|c|>", "set the widget pages (raw values; | separates pages, empty part = empty page)"),
+        ("page", "page:<n|next|prev>", "show widget page n (0-based)"),
         ("pagesstate", "pagesstate", "log widgets / widgetPages / current page / drag and each grid's cell frames"),
         ("widgetdrag", "widgetdrag:[alt@]<x,y>;<x,y|w<s>|/<dir>|esc>;…", "synthetic press-drag in the open notch's grid (alt@ = ⌥-press; else hold w0.6 on a header to lift)"),
         ("widgetclick", "widgetclick:<x,y>", "synthetic click at a grid point of the open notch"),

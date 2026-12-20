@@ -27,7 +27,7 @@ import AppKit
 import SwiftUI
 import os
 
-private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", category: "tray")
+private let logger = Logger(subsystem: "com.example.dynamicnotch.DynamicNotch", category: "files")
 
 struct NotchDropModifier: ViewModifier {
     let viewModel: NotchViewModel
@@ -147,7 +147,7 @@ final class NotchDropController {
         if !dropInFlight { scheduleExit(after: 0.2) }
     }
 
-    // MARK: Drop handling (also used by DebugHooks-C `trayadd:` / `traydrop:`)
+    // MARK: Drop handling (also used by DebugHooks-C `filesadd:` / `filesdrop:`)
 
     @discardableResult
     func handleDrop(pasteboard: NSPasteboard, target: NotchDropTarget) -> Bool {

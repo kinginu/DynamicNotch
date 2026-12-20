@@ -1,13 +1,13 @@
-// DEBUG-only DebugHooks commands of the Tray and drops (registered with DebugCommandRegistry by
-// DebugHooks.install).
-//   trayadd:<path>[|<path>…] add file(s) through the drop code path (NotchDropController.handleDrop → Tray)
-//   traytext:<text>       drop a text clipping (materialized into a .txt tray item)
-//   traydrag[:<target>]   simulate a drag over the notch (mode .dragging; pointer over tray|airdrop)
-//   trayenddrag           end a simulated drag without dropping (→ closed)
-//   trayselect:<index>    select tray item <index> (files order)
-//   trayremove:<index>    remove tray item <index>
-//   trayclear             remove everything
-//   traystate             print the tray contents / mode / live activities to stdout
+// DEBUG-only DebugHooks commands of the Files tab and drops (registered with DebugCommandRegistry
+// by DebugHooks.install).
+//   filesadd:<path>[|<path>…] add file(s) through the drop code path (NotchDropController.handleDrop → Files)
+//   filestext:<text>          drop a text clipping (materialized into a .txt item)
+//   filesdrag[:<target>]      simulate a drag over the notch (mode .dragging; pointer over files|airdrop)
+//   filesenddrag              end a simulated drag without dropping (→ closed)
+//   filesselect:<index>       select item <index> (files order)
+//   filesremove:<index>       remove item <index>
+//   filesclear                remove everything
+//   filesstate                print the Files contents / mode / live activities to stdout
 #if DEBUG
 import AppKit
 import SwiftUI
@@ -15,12 +15,12 @@ import SwiftUI
 extension DebugHooks {
     @MainActor static func registerCommandsC() {
         let r = DebugCommandRegistry.self
-        for verb in ["trayadd", "traytext"] {
-            r.register(verb, usage: verb == "trayadd" ? "trayadd:<path>[|<path>…]" : "traytext:<text>",
-                       verb == "trayadd" ? "add file(s) through the drop code path" : "drop a text clipping (→ .txt tray item)") { arg in
+        for verb in ["filesadd", "filestext"] {
+            r.register(verb, usage: verb == "filesadd" ? "filesadd:<path>[|<path>…]" : "filestext:<text>",
+                       verb == "filesadd" ? "add file(s) through the drop code path" : "drop a text clipping (→ .txt item in Files)") { arg in
                 let pasteboard = NSPasteboard(name: NSPasteboard.Name("dn.debug.drop.\(UUID().uuidString)"))
                 pasteboard.clearContents()
-                if verb == "trayadd" {
+                if verb == "filesadd" {
                     pasteboard.writeObjects(arg.split(separator: "|").map { URL(fileURLWithPath: String($0)) as NSURL })
                 } else {
                     pasteboard.setString(arg, forType: .string)
@@ -31,24 +31,24 @@ extension DebugHooks {
                 controller.handleDrop(pasteboard: pasteboard, target: .files)
             }
         }
-        r.register("traydrag", usage: "traydrag[:tray|airdrop]", "simulate a drag over the notch") { arg in
+        r.register("filesdrag", usage: "filesdrag[:files|airdrop]", "simulate a drag over the notch") { arg in
             NotchDropController.debugInstance?.debugSimulateDrag(target: NotchDropTarget(rawValue: arg) ?? .files)
         }
-        r.register("trayenddrag", "end a simulated drag without dropping") { _ in
+        r.register("filesenddrag", "end a simulated drag without dropping") { _ in
             NotchDropController.debugInstance?.finish(close: true)
         }
-        r.register("trayselect", usage: "trayselect:<index>", "select tray item <index>") { arg in
+        r.register("filesselect", usage: "filesselect:<index>", "select item <index> in Files") { arg in
             let filesStore = FilesStore.shared
             if let i = Int(arg), filesStore.files.indices.contains(i) { filesStore.selectFile(filesStore.files[i]) }
         }
-        r.register("trayremove", usage: "trayremove:<index>", "remove tray item <index>") { arg in
+        r.register("filesremove", usage: "filesremove:<index>", "remove item <index> from Files") { arg in
             let filesStore = FilesStore.shared
             if let i = Int(arg), filesStore.files.indices.contains(i) { filesStore.removeFile(filesStore.files[i]) }
         }
-        r.register("trayclear", "remove everything from the tray") { _ in
+        r.register("filesclear", "remove everything from Files") { _ in
             FilesStore.shared.removeAll()
         }
-        r.register("traystate", "print the tray contents / mode / live activities to stdout") { _ in
+        r.register("filesstate", "print the Files contents / mode / live activities to stdout") { _ in
             let filesStore = FilesStore.shared
             print("[DebugHooks-C] mode=\(DynamicNotchState.shared.mode.rawValue) files=\(filesStore.files.map(\.url.path)) "
                   + "items=\(filesStore.entries.count) selected=\(filesStore.selectedFiles.count) "

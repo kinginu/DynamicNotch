@@ -832,7 +832,7 @@ final class DownloadsWatcher {
 
     #if DEBUG
     var debugDescription: String {
-        "folder=\(folder?.path ?? "nil") status=\(status) running=\(isRunning) source=\(source != nil) poll=\(pollTimer != nil) visible=\(presence.visibleCount) inNook=\(presence.isInWidgets) items=\(items.count)/\(totalCount) published=\(published.keys.sorted()) progress=\(progress.map { "\(($0.key as NSString).lastPathComponent):\($0.value.fraction.map { String(format: "%.2f", $0) } ?? "?")/\($0.value.bytes)\($0.value.isStalled ? "/stalled" : "")" }.sorted()) active=\(hasActiveDownloads)/\(activeCount)"
+        "folder=\(folder?.path ?? "nil") status=\(status) running=\(isRunning) source=\(source != nil) poll=\(pollTimer != nil) visible=\(presence.visibleCount) inWidgets=\(presence.isInWidgets) items=\(items.count)/\(totalCount) published=\(published.keys.sorted()) progress=\(progress.map { "\(($0.key as NSString).lastPathComponent):\($0.value.fraction.map { String(format: "%.2f", $0) } ?? "?")/\($0.value.bytes)\($0.value.isStalled ? "/stalled" : "")" }.sorted()) active=\(hasActiveDownloads)/\(activeCount)"
     }
     #endif
 }

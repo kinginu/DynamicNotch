@@ -207,7 +207,7 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
 - **検証の制約**: このシェルには画面収録・アクセシビリティ権限が無く `screencapture` / UI スクリプトが使えない。代わりに DEBUG ビルドの
   `DebugHooks`（分散通知 `com.example.dynamicnotch.debug`、object がコマンド文字列）で、アプリ内から各ウィンドウを PNG 化
   （`cacheDisplay`。マテリアル/ぼかしは実画面より平板）し、`NSEvent` を合成してクリックする。コマンド: `snapshot:<dir>`、
-  `settings:<paneId>`、`open` / `open:tray` / `close`、`click:<窓タイトル>:<x>,<y>`（窓左上からの pt）、`intro:off`、`defaults:<key>=<json>`。
+  `settings:<paneId>`、`open` / `open:files` / `close`、`click:<窓タイトル>:<x>,<y>`（窓左上からの pt）、`intro:off`、`defaults:<key>=<json>`。
   `fanpreview:<dir>`（2026-10-20）: Fan Control ウィジェットを固定 6 プロファイル × 2x1 / ダブルワイドでオフスクリーン描画（`widget-<size>-<profile>.png`、
   ウィジェットのプレビュー専用引数 `previewProfile` / `previewGridSize` を使うので適用・設定変更・選択変更は一切しない）し、設定 ▸ プロファイル タブを
   Boost / Custom 1 / Custom 2 選択状態で描画する（`profiles-tab-*.png`、`initialSelection`）。合成クリックでは `List` の行選択が変わらないための代替。
@@ -216,12 +216,12 @@ scripts/check.sh --keep-going  # 失敗しても残りを続ける（既定は�
   SwiftData が別になる。環境変数 `DN_DEBUG_CHANNEL=<名>`（通知名が `com.example.dynamicnotch.debug.<名>` になり、稼働中のインスタンスと混線しない）、
   `DN_DEBUG_OFFSCREEN=1`（ノッチ窓を画面外へ）、`DN_DEBUG_GHOST=1`（画面上・不透明度 2 %・マウス無視。計測用）、`DN_DEBUG_MAX_OPEN=<pt>`
   （開いたノッチの最大幅を狭める。横スクロールの確認用）。確認が済んだら必ず終了する。
-  ノッチの開閉状態は画面ごとなので、`open` / `open:tray` はポインタ下の画面（無ければメイン画面）だけを開く。全画面は `open:all` / `open:tray,all`、
+  ノッチの開閉状態は画面ごとなので、`open` / `open:files` はポインタ下の画面（無ければメイン画面）だけを開く。全画面は `open:all` / `open:files,all`、
   `close` は全画面を閉じる。`notchstate`（画面ごとのモードと窓枠）、`hovertest`（開いたノッチでホバーアウトを模擬し、猶予後に閉じるかをログ）、
   `menutest:<x>,<y>`（同上 + ノッチ窓の (x, y) をクリックしてメニューを開き、メニュー表示中は開いたまま・閉じた後に閉じるかをログ）。
-  追加コマンド: `animperf:<n>`（開閉の main スレッドのフレーム間隔と `NotchView.body` 評価回数をログ）、`DebugHooks-A.swift`（`nookwidgets:a,b`、
+  追加コマンド: `animperf:<n>`（開閉の main スレッドのフレーム間隔と `NotchView.body` 評価回数をログ）、`DebugHooks-A.swift`（`widgetsset:a,b`、
   `sampletodo:` など）、`DebugHooks-B.swift`（`la:<activity>` / `la:clear` / `la:state`、`media:state|toggle|next|prev`）、
-  `DebugHooks-C.swift`（`trayadd:<path>`、`traytext:`、`traydrag[:tray|airdrop]`、`trayenddrag`、`trayclear`、`traystate`）。
+  `DebugHooks-C.swift`（`filesadd:<path>`、`filestext:`、`filesdrag[:files|airdrop]`、`filesenddrag`、`filesclear`、`filesstate`）。
 - 結果（2026-10-20、Mac14,9、外部 4K ×2 + 内蔵）: 起動・クラッシュ無し、ノッチパネル 3 枚、設定ウィンドウの全ペイン表示、ノッチの開閉、
   Calendar / Timer / Fan Control ウィジェットの描画を確認。スナップショットは `.derivedData/shots/`（git 管理外）。
   最初の起動では Notes/To-dos 用 SwiftData コンテナ未設定によるクラッシュ（`@Query` のトラップ）があり修正済み。

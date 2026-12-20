@@ -11,7 +11,7 @@ import Testing
 
 @Suite("Smoke")
 struct SmokeTests {
-    @Test("Every Nook widget has a unique raw value and id")
+    @Test("Every widget has a unique raw value and id")
     func widgetIdentifiersAreUnique() {
         let widgets = NotchWidget.allCases
         #expect(!widgets.isEmpty)

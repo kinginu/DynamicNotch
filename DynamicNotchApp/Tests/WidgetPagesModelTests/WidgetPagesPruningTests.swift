@@ -1,7 +1,7 @@
 import Testing
 @testable import DynamicNotchApp
 
-@Suite("NookPages pruning") struct WidgetPagesPruningTests {
+@Suite("WidgetPages pruning") struct WidgetPagesPruningTests {
     typealias M = WidgetPagesModel
 
     @Test func removesOnlyPagesTheDragEmptied() {
