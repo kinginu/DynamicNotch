@@ -9,6 +9,7 @@ All notable changes to the DynamicNotch app are documented here. The format foll
 - The Nook is now called **Widgets** and the Tray is now called **Files**, in the notch's top bar, Settings, the Live Activity, the drop target, the Capture destination and help texts. New SF Symbols: `square.grid.2x2.fill` for Widgets, `folder.fill` for Files (Settings panes `square.grid.2x2` and `folder`; drop and add actions `folder.badge.plus`).
 - The widget list sub-tab of Settings ▸ Widgets is now called **Manage** (Settings ▸ Widgets ▸ Manage).
 - Stored settings, the `dynamicnotch://` URL scheme, Shortcuts actions and `dnctl` are unaffected: they keep their existing identifiers.
+- Fan Control: under the **Automatic** profile the emergency override (all fans to maximum at the emergency temperature, 95 °C by default) no longer engages. Automatic leaves the fans to the SMC, whose own thermal management is the safety net there. There is no setting for this; every other profile keeps the override exactly as before. Switching to Automatic while the override is active releases it at once and hands the fans back to the SMC; switching from Automatic to another profile while hot engages the override at once. The high-temperature, fan-stopped and other-fan-app warnings are unchanged. The helper and its XPC protocol (version 2) are unchanged; the usual helper reinstall after an app update still applies. Bundles FanControl at commit db83d58 (untagged).
 
 ### Fixed
 

@@ -739,7 +739,7 @@
 "Power Adapter" = "Power Adapter";
 "Power Profiles" = "Power Profiles";
 "Power Source" = "Power Source";
-"Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override always applies." = "Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override always applies.";
+"Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override applies under every profile except Automatic." = "Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override applies under every profile except Automatic.";
 "Preset" = "Preset";
 "Preset %lld" = "Preset %lld";
 "Preset (read-only)" = "Preset (read-only)";

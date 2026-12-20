@@ -210,7 +210,7 @@
     "Add Rule",
     "Empty Rule",
     "Rules",
-    "Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override always applies.",
+    "Precedence: a profile you choose by hand, then emergency and workload rules, then power profiles, then your own profile. The all-fans-maximum safety override applies under every profile except Automatic.",
     "Never used: an earlier rule matches everything.",
     "Delete Rule",
     "When",
