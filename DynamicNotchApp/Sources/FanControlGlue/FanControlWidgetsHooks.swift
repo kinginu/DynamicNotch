@@ -2,7 +2,7 @@
 // Part of DynamicNotch's Fan Control glue (Sources/FanControlGlue/): host-specific
 // glue on top of FanControlUI.
 //
-// "Pause When Nook Is Hidden" (fan-control-integration.md (b-2)): the host's Widgets tab open /
+// "Pause When Widgets Are Hidden" (fan-control-integration.md (b-2)): the host's Widgets tab open /
 // close hook (`FanControlWidgetsVisibility`) and the widgets' appear / disappear fallback
 // (`FanControlWidgetPresence`, used by the Fan Control and Temperature widgets).
 
@@ -11,7 +11,7 @@ import FanControlCore
 import FanControlKit
 import FanControlUI
 
-/// Host hook for "Pause When Nook Is Hidden" (fan-control-integration.md (b)):
+/// Host hook for "Pause When Widgets Are Hidden" (fan-control-integration.md (b)):
 /// call `widgetsVisibilityChanged(isVisible:)` from the host's Widgets tab open / close
 /// handling. Pausing is driven by the Widgets tab itself, not by the Fan Control widget's
 
@@ -23,7 +23,7 @@ enum FanControlWidgetsVisibility {
         // The host reports Widgets tab visibility; the widget's own appear/disappear becomes a fallback only.
         FanControlWidgetPresence.hostReportsVisibility = true
         let general = FanControlSettingKey.general.value
-        FanControlManager.shared.setMonitoringPaused(!isVisible && general.isEnabled && general.pauseWhenNookHidden)
+        FanControlManager.shared.setMonitoringPaused(!isVisible && general.isEnabled && general.pauseWhenWidgetsHidden)
     }
 }
 
@@ -61,7 +61,7 @@ enum FanControlWidgetPresence {
     static func widgetDisappeared(isPreview: Bool) {
         guard !isPreview else { return }
         visibleCount = max(visibleCount - 1, 0)
-        if FanControlSettingKey.general.value.pauseWhenNookHidden,
+        if FanControlSettingKey.general.value.pauseWhenWidgetsHidden,
            !hostReportsVisibility,
            visibleCount == 0 {
             FanControlManager.shared.setMonitoringPaused(true)
